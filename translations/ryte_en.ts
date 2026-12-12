@@ -5,13 +5,37 @@
     <name>AgentChanges</name>
     <message numerus="yes">
         <source>Put %n file(s) back as they were before the agents?</source>
+        <translation>
+            <numerusform>Put %n file back as they were before the agents?</numerusform>
+            <numerusform>Put %n files back as they were before the agents?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) the agents created will be moved to the trash.</source>
+        <translation>
+            <numerusform>%n file the agents created will be moved to the trash.</numerusform>
+            <numerusform>%n files the agents created will be moved to the trash.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>AgentScreenView</name>
+    <message numerus="yes">
+        <source>The AI is testing %1 · %n step(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <source>%n file(s) the agents created will be moved to the trash.</source>
+        <source>The AI is using its own RYTE · %n step(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The AI is using its own RYTE in %1 · %n step(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
@@ -22,9 +46,9 @@
     <name>AgentWorkspace</name>
     <message numerus="yes">
         <source>The agents changed %n file(s). Review them in Changes.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>The agents changed %n file. Review them in Changes.</numerusform>
+            <numerusform>The agents changed %n files. Review them in Changes.</numerusform>
         </translation>
     </message>
 </context>
@@ -49,9 +73,9 @@
     </message>
     <message numerus="yes">
         <source>%1: applied %n change(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1: applied %n change</numerusform>
+            <numerusform>%1: applied %n changes</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -75,6 +99,20 @@
             <numerusform>%n lines</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>Record RYTE&apos;s window for %n second(s) into %1? Everything RYTE shows meanwhile is recorded.</source>
+        <translation>
+            <numerusform>Record RYTE&apos;s window for %n second into %1? Everything RYTE shows meanwhile is recorded.</numerusform>
+            <numerusform>Record RYTE&apos;s window for %n seconds into %1? Everything RYTE shows meanwhile is recorded.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>● Recording RYTE&apos;s window for %n second(s)…</source>
+        <translation>
+            <numerusform>● Recording RYTE&apos;s window for %n second…</numerusform>
+            <numerusform>● Recording RYTE&apos;s window for %n seconds…</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>AndroidPanel</name>
@@ -90,23 +128,30 @@
     <name>ApiView</name>
     <message numerus="yes">
         <source>%1: %n operation(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1: %n operation</numerusform>
+            <numerusform>%1: %n operations</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n operation(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n operation</numerusform>
+            <numerusform>%n operations</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n method(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n method</numerusform>
+            <numerusform>%n methods</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n binary byte(s)</source>
+        <translation>
+            <numerusform>%n binary byte</numerusform>
+            <numerusform>%n binary bytes</numerusform>
         </translation>
     </message>
 </context>
@@ -189,30 +234,30 @@
     <name>CodeMapView</name>
     <message numerus="yes">
         <source>%n file(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n file</numerusform>
             <numerusform>%n files</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n class(es)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n class</numerusform>
+            <numerusform>%n classes</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n function(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n function</numerusform>
+            <numerusform>%n functions</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n classes: type part of a name in the filter to draw some of them.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n class: type part of a name in the filter to draw some of them.</numerusform>
+            <numerusform>%n classes: type part of a name in the filter to draw some of them.</numerusform>
         </translation>
     </message>
 </context>
@@ -262,37 +307,37 @@
     </message>
     <message numerus="yes">
         <source>%n log files compressed.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n log file compressed.</numerusform>
+            <numerusform>%n log files compressed.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n log files removed.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n log file removed.</numerusform>
+            <numerusform>%n log files removed.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>There are %n crash reports.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>There is %n crash report.</numerusform>
+            <numerusform>There are %n crash reports.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n events exported to %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n event exported to %1</numerusform>
+            <numerusform>%n events exported to %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n closed</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n closed</numerusform>
+            <numerusform>%n closed</numerusform>
         </translation>
     </message>
 </context>
@@ -317,16 +362,16 @@
     <name>Cron</name>
     <message numerus="yes">
         <source>Every %n minute(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Every %n minute</numerusform>
+            <numerusform>Every %n minutes</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Every %n hour(s) at minute %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Every %n hour at minute %1</numerusform>
+            <numerusform>Every %n hours at minute %1</numerusform>
         </translation>
     </message>
 </context>
@@ -334,16 +379,16 @@
     <name>CronView</name>
     <message numerus="yes">
         <source>%n job(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n job</numerusform>
+            <numerusform>%n jobs</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Replace the crontab on %1 with these %n job(s)?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Replace the crontab on %1 with these %n job?</numerusform>
+            <numerusform>Replace the crontab on %1 with these %n jobs?</numerusform>
         </translation>
     </message>
 </context>
@@ -618,23 +663,23 @@
     <name>FlowEditor</name>
     <message numerus="yes">
         <source>Stopped by an error after %n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Stopped by an error after %n step</numerusform>
+            <numerusform>Stopped by an error after %n steps</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Finished in %n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Finished in %n step</numerusform>
+            <numerusform>Finished in %n steps</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Paused before the highlighted step (%n step(s) so far)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Paused before the highlighted step (%n step so far)</numerusform>
+            <numerusform>Paused before the highlighted step (%n steps so far)</numerusform>
         </translation>
     </message>
 </context>
@@ -737,37 +782,37 @@
     <name>LogCenter</name>
     <message numerus="yes">
         <source>Exported %n events to %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Exported %n event to %1</numerusform>
+            <numerusform>Exported %n events to %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n log files compressed.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n log file compressed.</numerusform>
+            <numerusform>%n log files compressed.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n log files removed.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n log file removed.</numerusform>
+            <numerusform>%n log files removed.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n log files checked.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n log file checked.</numerusform>
+            <numerusform>%n log files checked.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n damaged lines moved to .bad files.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n damaged line moved to .bad files.</numerusform>
+            <numerusform>%n damaged lines moved to .bad files.</numerusform>
         </translation>
     </message>
 </context>
@@ -775,9 +820,19 @@
     <name>LogFilterBar</name>
     <message numerus="yes">
         <source>%n Categories</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n Category</numerusform>
+            <numerusform>%n Categories</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>LogView</name>
+    <message numerus="yes">
+        <source>%1 of %n line(s) shown</source>
+        <translation>
+            <numerusform>%1 of %n line shown</numerusform>
+            <numerusform>%1 of %n lines shown</numerusform>
         </translation>
     </message>
 </context>
@@ -1120,6 +1175,13 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>The staged changes add %n TODO note(s) or debug line(s).</source>
+        <translation>
+            <numerusform>The staged changes add %n TODO note or debug line.</numerusform>
+            <numerusform>The staged changes add %n TODO notes or debug lines.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>The staged changes look like they contain %n secret(s).</source>
         <translation>
             <numerusform>The staged changes look like they contain %n secret.</numerusform>
@@ -1268,9 +1330,30 @@
     </message>
     <message numerus="yes">
         <source>Up to %n seconds, 10 frames a second. Click the button again to stop.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Up to %n second, 10 frames a second. Click the button again to stop.</numerusform>
+            <numerusform>Up to %n seconds, 10 frames a second. Click the button again to stop.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Terminals, builds, tests and debugging started from now on get %n variable(s) from .env and .env.%1. Click to switch.</source>
+        <translation>
+            <numerusform>Terminals, builds, tests and debugging started from now on get %n variable from .env and .env.%1. Click to switch.</numerusform>
+            <numerusform>Terminals, builds, tests and debugging started from now on get %n variables from .env and .env.%1. Click to switch.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n variable(s)</source>
+        <translation>
+            <numerusform>%n variable</numerusform>
+            <numerusform>%n variables</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The build passes after %n AI fix(es).</source>
+        <translation>
+            <numerusform>The build passes after %n AI fix.</numerusform>
+            <numerusform>The build passes after %n AI fixes.</numerusform>
         </translation>
     </message>
 </context>
@@ -1305,9 +1388,9 @@
     <name>NotebookEditor</name>
     <message numerus="yes">
         <source>… %n more lines (all of them are kept in the file)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>… %n more lines (all of them are kept in the file)</numerusform>
+            <numerusform>… %n more lines (all of them are kept in the file)</numerusform>
         </translation>
     </message>
 </context>
@@ -1335,6 +1418,16 @@
         <translation>
             <numerusform>%n shown</numerusform>
             <numerusform>%n shown</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PortsView</name>
+    <message numerus="yes">
+        <source>%n listening port(s); the list refreshes every 3 seconds.</source>
+        <translation>
+            <numerusform>%n listening port; the list refreshes every 3 seconds.</numerusform>
+            <numerusform>%n listening ports; the list refreshes every 3 seconds.</numerusform>
         </translation>
     </message>
 </context>
@@ -1537,37 +1630,37 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
     <name>SbomView</name>
     <message numerus="yes">
         <source>%n package(s). Check Online adds licenses, newest versions and vulnerabilities.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n package. Check Online adds licenses, newest versions and vulnerabilities.</numerusform>
+            <numerusform>%n packages. Check Online adds licenses, newest versions and vulnerabilities.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Asking the registries… %n left</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Asking the registries… %n left</numerusform>
+            <numerusform>Asking the registries… %n left</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n package(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n package</numerusform>
+            <numerusform>%n packages</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n with known vulnerabilities</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n with known vulnerabilities</numerusform>
+            <numerusform>%n with known vulnerabilities</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n with a newer version</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n with a newer version</numerusform>
+            <numerusform>%n with a newer version</numerusform>
         </translation>
     </message>
 </context>
@@ -1575,16 +1668,16 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
     <name>SceneEditor</name>
     <message numerus="yes">
         <source>%n object(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n object</numerusform>
             <numerusform>%n objects</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Exported %n file(s), %1 KB, to %2</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Exported %n file, %1 KB, to %2</numerusform>
+            <numerusform>Exported %n files, %1 KB, to %2</numerusform>
         </translation>
     </message>
 </context>
@@ -1735,33 +1828,43 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
     </message>
 </context>
 <context>
+    <name>TraceView</name>
+    <message numerus="yes">
+        <source>%n step(s) recorded</source>
+        <translation>
+            <numerusform>%n step recorded</numerusform>
+            <numerusform>%n steps recorded</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>TranslationEditor</name>
     <message numerus="yes">
         <source>%n missing</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n missing</numerusform>
+            <numerusform>%n missing</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n string(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n string</numerusform>
+            <numerusform>%n strings</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Filled %n string(s) in %1. Check them, then Save; press again for more.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Filled %n string in %1. Check them, then Save; press again for more.</numerusform>
+            <numerusform>Filled %n strings in %1. Check them, then Save; press again for more.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Asking %1 to translate %n string(s)…</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Asking %1 to translate %n string…</numerusform>
+            <numerusform>Asking %1 to translate %n strings…</numerusform>
         </translation>
     </message>
 </context>

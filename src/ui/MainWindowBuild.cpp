@@ -659,7 +659,7 @@ void MainWindow::gradleOrMavenTasks()
 	const QString program = command.startsWith(QLatin1String("./")) ? QDir(m_root).filePath(command.mid(2)) : command;
 	auto *p = new QProcess(this);
 	p->setWorkingDirectory(m_root);
-	p->setProcessEnvironment(Env::environment());
+	p->setProcessEnvironment(Env::programEnvironment());
 	notify(tr("Asking Gradle for its tasks…"));
 	connect(p, &QProcess::finished, this, [this, p, command](int code) {
 		p->deleteLater();

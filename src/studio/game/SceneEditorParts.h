@@ -15,6 +15,8 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QDoubleSpinBox>
+#include <QDropEvent>
+#include <QListWidget>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -81,6 +83,7 @@ inline QList<Kind> components()
 		{ QStringLiteral("sprite"), tr("Sprite"),
 			{ { QStringLiteral("image"), tr("Picture"), Field::Image, QString() }, { QStringLiteral("width"), tr("Width"), Field::Number, 48 },
 				{ QStringLiteral("height"), tr("Height"), Field::Number, 48 }, { QStringLiteral("flipX"), tr("Mirror"), Field::Bool, false },
+				{ QStringLiteral("repeatX"), tr("Repeat sideways (backgrounds)"), Field::Bool, false },
 				{ QStringLiteral("frames.cols"), tr("Sheet columns"), Field::Number, 1 }, { QStringLiteral("frames.rows"), tr("Sheet rows"), Field::Number, 1 },
 				{ QStringLiteral("frames.fps"), tr("Animation fps"), Field::Number, 8 },
 				{ QStringLiteral("frames.clips"), tr("Animations"), Field::Text, QString(), {}, tr("idle 0-3, run 4-9@12, jump 10-12 once") },
@@ -114,6 +117,10 @@ inline QList<Kind> components()
 				{ QStringLiteral("spread"), tr("Spread (degrees)"), Field::Number, 360 }, { QStringLiteral("gravity"), tr("Gravity"), Field::Number, 0 },
 				{ QStringLiteral("size"), tr("Size"), Field::Number, 6 }, { QStringLiteral("color"), tr("Colour"), Field::Color, QStringLiteral("#ffcc33") },
 				{ QStringLiteral("fade"), tr("Fade out"), Field::Bool, true }, { QStringLiteral("emitting"), tr("Emit all the time"), Field::Bool, true } } },
+		{ QStringLiteral("light"), tr("Light (needs scene darkness)"),
+			{ { QStringLiteral("radius"), tr("Radius"), Field::Number, 160 }, { QStringLiteral("color"), tr("Colour"), Field::Color, QStringLiteral("#ffd890") },
+				{ QStringLiteral("intensity"), tr("Brightness (0 to 1)"), Field::Number, 1 }, { QStringLiteral("offsetX"), tr("Offset X"), Field::Number, 0 },
+				{ QStringLiteral("offsetY"), tr("Offset Y"), Field::Number, 0 } } },
 		{ QStringLiteral("camera"), tr("Camera"),
 			{ { QStringLiteral("follow"), tr("Follow this"), Field::Bool, true }, { QStringLiteral("zoom"), tr("Zoom"), Field::Number, 1 },
 				{ QStringLiteral("smooth"), tr("Smoothing"), Field::Number, 0.15 } } },
@@ -126,6 +133,9 @@ inline QList<Kind> behaviours()
 		{ QStringLiteral("platformer"), tr("Platformer (arrows / A D, jump with ↑ or Space)"), { { QStringLiteral("speed"), tr("Speed"), Field::Number, 260 }, { QStringLiteral("jump"), tr("Jump"), Field::Number, 520 } } },
 		{ QStringLiteral("topdown"), tr("Top-down movement (arrows / WASD)"), { { QStringLiteral("speed"), tr("Speed"), Field::Number, 220 }, { QStringLiteral("turn"), tr("Turn to face"), Field::Bool, false } } },
 		{ QStringLiteral("follow"), tr("Follow another"), { { QStringLiteral("target"), tr("Target name"), Field::Text, QStringLiteral("Player") }, { QStringLiteral("speed"), tr("Speed"), Field::Number, 120 }, { QStringLiteral("distance"), tr("Stop at"), Field::Number, 4 } } },
+		{ QStringLiteral("pathfind"), tr("Find a path to (around solid tiles)"), { { QStringLiteral("target"), tr("Target name"), Field::Text, QStringLiteral("Player") },
+			{ QStringLiteral("speed"), tr("Speed"), Field::Number, 120 }, { QStringLiteral("repath"), tr("Rethink every (seconds)"), Field::Number, 0.5 },
+			{ QStringLiteral("tilemap"), tr("Tilemap name"), Field::Text, QString(), {}, tr("empty = the first tilemap") } } },
 		{ QStringLiteral("rotate"), tr("Spin"), { { QStringLiteral("speed"), tr("Degrees per second"), Field::Number, 90 } } },
 		{ QStringLiteral("move"), tr("Move steadily"), { { QStringLiteral("vx"), tr("X speed"), Field::Number, 100 }, { QStringLiteral("vy"), tr("Y speed"), Field::Number, 0 } } },
 		{ QStringLiteral("collectible"), tr("Collectible"), { { QStringLiteral("amount"), tr("Adds"), Field::Number, 1 }, { QStringLiteral("variable"), tr("To variable"), Field::Text, QStringLiteral("score") },
@@ -301,21 +311,7 @@ inline QJsonObject askFields(QWidget *parent, const QString &title, const QList<
 
 inline QString keyName(QKeyEvent *e)
 {
-	switch (e->key()) {
-	case Qt::Key_Left: return QStringLiteral("ArrowLeft");
-	case Qt::Key_Right: return QStringLiteral("ArrowRight");
-	case Qt::Key_Up: return QStringLiteral("ArrowUp");
-	case Qt::Key_Down: return QStringLiteral("ArrowDown");
-	case Qt::Key_Space: return QStringLiteral(" ");
-	case Qt::Key_Return:
-	case Qt::Key_Enter: return QStringLiteral("Enter");
-	case Qt::Key_Escape: return QStringLiteral("Escape");
-	case Qt::Key_Shift: return QStringLiteral("Shift");
-	case Qt::Key_Control: return QStringLiteral("Control");
-	case Qt::Key_Tab: return QStringLiteral("Tab");
-	case Qt::Key_Backspace: return QStringLiteral("Backspace");
-	default: return e->text().toLower();
-	}
+	return GameRuntime::keyName(e->key(), e->text());
 }
 
 } // namespace SceneParts
@@ -330,6 +326,7 @@ public:
 		setFocusPolicy(Qt::StrongFocus);
 		setMinimumSize(160, 120); // small enough that the tree and the inspector beside it still fit
 		setMouseTracking(true);
+		setAcceptDrops(true); // pictures from the Assets tab
 	}
 	QPointF pan;	  // world offset of the editor's camera from the scene centre
 	double zoom = 1;
@@ -406,8 +403,10 @@ public:
 	{
 		const QPointF w = toWorld(widget);
 		const QJsonArray ents = m_editor->scene().value(QStringLiteral("entities")).toArray();
+		const QJsonArray locked = m_editor->scene().value(QStringLiteral("lockedLayers")).toArray();
 		for (qsizetype i = ents.size() - 1; i >= 0; --i) {
 			const QJsonObject e = ents[i].toObject();
+			if (locked.contains(QJsonValue(e.value(QStringLiteral("layer")).toDouble(0)))) continue; // a locked layer can't be picked in the scene
 			const QRectF tiles = tilemapRect(e);
 			if (!tiles.isNull()) {
 				if (tiles.contains(w)) return e.value(QStringLiteral("id")).toString();
@@ -559,6 +558,19 @@ protected:
 		}
 		m_dragging = m_panning = false;
 		update();
+	}
+	void dragEnterEvent(QDragEnterEvent *e) override
+	{
+		auto *list = qobject_cast<QListWidget *>(e->source());
+		if (!m_editor->playing() && list && list->currentItem() && !list->currentItem()->data(Qt::UserRole).toString().isEmpty()) e->acceptProposedAction();
+	}
+	void dragMoveEvent(QDragMoveEvent *e) override { e->acceptProposedAction(); }
+	void dropEvent(QDropEvent *e) override
+	{
+		auto *list = qobject_cast<QListWidget *>(e->source());
+		if (!list || !list->currentItem()) return;
+		m_editor->dropAsset(list->currentItem()->data(Qt::UserRole).toString(), toWorld(e->position()));
+		e->acceptProposedAction();
 	}
 	void wheelEvent(QWheelEvent *e) override
 	{

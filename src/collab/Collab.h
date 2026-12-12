@@ -66,10 +66,13 @@ public:
 	quint16 port() const;
 	QString root() const { return m_root; }
 	QString myName() const { return m_name; }
+	QString myId() const { return m_myId; }
+	void publishView(const QJsonObject &frame);
+	void requestViewControl(const QJsonObject &action);
 	QList<CollabPeer> peers() const { return m_peers.values(); }
 
 	// Host: listen on every interface; guests may open files under root.
-	bool host(const QString &root, quint16 port, const QString &name, QString *error);
+	bool host(const QString &root, quint16 port, const QString &name, QString *error, bool loopbackOnly = false);
 	// Host: put an editor's document into the session (relative path under root).
 	void share(const QString &relativePath, QTextDocument *doc);
 	void unshare(QTextDocument *doc);
@@ -103,6 +106,8 @@ signals:
 	void cursorsChanged(const QString &relativePath);
 	void ended(const QString &reason);
 	void failed(const QString &error);
+	void viewFrame(const QJsonObject &frame);
+	void viewControl(const QString &peerId, const QJsonObject &action);
 
 private:
 	struct Doc {
@@ -117,6 +122,9 @@ private:
 		QByteArray buffer;
 		QString peerId;
 		bool admitted = false;
+		qint64 controlWindow = 0;
+		qint64 lastViewRequest = 0;
+		int controlCount = 0;
 		QSet<QString> openDocs;
 	};
 

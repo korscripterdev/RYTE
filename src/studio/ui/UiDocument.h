@@ -2,6 +2,7 @@
 
 #include <QColor>
 #include <QJsonObject>
+#include <QLineF>
 #include <QStringList>
 #include <QList>
 #include <QRectF>
@@ -99,6 +100,14 @@ bool distribute(Document &doc, const QStringList &ids, bool horizontal);
 enum class Arrange { Row, Column, Grid };
 // Lays the elements out in their current order from the top-left one, `gap` apart; Grid uses `columns`.
 void arrange(Document &doc, const QStringList &ids, Arrange how, double gap, int columns = 3);
+
+// Smart guides: the shift that lines `moving` up with an edge or centre of one of `others` (or
+// the screen) within `tolerance`, per axis; `guides` gets the lines to draw for each match.
+QPointF smartSnap(const QRectF &moving, const QList<QRectF> &others, double tolerance, QList<QLineF> *guides);
+// Copy / Paste Style: an element's looks (colours, border, corners, font, shadow, opacity)
+// without its place, size, text or links, as JSON; pasting is a change set update.
+QJsonObject elementStyle(const Element &e);
+bool pasteStyle(Document &doc, const QStringList &ids, const QJsonObject &style, QString *error);
 
 QJsonObject elementToJson(const Element &e);
 // Validates and clamps like fromJson; false for an unknown kind.

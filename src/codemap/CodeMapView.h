@@ -3,6 +3,7 @@
 #include "codemap/CodeMap.h"
 #include "editor/EditorTab.h"
 
+class CallGraph3D;
 class QGraphicsView;
 class QLabel;
 class QLineEdit;
@@ -35,6 +36,7 @@ private:
 	void drawFiles();
 
 	QString m_root;
+	bool m_compiler = false;
 	CodeMap::Map m_map;
 	QPushButton *m_analyze;
 	QLineEdit *m_filter;
@@ -45,6 +47,7 @@ private:
 	QGraphicsView *m_calls;
 	QListWidget *m_fileList;
 	QGraphicsView *m_files;
+	CallGraph3D *m_calls3d;
 	QTreeWidget *m_complexity;
 	QTreeWidget *m_unused;
 };

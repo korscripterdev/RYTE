@@ -75,13 +75,14 @@ void MainWindow::buildStudioCommands(QMenu *view)
 	addCommand(studios, QT_TR_NOOP("Studio: Code Studio"), QKeySequence(tr("Ctrl+Alt+1")), [this] { switchStudio(QStringLiteral("code")); }, QStringLiteral("file-code"));
 	addCommand(studios, QT_TR_NOOP("Studio: Dev Studio"), QKeySequence(tr("Ctrl+Alt+2")), [this] { switchStudio(QStringLiteral("dev")); }, QStringLiteral("layout"));
 	addCommand(studios, QT_TR_NOOP("Studio: Designer Studio"), QKeySequence(tr("Ctrl+Alt+3")), [this] { switchStudio(QStringLiteral("designer")); }, QStringLiteral("palette"));
+	addCommand(studios, QT_TR_NOOP("Studio: Hackable Studio"), QKeySequence(tr("Ctrl+Alt+4")), [this] { switchStudio(QStringLiteral("hack")); }, QStringLiteral("cpu"));
 	// Two Studios in this window: the other one's last tab (or its start page) in a group beside.
 	addCommand(studios, QT_TR_NOOP("Studio: Show Two Studios Side by Side…"), QKeySequence(), [this] {
 		const QString current = studioOf(currentTab());
 		QStringList names;
 		QStringList ids;
 		for (const auto &[id, label] : { std::pair { "code", QT_TR_NOOP("Code Studio") }, std::pair { "dev", QT_TR_NOOP("Dev Studio") },
-				 std::pair { "designer", QT_TR_NOOP("Designer Studio") } }) {
+				 std::pair { "designer", QT_TR_NOOP("Designer Studio") }, std::pair { "hack", QT_TR_NOOP("Hackable Studio") } }) {
 			if (QString::fromLatin1(id) != current) {
 				names << tr(label);
 				ids << QString::fromLatin1(id);
@@ -95,7 +96,8 @@ void MainWindow::buildStudioCommands(QMenu *view)
 	}, QStringLiteral("split"));
 	// A Studio in its own window, beside this one (each window is an independent RYTE process).
 	for (const auto &[id, label] : { std::pair { "dev", QT_TR_NOOP("Studio: Open Dev Studio in New Window") },
-			 std::pair { "designer", QT_TR_NOOP("Studio: Open Designer Studio in New Window") } }) {
+			 std::pair { "designer", QT_TR_NOOP("Studio: Open Designer Studio in New Window") },
+			 std::pair { "hack", QT_TR_NOOP("Studio: Open Hackable Studio in New Window") } }) {
 		const QString studio = QString::fromLatin1(id);
 		addCommand(studios, label, QKeySequence(), [this, studio] {
 			QStringList args { QStringLiteral("--new-window"), QStringLiteral("--studio"), studio };
@@ -359,9 +361,7 @@ void MainWindow::showStudioBeside(const QString &studio)
 		setActiveGroup(beside);
 		showWelcome();
 	} else {
-		auto *page = new StudioHome(studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer, beside);
-		connect(page, &StudioHome::runCommand, this, &MainWindow::runCommandById);
-		addTab(page, true, beside);
+		addTab(newStudioHome(studio, beside), true, beside);
 	}
 	QList<int> sizes;
 	for (int i = 0; i < m_groups.size(); ++i) {
@@ -375,9 +375,8 @@ void MainWindow::switchStudio(const QString &studio)
 {
 	// Already in this Studio: its start page, where its "New …" buttons are.
 	if (studio != QLatin1String("code") && currentTab() && studioOf(currentTab()) == studio && !qobject_cast<StudioHome *>(currentTab())) {
-		const StudioHome::Kind kind = studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer;
 		for (EditorTab *tab : allTabs()) {
-			if (auto *home = qobject_cast<StudioHome *>(tab); home && home->kind() == kind) {
+			if (auto *home = qobject_cast<StudioHome *>(tab); home && studioOf(home) == studio) {
 				if (QTabWidget *g = groupOf(home)) {
 					setActiveGroup(g);
 					g->setCurrentWidget(home);
@@ -386,9 +385,7 @@ void MainWindow::switchStudio(const QString &studio)
 				return;
 			}
 		}
-		auto *home = new StudioHome(kind, m_activeGroup);
-		connect(home, &StudioHome::runCommand, this, &MainWindow::runCommandById);
-		addTab(home);
+		addTab(newStudioHome(studio, m_activeGroup));
 		updateStudioButtons();
 		return;
 	}
@@ -415,9 +412,7 @@ void MainWindow::switchStudio(const QString &studio)
 	if (studio == QLatin1String("code")) {
 		showWelcome();
 	} else {
-		auto *home = new StudioHome(studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer, m_activeGroup);
-		connect(home, &StudioHome::runCommand, this, &MainWindow::runCommandById);
-		addTab(home);
+		addTab(newStudioHome(studio, m_activeGroup));
 	}
 	updateStudioButtons();
 }
@@ -435,6 +430,7 @@ void MainWindow::updateStudioButtons()
 	if (m_aiPanel) {
 		m_aiPanel->setStudio(studio);
 	}
+	setStudioWorkspace(studio);
 	noteLogContext();
 }
 

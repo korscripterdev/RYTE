@@ -1,5 +1,6 @@
 // Game scene editor › the hierarchy and the inspector (components, behaviours, events, script).
 #include "studio/game/SceneEditor.h"
+#include "studio/game/LogicCanvas.h"
 
 #include "office/common/EditorKit.h"
 #include "studio/game/GameRuntime.h"
@@ -48,11 +49,14 @@ void SceneEditor::select(const QString &id)
 
 void SceneEditor::refreshInspector()
 {
+	if (m_logic) m_logic->setGraph(entity(m_selected).value("components").toObject().value("logicGraph").toObject());
 	m_updating = true;
 	while (m_form->rowCount() > 0) m_form->removeRow(0);
 	m_events->clear();
 	refreshTiles();
 	refreshAnimator();
+	refreshTimeline();
+	refreshAssets();
 	const QJsonObject e = entity(m_selected);
 	m_script->setPlainText(e.value(QStringLiteral("components")).toObject().value(QStringLiteral("script")).toString());
 	m_script->setEnabled(!e.isEmpty());
@@ -78,6 +82,7 @@ void SceneEditor::refreshInspector()
 	const QList<Field> transform { { QStringLiteral("name"), tr("Name"), Field::Text, tr("Object") }, { QStringLiteral("x"), tr("X"), Field::Number, 0 },
 		{ QStringLiteral("y"), tr("Y"), Field::Number, 0 }, { QStringLiteral("rotation"), tr("Rotation"), Field::Number, 0 }, { QStringLiteral("scaleX"), tr("Scale X"), Field::Number, 1 },
 		{ QStringLiteral("scaleY"), tr("Scale Y"), Field::Number, 1 }, { QStringLiteral("layer"), tr("Layer (draw order)"), Field::Number, 0 },
+		{ QStringLiteral("parallax"), tr("Parallax (0 = fixed, 1 = world)"), Field::Number, 1 },
 		{ QStringLiteral("visible"), tr("Visible"), Field::Bool, true }, { QStringLiteral("screen"), tr("Fixed on screen (HUD)"), Field::Bool, false } };
 	addFields(m_form, m_inspector, transform, e, images, sounds, commitEntity);
 	auto *tags = new QLineEdit(m_inspector);
@@ -139,7 +144,7 @@ void SceneEditor::refreshInspector()
 		const QJsonObject b = behaviors[i].toObject();
 		const QString type = b.value(QStringLiteral("type")).toString();
 		Kind kind;
-		for (const Kind &k : behaviours()) {
+		for (const Kind &k : allBehaviours()) {
 			if (k.id == type) kind = k;
 		}
 		auto *row = new QWidget(m_inspector);

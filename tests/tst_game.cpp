@@ -8,6 +8,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QDir>
+#include <QFileInfo>
 #include <QImage>
 #include <QPainter>
 #include <QSet>
@@ -37,6 +39,18 @@ class TestGame : public QObject
 	Q_OBJECT
 
 private slots:
+	void logicGraphBranches()
+	{
+		const auto graph=QJsonObject{{"nodes",QJsonArray{
+			QJsonObject{{"id","event"},{"type","event"},{"when","start"},{"next","set"}},
+			QJsonObject{{"id","set"},{"type","action"},{"do",QJsonObject{{"action","setVar"},{"name","score"},{"value",7}}},{"next","branch"}},
+			QJsonObject{{"id","branch"},{"type","condition"},{"if","score == 7"},{"yes","yes"},{"no","no"}},
+			QJsonObject{{"id","yes"},{"type","action"},{"do",QJsonObject{{"action","setVar"},{"name","result"},{"value",42}}}},
+			QJsonObject{{"id","no"},{"type","action"},{"do",QJsonObject{{"action","setVar"},{"name","result"},{"value",-1}}}}
+		}}};
+		const QJsonObject scene{{"width",100},{"height",100},{"entities",QJsonArray{entity("logic",0,0,{{"logicGraph",graph}})}}};
+		GameRuntime runtime;QString error;QVERIFY2(runtime.load(QJsonDocument(scene).toJson(),QString(),&error),qPrintable(error));runtime.start();QCOMPARE(runtime.snapshot().value("vars").toObject().value("result").toInt(),42);
+	}
 	void physicsAndBehaviours()
 	{
 		const QJsonObject box { { "type", "box" }, { "width", 32 }, { "height", 32 } };
@@ -338,6 +352,146 @@ private slots:
 		QCOMPARE(image.value(QStringLiteral("x")).toDouble(), 8.0);
 		QCOMPARE(box.value(QStringLiteral("color")).toString(), QStringLiteral("#123456"));
 		QCOMPARE(box.value(QStringLiteral("x")).toDouble(), 24.0);
+	}
+
+	void pathfindingParallaxLightsKeyframes()
+	{
+		// A wall with one gap: the walker goes round through the gap instead of into the wall.
+		const QJsonObject tm { { "map", "....#....|....#....|.........|....#....|....#...." }, { "tileSize", 10 }, { "solid", "#" } };
+		QJsonArray entities;
+		entities << QJsonObject { { "name", "Map" }, { "x", 0 }, { "y", 0 }, { "components", QJsonObject { { "tilemap", tm } } } };
+		entities << entity(QStringLiteral("Goal"), 75, 5, {});
+		entities << entity(QStringLiteral("Walker"), 15, 5, QJsonObject { { "behaviors", QJsonArray { QJsonObject { { "type", "pathfind" }, { "target", "Goal" }, { "speed", 100 } } } },
+			{ "light", QJsonObject { { "radius", 40 } } }, { "camera", QJsonObject { { "smooth", 1 } } } });
+		entities << entity(QStringLiteral("Probe"), 0, 0, QJsonObject { { "script", "function onStart(self, game) { var p = game.findPath(15, 5, 75, 5); game.vars.steps = p ? p.length : -1;"
+			" game.vars.viaGap = p && p.some(function (q) { return q.x === 45 && q.y === 25; }) ? 1 : 0; var none = game.findPath(15, 5, 45, 5); game.vars.blocked = none === null ? 1 : 0; }" } });
+		entities << QJsonObject { { "id", "hills" }, { "name", "Hills" }, { "x", 0 }, { "y", 0 }, { "parallax", 0.5 }, { "components", QJsonObject { { "shape", QJsonObject { { "type", "rect" } } } } } };
+		entities << QJsonObject { { "name", "Sky" }, { "x", 0 }, { "y", 0 }, { "parallax", 0 },
+			{ "components", QJsonObject { { "sprite", QJsonObject { { "image", "sky" }, { "width", 100 }, { "repeatX", true } } } } } };
+		entities << entity(QStringLiteral("Door"), 0, 0, QJsonObject { { "shape", QJsonObject { { "type", "rect" } } },
+			{ "keyframes", QJsonObject { { "duration", 2 }, { "loop", false }, { "tracks", QJsonObject { { "x", QJsonArray { QJsonArray { 0, 0 }, QJsonArray { 1, 100 } } },
+															{ "volume", QJsonArray { QJsonArray { 0, 5 } } } } } } } });
+		const QJsonObject scene { { "width", 200 }, { "height", 100 }, { "gravity", QJsonArray { 0, 0 } }, { "lighting", QJsonObject { { "darkness", 0.9 } } }, { "entities", entities } };
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(scene).toJson(), QString(), &error), qPrintable(error));
+		game.step(0.05);
+		QJsonObject vars = game.snapshot().value(QStringLiteral("vars")).toObject();
+		QCOMPARE(vars.value(QStringLiteral("steps")).toInt(), 6); // down through the gap and up again
+		QCOMPARE(vars.value(QStringLiteral("viaGap")).toInt(), 1);
+		QCOMPARE(vars.value(QStringLiteral("blocked")).toInt(), 1); // the goal is inside the wall
+		QCOMPARE(find(game.snapshot(), QStringLiteral("Door")).value(QStringLiteral("x")).toDouble(), 5.0);
+		for (int i = 0; i < 60; i++) game.step(0.05);
+		const QJsonObject walker = find(game.snapshot(), QStringLiteral("Walker"));
+		QCOMPARE(walker.value(QStringLiteral("x")).toDouble(), 75.0);
+		QCOMPARE(walker.value(QStringLiteral("y")).toDouble(), 5.0);
+		QCOMPARE(find(game.snapshot(), QStringLiteral("Door")).value(QStringLiteral("x")).toDouble(), 100.0); // no loop: holds the last key
+		QVERIFY(game.errors().isEmpty());
+
+		// The camera followed the walker from the centre (100, 50) to (75, 5): half parallax moves the hills half as far.
+		const QJsonObject list = game.displayList();
+		int skies = 0;
+		for (const QJsonValue &v : list.value(QStringLiteral("items")).toArray()) {
+			const QJsonObject it = v.toObject();
+			if (it.value(QStringLiteral("id")).toString() == QLatin1String("hills")) {
+				QCOMPARE(it.value(QStringLiteral("x")).toDouble(), -12.5);
+				QCOMPARE(it.value(QStringLiteral("y")).toDouble(), -22.5);
+			}
+			if (it.value(QStringLiteral("image")).toString() == QLatin1String("sky")) skies++;
+		}
+		QVERIFY(skies >= 3); // 200 wide view, 100 wide picture: copies cover it
+		const QJsonObject lighting = list.value(QStringLiteral("lighting")).toObject();
+		QCOMPARE(lighting.value(QStringLiteral("darkness")).toDouble(), 0.9);
+		const QJsonArray lights = lighting.value(QStringLiteral("lights")).toArray();
+		QCOMPARE(lights.size(), 1);
+		QCOMPARE(lights.first().toObject().value(QStringLiteral("x")).toDouble(), 75.0);
+
+		// Painted: dark far from the light, bright at it.
+		QImage img(200, 100, QImage::Format_ARGB32);
+		QPainter p(&img);
+		game.paint(p, QRectF(0, 0, 200, 100), QJsonObject { { "width", 200 }, { "height", 100 }, { "background", "#ffffff" }, { "camera", QJsonObject { { "x", 75 }, { "y", 5 }, { "zoom", 1 } } },
+												   { "items", QJsonArray {} }, { "lighting", lighting } });
+		p.end();
+		QVERIFY(qGray(img.pixel(5, 95)) < 40);
+		QVERIFY(qGray(img.pixel(100, 50)) > 200); // the light at (75, 5) is at the centre of the view
+	}
+
+	void behaviourPlugins()
+	{
+		QTemporaryDir dir;
+		QVERIFY(QDir(dir.path()).mkpath("plugins"));
+		auto write = [&dir](const QString &name, const QByteArray &text) {
+			QFile f(dir.filePath("plugins/" + name));
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(text);
+		};
+		write("a-broken.js", "this is not javascript (");
+		write("drift.js", "RyteEngine.defineBehavior({ type: 'drift', label: 'Drift', fields: [{ key: 'speed', label: 'Speed', type: 'number', default: 10 },"
+						  " { key: 'mode', label: 'Mode', type: 'choice', options: ['a', 'b'], default: 'a' }],"
+						  " update: function (e, s, dt, game) { e.x += s.speed * dt; },"
+						  " collide: function (e, s, other, game) { game.vars.touched = other.name; } });");
+		QString error;
+		const QJsonArray defs = GameRuntime::pluginDefinitions(dir.path(), &error);
+		QCOMPARE(defs.size(), 1);
+		QCOMPARE(defs[0].toObject().value("label").toString(), QString("Drift"));
+		QCOMPARE(defs[0].toObject().value("fields").toArray().size(), 2);
+		QVERIFY(error.contains("a-broken.js")); // reported, and the other plugin still works
+
+		QJsonArray entities;
+		entities << entity(QStringLiteral("Mover"), 0, 0, QJsonObject { { "behaviors", QJsonArray { QJsonObject { { "type", "drift" } } } }, // default speed 10
+			{ "collider", QJsonObject { { "type", "box" }, { "width", 10 }, { "height", 10 }, { "trigger", true } } } });
+		entities << entity(QStringLiteral("Fast"), 0, 50, QJsonObject { { "behaviors", QJsonArray { QJsonObject { { "type", "drift" }, { "speed", 40 } } } } });
+		entities << entity(QStringLiteral("Wall"), 5, 0, QJsonObject { { "collider", QJsonObject { { "type", "box" }, { "width", 10 }, { "height", 10 } } } });
+		const QJsonObject scene { { "width", 200 }, { "height", 100 }, { "gravity", QJsonArray { 0, 0 } }, { "entities", entities } };
+		GameRuntime game;
+		QVERIFY2(game.load(QJsonDocument(scene).toJson(), dir.path(), &error), qPrintable(error));
+		for (int i = 0; i < 10; i++) game.step(0.1);
+		QCOMPARE(find(game.snapshot(), QStringLiteral("Mover")).value(QStringLiteral("x")).toDouble(), 10.0);
+		QCOMPARE(find(game.snapshot(), QStringLiteral("Fast")).value(QStringLiteral("x")).toDouble(), 40.0);
+		QCOMPARE(game.snapshot().value("vars").toObject().value("touched").toString(), QString("Wall"));
+		// exported pages carry the plugin too
+		QString exportError;
+		const QByteArray page = GameExport::html(scene, dir.path(), &exportError);
+		QVERIFY(page.contains("type: 'drift'"));
+	}
+
+	void desktopExport()
+	{
+		QTemporaryDir dir;
+		QDir d(dir.path());
+		d.mkpath(QStringLiteral("src/assets"));
+		QFile asset(d.filePath(QStringLiteral("src/assets/hero.png")));
+		QVERIFY(asset.open(QIODevice::WriteOnly) && asset.write("png") == 3);
+		asset.close();
+		QFile other(d.filePath(QStringLiteral("src/level2.ryscene")));
+		QVERIFY(other.open(QIODevice::WriteOnly));
+		other.write(R"({"name":"Two","assets":{"images":{"bad":"../outside.png"}}})");
+		other.close();
+		QFile player(d.filePath(QStringLiteral("ryte-player")));
+		QVERIFY(player.open(QIODevice::WriteOnly) && player.write("binary") == 6);
+		player.close();
+		const QJsonObject scene { { "name", "My: Game" }, { "assets", QJsonObject { { "images", QJsonObject { { "hero", "assets/hero.png" } } } } } };
+		QString error;
+		// A folder next to the program (Windows, Linux).
+		const QString exe = GameExport::desktop(scene, d.filePath(QStringLiteral("src")), player.fileName(), d.filePath(QStringLiteral("out/My Game")), &error);
+		QVERIFY2(!exe.isEmpty(), qPrintable(error));
+		QCOMPARE(QFileInfo(exe).fileName(), QStringLiteral("My Game")); // ':' is not allowed in file names
+		QVERIFY(QFileInfo(exe).isExecutable());
+		QCOMPARE(QJsonDocument::fromJson([&] { QFile f(d.filePath(QStringLiteral("out/My Game/game/main.ryscene"))); f.open(QIODevice::ReadOnly); return f.readAll(); }()).object().value(QStringLiteral("name")).toString(),
+			QStringLiteral("My: Game"));
+		QVERIFY(QFileInfo::exists(d.filePath(QStringLiteral("out/My Game/game/assets/hero.png"))));
+		QVERIFY(QFileInfo::exists(d.filePath(QStringLiteral("out/My Game/game/level2.ryscene"))));
+		QVERIFY(!QFileInfo::exists(d.filePath(QStringLiteral("out/outside.png"))));
+		// A macOS bundle.
+		const QString app = GameExport::desktop(scene, d.filePath(QStringLiteral("src")), player.fileName(), d.filePath(QStringLiteral("out/My Game.app")), &error);
+		QCOMPARE(app, d.filePath(QStringLiteral("out/My Game.app/Contents/MacOS/My Game")));
+		QVERIFY(QFileInfo::exists(d.filePath(QStringLiteral("out/My Game.app/Contents/Resources/game/main.ryscene"))));
+		QFile plist(d.filePath(QStringLiteral("out/My Game.app/Contents/Info.plist")));
+		QVERIFY(plist.open(QIODevice::ReadOnly));
+		QVERIFY(plist.readAll().contains("<key>CFBundleExecutable</key><string>My Game</string>"));
+		// No player: an error, nothing claimed.
+		QVERIFY(GameExport::desktop(scene, d.filePath(QStringLiteral("src")), d.filePath(QStringLiteral("none")), d.filePath(QStringLiteral("x")), &error).isEmpty());
+		QVERIFY(!error.isEmpty());
 	}
 
 	void animator()

@@ -1,6 +1,7 @@
 #include "media/codec/MediaWriter.h"
 
 #include "media/codec/MediaProbe.h"
+#include "media/codec/FfmpegFallback.h"
 
 #include <QAudioBuffer>
 #include <QAudioBufferInput>
@@ -18,6 +19,7 @@ namespace MediaCodec {
 
 bool canEncode(QMediaFormat::FileFormat container, QMediaFormat::AudioCodec audio, QMediaFormat::VideoCodec video)
 {
+	if (FfmpegFallback::needed()) return FfmpegFallback::canEncode(container, audio, video);
 	QMediaFormat f(container);
 	if (!f.supportedFileFormats(QMediaFormat::Encode).contains(container)) {
 		return false;
@@ -75,6 +77,7 @@ struct SoundQueue {
 
 bool writeMedia(const WriterSettings &s, const FrameSource &frames, const SoundSource &sound, const std::function<bool(double)> &progress, QString *error)
 {
+	if (FfmpegFallback::needed()) return FfmpegFallback::write(s, frames, sound, progress, error);
 	const bool hasVideo = s.videoCodec != QMediaFormat::VideoCodec::Unspecified && frames;
 	const bool hasAudio = s.audioCodec != QMediaFormat::AudioCodec::Unspecified && sound;
 	if (!hasVideo && !hasAudio) {

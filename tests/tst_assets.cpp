@@ -438,6 +438,40 @@ private slots:
 		QVERIFY(!PixelDoc::fitsBudget(4096, 4096, 64, 256));
 	}
 
+	void uiSmartGuidesAndStyle()
+	{
+		QList<QLineF> guides;
+		// 3 px from lining up its left edge with the other box: snaps, one vertical guide
+		QPointF shift = UiDocument::smartSnap(QRectF(103, 300, 50, 20), { QRectF(100, 100, 80, 40) }, 6, &guides);
+		QCOMPARE(shift, QPointF(-3, 0));
+		QCOMPARE(guides.size(), 1);
+		QCOMPARE(guides.first(), QLineF(100, 100, 100, 320));
+		// centres: a 40-wide box centred on a 400-wide screen
+		shift = UiDocument::smartSnap(QRectF(178, 50, 40, 40), { QRectF(0, 0, 400, 300) }, 6, &guides);
+		QCOMPARE(shift.x(), 2.0);
+		// too far: nothing moves, no lines
+		shift = UiDocument::smartSnap(QRectF(120, 200, 10, 10), { QRectF(0, 0, 50, 50) }, 6, &guides);
+		QCOMPARE(shift, QPointF(0, 0));
+		QVERIFY(guides.isEmpty());
+
+		UiDocument::Document doc;
+		UiDocument::Element a = UiDocument::make(UiDocument::Kind::Button, { 10, 10 }, 1);
+		UiDocument::Element b = UiDocument::make(UiDocument::Kind::Button, { 10, 80 }, 2);
+		a.background = QColor("#ff0000");
+		a.radius = 12;
+		a.text = QStringLiteral("Keep me");
+		b.text = QStringLiteral("Mine");
+		doc.elements << a << b;
+		const QJsonObject style = UiDocument::elementStyle(a);
+		QVERIFY(!style.contains("text") && !style.contains("x") && !style.contains("id"));
+		QString error;
+		QVERIFY2(UiDocument::pasteStyle(doc, { b.id }, style, &error), qPrintable(error));
+		QCOMPARE(doc.elements[1].background, QColor("#ff0000"));
+		QCOMPARE(doc.elements[1].radius, 12.0);
+		QCOMPARE(doc.elements[1].text, QString("Mine")); // only the looks change
+		QCOMPARE(doc.elements[1].geometry.topLeft(), QPointF(10, 80));
+	}
+
 	void uiLayoutAndExport()
 	{
 		UiDocument::Document d;

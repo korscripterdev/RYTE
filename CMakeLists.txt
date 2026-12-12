@@ -27,9 +27,8 @@ option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs Jav
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml LinguistTools)
 # JavaScript for Dev Studio games and apps (QJSEngine). Part of every Qt install with Qt Quick.
 find_package(Qt6 6.7 QUIET COMPONENTS Qml)
-# Audio and video: playback, recording, decoding and encoding for the audio and video editors. Qt's
-# FFmpeg backend is deployed with RYTE (windeployqt, macdeployqt, package-linux.sh), so users install
-# nothing else.
+# Audio/video editors use Qt Multimedia. Deploy Qt's FFmpeg plugin when available;
+# SDKs with only a native backend use the installed FFmpeg CLI for custom-frame export.
 find_package(Qt6 6.7 REQUIRED COMPONENTS Multimedia MultimediaWidgets)
 # HTML preview and the built-in web browser (Chromium). Optional as well.
 find_package(Qt6 6.7 QUIET COMPONENTS WebEngineWidgets)
@@ -39,6 +38,8 @@ find_package(Qt6 6.7 QUIET COMPONENTS PdfWidgets)
 find_package(Qt6 6.7 QUIET COMPONENTS PrintSupport)
 # SQLite browser for .db / .sqlite files (Qt SQL with its SQLite driver). Optional.
 find_package(Qt6 6.7 QUIET COMPONENTS Sql)
+# WebSocket client in the API workbench. Optional.
+find_package(Qt6 6.7 QUIET COMPONENTS WebSockets)
 # Unit tests (tests/). Optional.
 find_package(Qt6 6.7 QUIET COMPONENTS Test)
 
@@ -147,6 +148,7 @@ if(APPLE)
 	list(APPEND RYTE_SOURCES ${RYTE_OBJC_SOURCES})
 endif()
 list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/exthost/")
+list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/(player|mcp)/") # separate programs, below
 list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/completion/")
 if(NOT TARGET Qt6::WebEngineWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
@@ -294,6 +296,11 @@ if(TARGET Qt6::WebEngineWidgets)
 		target_link_libraries(ryte PRIVATE "-framework WebKit" "-framework AppKit")
 	endif()
 endif()
+if(APPLE)
+	# AgentDisplay: programs the AI plays run on an invisible screen; RYTE captures and drives their window
+	target_link_libraries(ryte PRIVATE "-framework AppKit" "-framework ScreenCaptureKit" "-framework ApplicationServices")
+	set_source_files_properties(src/agent/AgentDisplay.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+endif()
 
 if(TARGET Qt6::PdfWidgets)
 	target_link_libraries(ryte PRIVATE Qt6::Pdf Qt6::PdfWidgets)
@@ -303,6 +310,10 @@ endif()
 target_link_libraries(ryte PRIVATE Qt6::Multimedia Qt6::MultimediaWidgets)
 target_compile_definitions(ryte PRIVATE RYTE_HAS_MULTIMEDIA=1)
 
+if(TARGET Qt6::WebSockets)
+	target_link_libraries(ryte PRIVATE Qt6::WebSockets)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_WEBSOCKETS=1)
+endif()
 if(TARGET Qt6::Sql)
 	target_link_libraries(ryte PRIVATE Qt6::Sql)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_SQL=1)
@@ -324,7 +335,7 @@ if(RYTE_DISASM)
 endif()
 
 if(WIN32)
-	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32 dbghelp psapi) # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets); dbghelp, psapi: stack traces and memory in logs and crash reports
+	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32 dbghelp psapi user32 gdi32) # user32, gdi32: AgentDisplay captures and drives the AI program window # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets); dbghelp, psapi: stack traces and memory in logs and crash reports
 elseif(APPLE)
 	target_link_libraries(ryte PRIVATE iconv "-framework Carbon") # legacy text encodings (TextCodec), input sources (InputSource)
 endif()
@@ -397,6 +408,45 @@ if(RYTE_EXTENSION_HOST)
 	else()
 		install(TARGETS ryte-exthost RUNTIME DESTINATION bin)
 	endif()
+endif()
+
+# ryte-player: the desktop game player that Dev Studio's game export copies next to a game.
+if(TARGET Qt6::Qml)
+	qt_add_executable(ryte-player src/player/main.cpp src/studio/game/GameRuntime.cpp)
+	qt_add_resources(ryte-player "player_engine" PREFIX "/engine" BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/engine FILES resources/engine/ryte-engine.js)
+	target_include_directories(ryte-player PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+	target_link_libraries(ryte-player PRIVATE Qt6::Gui Qt6::Qml Qt6::Multimedia)
+	target_compile_definitions(ryte-player PRIVATE RYTE_HAS_QML=1 RYTE_HAS_MULTIMEDIA=1)
+	set_target_properties(ryte-player PROPERTIES WIN32_EXECUTABLE ON MACOSX_BUNDLE OFF)
+	add_dependencies(ryte ryte-player)
+	if(APPLE)
+		add_custom_command(TARGET ryte POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ryte-player> $<TARGET_FILE_DIR:ryte>/
+			VERBATIM)
+	else()
+		install(TARGETS ryte-player RUNTIME DESTINATION bin)
+	endif()
+endif()
+
+# ryte-mcp: RYTE's window-free AI tools as an MCP server for command-line agents.
+qt_add_executable(ryte-mcp src/mcp/main.cpp src/ai/AiRyteTools.cpp src/editor/TextTools.cpp src/editor/ListNumbering.cpp
+	src/core/Settings.cpp src/core/Workspace.cpp src/reverse/BinaryFile.cpp src/reverse/Disassembler.cpp src/agent/AgentScreen.cpp
+	)
+target_include_directories(ryte-mcp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(ryte-mcp PRIVATE Qt6::Core Qt6::Gui Qt6::Network)
+target_compile_definitions(ryte-mcp PRIVATE RYTE_VERSION="${PROJECT_VERSION}")
+set_target_properties(ryte-mcp PROPERTIES WIN32_EXECUTABLE OFF MACOSX_BUNDLE OFF)
+if(RYTE_DISASM)
+	target_link_libraries(ryte-mcp PRIVATE capstone::capstone)
+	target_compile_definitions(ryte-mcp PRIVATE RYTE_HAS_DISASM=1)
+endif()
+add_dependencies(ryte ryte-mcp)
+if(APPLE)
+	add_custom_command(TARGET ryte POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ryte-mcp> $<TARGET_FILE_DIR:ryte>/
+		VERBATIM)
+else()
+	install(TARGETS ryte-mcp RUNTIME DESTINATION bin)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -592,6 +642,9 @@ elseif(RYTE_CLI)
 endif()
 
 # ---------------------------------------------------------------------------
+qt_add_resources(ryte "native_tools" PREFIX "/native" BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/native
+	FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/native/hotswap.py ${CMAKE_CURRENT_SOURCE_DIR}/resources/native/trace_archive.py ${CMAKE_CURRENT_SOURCE_DIR}/resources/native/ncu_source.py)
+
 # UI translations: translations/ryte_<lang>.ts -> :/i18n/ryte_<lang>.qm
 # Add a language by adding a .ts file; the app discovers it at runtime.
 # ---------------------------------------------------------------------------
@@ -690,4 +743,20 @@ if(RYTE_TESTS AND TARGET Qt6::Test)
 	add_test(NAME e2e_log_center COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_FILE:ryte> -DSCRIPT=${CMAKE_SOURCE_DIR}/tests/e2e/log-center.rytetest
 		-P ${CMAKE_SOURCE_DIR}/tests/e2e/log-center.cmake)
 	set_tests_properties(e2e_log_center PROPERTIES TIMEOUT 200)
+	# The AI's own hidden RYTE through ryte-mcp (AgentScreen): start, keys, typing, pictures, stop.
+	find_package(Python3 QUIET COMPONENTS Interpreter)
+	if(Python3_FOUND)
+		add_test(NAME e2e_agent_screen COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/e2e/agent_screen.py $<TARGET_FILE_DIR:ryte>/ryte-mcp ${CMAKE_SOURCE_DIR}/tests/e2e)
+		set_tests_properties(e2e_agent_screen PROPERTIES TIMEOUT 120 RESOURCE_LOCK ryte_gui_test_settings)
+	endif()
+	# Both E2E apps use Qt's shared test settings; do not race session/extension preferences.
+	set_tests_properties(e2e_keyboard_only e2e_log_center PROPERTIES RESOURCE_LOCK ryte_gui_test_settings)
+endif()
+
+# Last of ryte's post-build steps (strip above changes the binary): sign the bundle so macOS keeps the user's
+# Screen Recording and Accessibility permission (the AI plays programs, AgentDisplay) across rebuilds.
+if(APPLE)
+	add_custom_command(TARGET ryte POST_BUILD
+		COMMAND codesign --force --sign - --identifier io.github.korscripterdev.ryte "-r=designated => identifier \"io.github.korscripterdev.ryte\"" $<TARGET_BUNDLE_DIR:ryte>
+		VERBATIM)
 endif()

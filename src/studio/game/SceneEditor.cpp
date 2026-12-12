@@ -137,6 +137,9 @@ SceneEditor::SceneEditor(const QString &path, QWidget *parent)
 	tabs->addTab(m_watch, tr("Watch"));
 	buildTilesTab(tabs);
 	buildAnimatorTab(tabs);
+	buildTimelineTab(tabs);
+	buildAssetsTab(tabs);
+	buildLogicTab(tabs);
 	split->addWidget(tabs);
 	split->setStretchFactor(1, 1);
 	split->setSizes({ 180, 760, 300 });

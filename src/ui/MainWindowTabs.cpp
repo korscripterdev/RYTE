@@ -446,6 +446,10 @@ bool MainWindow::restoreEditorLayout(const QVariantMap &layout)
 		return false; // a single group: the plain file list does the job
 	}
 	restoreLayoutNode(layout, m_groups.first());
+	// a group of views that do not come back (AI Screen, Dev Studio home) or of deleted files would stay as a blank area
+	for (QTabWidget *g : QList<QTabWidget *>(m_groups)) {
+		if (g->count() == 0 && m_groups.size() > 1) removeGroup(g);
+	}
 	return true;
 }
 

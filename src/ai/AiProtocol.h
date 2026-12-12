@@ -41,6 +41,7 @@ struct Message {
 	QString toolCallId;		   // tool result
 	QString toolName;
 	bool isError = false;
+	QString imagePath; // tool result: a picture the model sees (JPEG or PNG; the newest few are sent)
 };
 
 QJsonObject messageToJson(const Message &m);

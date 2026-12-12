@@ -156,6 +156,10 @@ void MainWindow::setupAi()
 		showSidePanel(m_aiPanelIndex);
 		m_aiPanel->ask(tr("Find the bugs in the selected code and show a corrected version."));
 	}), QStringLiteral("bug"));
+	addCommand(menu, QT_TR_NOOP("Build Agent: Build and Fix with AI"), QKeySequence(), whenOn([this] { startBuildAgent(); }), QStringLiteral("build"));
+	addCommand(menu, QT_TR_NOOP("Build Agent: Stop"), QKeySequence(), [this] {
+		if (m_buildAgentRound > 0) stopBuildAgent(tr("Stopped."), Toast::Info);
+	}, QStringLiteral("stop"));
 	menu->addSeparator();
 	addCommand(menu, QT_TR_NOOP("AI: Set API Key…"), QKeySequence(), [this] { setAiApiKey(QString()); }, QStringLiteral("shield"));
 	menu->addSeparator();

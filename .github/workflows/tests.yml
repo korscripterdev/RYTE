@@ -35,7 +35,7 @@ jobs:
           host: ${{ matrix.host }}
           target: desktop
           arch: ${{ matrix.arch }}
-          modules: 'qtmultimedia'
+          modules: 'qtmultimedia qtwebsockets'
           cache: true
 
       - name: MSVC developer environment

@@ -35,7 +35,7 @@ jobs:
           host: linux
           target: desktop
           arch: linux_gcc_64
-          modules: 'qtmultimedia qtimageformats qtpdf'
+          modules: 'qtmultimedia qtimageformats qtpdf qtwebsockets'
           cache: true
 
       - name: Rust

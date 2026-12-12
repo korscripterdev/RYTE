@@ -1,5 +1,7 @@
 #include "ai/AgentWorkspace.h"
 
+#include "agent/AgentDisplay.h"
+
 #include "ai/AgentChanges.h"
 
 #include "ai/AiCli.h"
@@ -10,6 +12,7 @@
 #include "ui/ReadableBrowser.h"
 
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDesktopServices>
@@ -68,6 +71,7 @@ AgentWorkspace::AgentWorkspace(const QString &folder, QWidget *parent)
 	m_add = new QPushButton(RYTE_THEME.icon(QStringLiteral("plus")), tr("Add Agent"), this);
 	m_add->setObjectName(QStringLiteral("AddWorkspaceAgent"));
 	m_start = new QPushButton(RYTE_THEME.icon(QStringLiteral("play")), tr("Start Team"), this);
+	m_start->setObjectName(QStringLiteral("Primary"));
 	m_start->setObjectName(QStringLiteral("StartAgentTeam"));
 	m_stop = new QPushButton(RYTE_THEME.icon(QStringLiteral("stop")), tr("Stop"), this);
 	bar->addWidget(m_add); bar->addWidget(m_start); bar->addWidget(m_stop);
@@ -144,8 +148,11 @@ AgentWorkspace::AgentWorkspace(const QString &folder, QWidget *parent)
 	m_model->setInsertPolicy(QComboBox::NoInsert);
 	m_model->lineEdit()->setPlaceholderText(tr("Use CLI default, or type a model ID"));
 	m_access = new QComboBox(settings);
-	m_access->addItem(tr("Analyze and plan"), false);
-	m_access->addItem(tr("Allow file edits"), true);
+	m_access->addItem(tr("Analyze and plan"), 0);
+	m_access->addItem(tr("Allow file edits"), 1);
+	m_access->addItem(tr("Build, run and play apps"), 2);
+	m_access->setItemData(2, tr("Runs commands without asking and starts the programs it builds; it sees and clicks their windows with RYTE's win_ tools. "
+								"Use it only in folders you trust."), Qt::ToolTipRole);
 	form->addRow(tr("Agent name"), m_name);
 	form->addRow(tr("Role"), m_role);
 	form->addRow(tr("Provider"), m_backend);
@@ -263,7 +270,11 @@ AgentWorkspace::AgentWorkspace(const QString &folder, QWidget *parent)
 	connect(m_objective, &QPlainTextEdit::textChanged, this, [this] { if (!m_loading) m_saveTimer.start(); });
 	connect(&m_runner, &AgentWork::Runner::delta, this, [this](const QString &text) { m_live += text; if (!m_renderTimer.isActive()) m_renderTimer.start(); });
 	connect(&m_runner, &AgentWork::Runner::activity, this, [this](const QString &text) { m_activity = text; refreshState(); });
+	connect(&m_runner, &AgentWork::Runner::started, this, [this](qint64 pid) {
+		if (m_watchedAllowRun && pid > 0) { m_watchedAgent = pid; AgentDisplay::watchAgent(pid); }
+	});
 	connect(&m_runner, &AgentWork::Runner::finished, this, [this](bool ok, bool stopped, const QString &text, const QString &error) {
+		if (m_watchedAgent) { AgentDisplay::unwatchAgent(m_watchedAgent); m_watchedAgent = 0; }
 		const QString id = m_activeId;
 		m_activeId.clear(); m_live.clear(); m_activity.clear();
 		m_states[id] = ok ? tr("Completed") : stopped ? tr("Stopped") : tr("Failed");
@@ -324,6 +335,7 @@ AgentWorkspace::~AgentWorkspace()
 {
 	m_closing = true;
 	m_queue.clear();
+	if (m_watchedAgent) { AgentDisplay::unwatchAgent(m_watchedAgent); m_watchedAgent = 0; }
 	disconnect(&m_runner, nullptr, this, nullptr);
 	m_runner.stop();
 	if (m_login) m_login->close();
@@ -450,7 +462,7 @@ void AgentWorkspace::selectAgent()
 	if (a && !a->model.isEmpty()) m_model->setCurrentText(a->model);
 	else m_model->setCurrentIndex(0);
 	m_task->setPlainText(a ? a->task : QString());
-	m_access->setCurrentIndex(a && a->allowEdits ? 1 : 0);
+	m_access->setCurrentIndex(a && a->allowRun ? 2 : a && a->allowEdits ? 1 : 0);
 	m_loading = false;
 	refreshState(); render();
 	if (a && !m_connections.contains(a->backend)) probe(a->backend);
@@ -465,7 +477,8 @@ void AgentWorkspace::updateAgent()
 	a->task = m_task->toPlainText().left(24000);
 	a->backend = m_backend->currentData().toString();
 	a->model = m_model->currentIndex() == 0 && m_model->currentText() == m_model->itemText(0) ? QString() : m_model->currentText().trimmed();
-	a->allowEdits = m_access->currentData().toBool();
+	a->allowEdits = m_access->currentData().toInt() >= 1;
+	a->allowRun = m_access->currentData().toInt() == 2;
 	m_states[a->id] = tr("Ready");
 	rebuildList(); refreshState(); m_saveTimer.start();
 }
@@ -575,7 +588,16 @@ void AgentWorkspace::runNext()
 	append(job.agent.id, job.team ? QStringLiteral("team") : QStringLiteral("user"), job.request);
 	m_activeId = job.agent.id; m_live.clear(); m_activity.clear();
 	m_status->setText(tr("Running %1 · %2 remaining").arg(job.agent.name).arg(m_queue.size()));
-	m_runner.start(exe, AgentWork::arguments(job.agent), request, m_folder, Env::environment());
+	QStringList args = AgentWork::arguments(job.agent);
+	QProcessEnvironment env = Env::environment();
+#ifdef Q_OS_WIN
+	const QString mcp = QCoreApplication::applicationDirPath() + QStringLiteral("/ryte-mcp.exe");
+#else
+	const QString mcp = QCoreApplication::applicationDirPath() + QStringLiteral("/ryte-mcp");
+#endif
+	AgentWork::addRyteTools(job.agent, QFileInfo::exists(mcp) ? mcp : QString(), &args, &env);
+	m_watchedAllowRun = job.agent.allowRun; // on started(): move any window it opens off the user's screen (it sometimes ignores win_start)
+	m_runner.start(exe, args, request, m_folder, env);
 	rebuildList(); refreshState(); render(); save(); emit modificationChanged(true);
 }
 
@@ -583,6 +605,7 @@ void AgentWorkspace::stop()
 {
 	for (const auto &job : m_queue) m_states[job.agent.id] = tr("Stopped");
 	m_queue.clear();
+	if (m_watchedAgent) { AgentDisplay::unwatchAgent(m_watchedAgent); m_watchedAgent = 0; }
 	m_runner.stop();
 	rebuildList(); refreshState();
 }

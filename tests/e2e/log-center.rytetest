@@ -76,7 +76,7 @@ type COMMAND.LOG.STATISTICS\n
 expect Command
 keys Ctrl+Alt+;
 type COMMAND.LOG.EXPORT "${RYTE_LOG_DIR}/exports/e2e.html"\n
-expect events exported
+expect 1 event exported
 keys Ctrl+Alt+;
 type COMMAND.LOG.EXPORT "${RYTE_LOG_DIR}/exports/e2e.csv"\n
 keys Ctrl+Alt+;

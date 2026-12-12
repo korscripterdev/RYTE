@@ -308,13 +308,15 @@ void AiChatPanel::buildPermissionsMenu(QMenu *menu)
 {
 	const QList<QPair<AiPermissions::Kind, QString>> kinds { { AiPermissions::Kind::WriteFile, tr("Write files") },
 		{ AiPermissions::Kind::EditFile, tr("Edit files") }, { AiPermissions::Kind::DeleteFile, tr("Delete files") },
-		{ AiPermissions::Kind::RunCommand, tr("Run commands") }, { AiPermissions::Kind::RunRemote, tr("Run commands on SSH hosts") } };
+		{ AiPermissions::Kind::RunCommand, tr("Run commands") }, { AiPermissions::Kind::RunRemote, tr("Run commands on SSH hosts") },
+		{ AiPermissions::Kind::Record, tr("Record RYTE's window") } };
 	const QList<QPair<AiPermissions::Mode, QString>> modes { { AiPermissions::Mode::Ask, tr("Ask every time") },
 		{ AiPermissions::Mode::Auto, tr("Let RYTE judge the risk") }, { AiPermissions::Mode::Allow, tr("Allow all") } };
 	for (const auto &kind : kinds) {
 		QMenu *sub = menu->addMenu(kind.second);
 		auto *group = new QActionGroup(sub);
 		for (const auto &mode : modes) {
+			if (kind.first == AiPermissions::Kind::Record && mode.first == AiPermissions::Mode::Auto) continue; // a recording always shows the screen
 			QAction *action = sub->addAction(mode.second);
 			action->setCheckable(true);
 			group->addAction(action);
@@ -345,6 +347,27 @@ void AiChatPanel::buildPermissionsMenu(QMenu *menu)
 		connect(studio, &QMenu::aboutToShow, action, [action, value] { action->setChecked(Settings::stringValue("ai.permissions.studio") == value); });
 		connect(action, &QAction::triggered, this, [value] { Settings::setValue(QStringLiteral("ai.permissions.studio"), value); });
 	}
+	menu->addSeparator();
+	menu->addAction(tr("Give the AI Full Access…"), this, [this] {
+		if (QMessageBox::warning(this, tr("Give the AI Full Access"),
+				tr("The AI will write, edit and delete files, run commands (also on your SSH hosts), change Studio editors and record RYTE's window "
+				   "without asking you, including mistakes it makes. File changes can be undone from the Changes page; commands and recordings "
+				   "cannot. Every action is still shown in the chat and the Log Center.\n\nGive the AI full access?"),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+			!= QMessageBox::Yes) {
+			return;
+		}
+		m_settingPermission = true;
+		AiPermissions::setEveryMode(AiPermissions::Mode::Allow);
+		m_settingPermission = false;
+		note(tr("Full access: the AI no longer asks before acting. ⋯ › Permissions › Ask Before Everything takes it back."));
+	});
+	menu->addAction(tr("Ask Before Everything"), this, [this] {
+		m_settingPermission = true;
+		AiPermissions::setEveryMode(AiPermissions::Mode::Ask);
+		m_settingPermission = false;
+		note(tr("The AI asks before every change, command and recording again."));
+	});
 	menu->addSeparator();
 	menu->addAction(tr("Permission Settings…"), this, [this] { emit openSettingsRequested(QStringLiteral("ai.permissions.")); });
 }

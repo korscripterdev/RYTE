@@ -138,7 +138,7 @@ void LspClient::start()
 		{ "clientInfo", QJsonObject { { "name", "RYTE" }, { "version", QStringLiteral(RYTE_VERSION) } } },
 		{ "rootUri", toUri(m_rootPath) },
 		{ "rootPath", m_target.toRemote(m_rootPath) },
-		{ "workspaceFolders", QJsonArray { QJsonObject { { "uri", toUri(m_rootPath) }, { "name", QFileInfo(m_rootPath).fileName() } } } },
+		{ "workspaceFolders", [this] { QJsonArray folders; for (const auto &path : m_workspaceFolders.isEmpty()?QStringList{m_rootPath}:m_workspaceFolders) folders.append(QJsonObject{{"uri",toUri(path)},{"name",QFileInfo(path).fileName()}}); return folders; }() },
 		{ "capabilities", capabilities },
 	};
 	QJsonObject initParams = params;
@@ -272,7 +272,7 @@ void LspClient::handleMessage(const QJsonObject &message)
 		} else if (method == QLatin1String("workspace/codeLens/refresh")) {
 			emit refreshRequested(QStringLiteral("codeLens"));
 		} else if (method == QLatin1String("workspace/workspaceFolders")) {
-			result = QJsonArray { QJsonObject { { "uri", toUri(m_rootPath) }, { "name", QFileInfo(m_rootPath).fileName() } } };
+			QJsonArray folders;for(const auto &path:m_workspaceFolders.isEmpty()?QStringList{m_rootPath}:m_workspaceFolders)folders.append(QJsonObject{{"uri",toUri(path)},{"name",QFileInfo(path).fileName()}});result=folders;
 		}
 		sendMessage(QJsonObject { { "jsonrpc", "2.0" }, { "id", id }, { "result", result } });
 		return;
@@ -999,4 +999,13 @@ void LspClient::notifyConfigurationChanged()
 		const QJsonValue settings = m_configProvider ? m_configProvider(QString()) : QJsonValue(QJsonObject());
 		sendNotification(QStringLiteral("workspace/didChangeConfiguration"), QJsonObject { { "settings", settings.isNull() ? QJsonValue(QJsonObject()) : settings } });
 	}
+}
+
+void LspClient::setWorkspaceFolders(const QStringList &folders)
+{
+	QStringList next=folders;if(next.isEmpty())next<<m_rootPath;next.removeDuplicates();
+	const auto before=m_workspaceFolders.isEmpty()?QStringList{m_rootPath}:m_workspaceFolders;if(next==before)return;
+	QJsonArray added,removed;for(const auto &path:next)if(!before.contains(path))added.append(QJsonObject{{"uri",toUri(path)},{"name",QFileInfo(path).fileName()}});for(const auto &path:before)if(!next.contains(path))removed.append(QJsonObject{{"uri",toUri(path)},{"name",QFileInfo(path).fileName()}});
+	m_workspaceFolders=next;
+	if(isReady())sendNotification(QStringLiteral("workspace/didChangeWorkspaceFolders"),QJsonObject{{"event",QJsonObject{{"added",added},{"removed",removed}}}});
 }

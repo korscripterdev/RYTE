@@ -70,6 +70,8 @@ private:
 	AgentWork::Runner m_runner;
 	QString m_activeId;
 	QString m_activeStage;
+	qint64 m_watchedAgent = 0; // the running agent whose stray windows AgentDisplay moves out of sight
+	bool m_watchedAllowRun = false; // whether the current job may run programs (so its windows are caught)
 	QList<AgentWork::Agent> m_crew; // the team of the current run, for queueing the work after the assignment step
 	QString m_topic;
 	QString m_live;

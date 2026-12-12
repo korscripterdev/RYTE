@@ -42,6 +42,7 @@ public:
 
 	// Returns a running client, or nullptr while it is starting/installing (clientReady fires later).
 	LspClient *clientFor(const QString &languageId);
+	QList<LspClient *> symbolClients();
 	QString statusFor(const QString &serverId) const;  // state key: idle, installing, starting, ready, stopped, install-failed, not-installed
 	QString statusText(const QString &serverId) const; // translated, for display
 

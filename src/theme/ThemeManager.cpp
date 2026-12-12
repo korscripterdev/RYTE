@@ -656,6 +656,20 @@ QToolButton::menu-button:hover { background: %5; border-radius: %4; }
 QToolButton::menu-arrow { image: url(:/icons/chevron-muted.svg); width: 10px; height: 10px; }
 )").arg(surfaceAlt, bw, border, rs, hover, accent, muted, accentText, rgba(t.color("accent").lighter(115)));
 
+	// Tool pages (agents, databases, containers, profiles…): flat toolbar buttons like current
+	// editors, instead of a row of boxed buttons; the primary action keeps its accent fill.
+	QString toolPages;
+	for (const char *c : { "AgentWorkspace", "AgentChanges", "ApiView", "CodeMapView", "CoverageView", "CronView", "DbView", "DockerView",
+			 "LoadTestView", "LogView", "NotebookEditor", "PcapView", "PortsView", "ProfileView", "SbomView", "TranslationEditor", "RecoveryCenter" }) {
+		toolPages += (toolPages.isEmpty() ? QString() : QStringLiteral(", ")) + QString::fromLatin1(c) + QStringLiteral(" QPushButton");
+	}
+	qss += toolPages + QStringLiteral(R"( { background: transparent; border: %1 solid transparent; color: %2; padding: 5px 10px; font-weight: 500; }
+)").arg(bw, muted);
+	qss += QString(toolPages).replace(QStringLiteral(" QPushButton"), QStringLiteral(" QPushButton:hover")) + QStringLiteral(" { background: %1; color: %2; }\n").arg(hover, text);
+	qss += QString(toolPages).replace(QStringLiteral(" QPushButton"), QStringLiteral(" QPushButton:checked")) + QStringLiteral(" { background: %1; color: %2; border-color: %3; }\n").arg(surfaceAlt, text, border);
+	qss += QString(toolPages).replace(QStringLiteral(" QPushButton"), QStringLiteral(" QPushButton:disabled")) + QStringLiteral(" { background: transparent; color: %1; }\n").arg(rgba(t.color("textMuted").darker(140)));
+	qss += QString(toolPages).replace(QStringLiteral(" QPushButton"), QStringLiteral(" QPushButton#Primary")) + QStringLiteral(" { background: %1; color: %2; border: none; font-weight: 600; padding: 5px 14px; }\n").arg(accent, accentText);
+
 	// Inputs.
 	qss += QStringLiteral(R"(
 QLineEdit, QPlainTextEdit#Input, QTextEdit#Input, QSpinBox, QDoubleSpinBox, QComboBox, QDateEdit, QTimeEdit, QDateTimeEdit, QKeySequenceEdit {

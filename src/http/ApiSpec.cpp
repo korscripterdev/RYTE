@@ -7,6 +7,8 @@
 #include <QJsonDocument>
 #include <QUrl>
 #include <QUrlQuery>
+#include <cmath>
+#include <limits>
 
 namespace ApiSpec {
 
@@ -138,10 +140,21 @@ QJsonValue example(const QJsonValue &schemaValue, const QJsonObject &root, int d
 	}
 	if (type == QLatin1String("array")) {
 		const QJsonValue item = example(s.value(QLatin1String("items")), root, depth + 1);
-		return item.isUndefined() || item.isNull() ? QJsonArray() : QJsonArray { item };
+		QJsonArray values;
+		const int count=qBound(0,s.value("minItems").toInt(1),64);
+		const int maximum=s.value("maxItems").toInt(count);
+		for(int i=0;i<qMin(count,maximum);++i)values.append(item);
+		return values;
 	}
 	if (type == QLatin1String("integer") || type == QLatin1String("number")) {
-		return 0;
+		const bool integer=type==QLatin1String("integer");double minimum=s.value("minimum").toDouble(-1e12),maximum=s.value("maximum").toDouble(1e12);
+		if(s.value("exclusiveMinimum").isDouble())minimum=integer?std::floor(s.value("exclusiveMinimum").toDouble())+1:std::nextafter(s.value("exclusiveMinimum").toDouble(),std::numeric_limits<double>::infinity());
+		else if(s.value("exclusiveMinimum").toBool())minimum=integer?std::floor(minimum)+1:std::nextafter(minimum,std::numeric_limits<double>::infinity());
+		if(s.value("exclusiveMaximum").isDouble())maximum=integer?std::ceil(s.value("exclusiveMaximum").toDouble())-1:std::nextafter(s.value("exclusiveMaximum").toDouble(),-std::numeric_limits<double>::infinity());
+		else if(s.value("exclusiveMaximum").toBool())maximum=integer?std::ceil(maximum)-1:std::nextafter(maximum,-std::numeric_limits<double>::infinity());
+		if(integer){minimum=std::ceil(minimum);maximum=std::floor(maximum);}if(minimum>maximum)return QJsonValue();
+		double value=qBound(minimum,0.0,maximum);const double multiple=s.value("multipleOf").toDouble();if(multiple>0){value=std::ceil(value/multiple)*multiple;if(value>maximum)value=std::floor(maximum/multiple)*multiple;if(value<minimum)return QJsonValue();}
+		return value;
 	}
 	if (type == QLatin1String("boolean")) {
 		return true;

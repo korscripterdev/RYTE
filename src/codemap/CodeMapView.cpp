@@ -1,5 +1,7 @@
 #include "codemap/CodeMapView.h"
 
+#include "codemap/CallGraph3D.h"
+
 #include "theme/ThemeManager.h"
 
 #include <QFutureWatcher>
@@ -191,6 +193,9 @@ CodeMapView::CodeMapView(const QString &root, QWidget *parent)
 	m_filter->setClearButtonEnabled(true);
 	m_status = new QLabel(this);
 	bar->addWidget(m_analyze);
+	auto *compiler = new QPushButton(tr("Compiler AST"), this);
+	bar->addWidget(compiler);
+	connect(compiler, &QPushButton::clicked, this, [this] { if (!m_analyze->isEnabled()) return; m_compiler = true; analyze(); });
 	bar->addWidget(m_filter, 1);
 	bar->addWidget(m_status, 2);
 	layout->addLayout(bar);
@@ -211,6 +216,10 @@ CodeMapView::CodeMapView(const QString &root, QWidget *parent)
 	m_files = graphView(filesSplit, this);
 	filesSplit->setSizes({ 260, 700 });
 	m_tabs->addTab(filesSplit, tr("File Dependencies"));
+
+	m_calls3d = new CallGraph3D(m_tabs);
+	m_calls3d->activated = [this](const QString &file, int line) { emit openLocation(file, line); };
+	m_tabs->addTab(m_calls3d, tr("Calls in 3D"));
 
 	m_complexity = table({ tr("Function"), tr("Complexity"), tr("Lines"), tr("File") }, m_tabs);
 	m_tabs->addTab(m_complexity, tr("Complexity"));
@@ -248,12 +257,16 @@ void CodeMapView::analyze()
 		m_map = watcher->result();
 		watcher->deleteLater();
 		m_analyze->setEnabled(true);
+		m_calls3d->setMap(m_map);
 		m_status->setText(tr("%n file(s)", nullptr, m_map.files) + QStringLiteral(" · ") + tr("%n class(es)", nullptr, int(m_map.classes.size())) + QStringLiteral(" · ")
 			+ tr("%n function(s)", nullptr, int(m_map.functions.size())) + (m_map.truncated ? QStringLiteral(" · ") + tr("stopped at the file limit") : QString()));
+		if (!m_map.diagnostics.isEmpty()) m_status->setText(m_status->text()+QStringLiteral(" · ")+m_map.diagnostics.join(QLatin1Char('\n')));
+		if (m_map.compilerBacked) m_status->setText(tr("Compiler AST")+QStringLiteral(" · ")+m_status->text());
 		fill();
 	});
 	const QString root = m_root;
-	watcher->setFuture(QtConcurrent::run([root] { return CodeMap::analyze(root); }));
+	const bool compiler=m_compiler; m_compiler=false;
+	watcher->setFuture(QtConcurrent::run([root,compiler] { return compiler ? CodeMap::analyzeCompiler(root) : CodeMap::analyze(root); }));
 }
 
 void CodeMapView::fill()
@@ -264,10 +277,10 @@ void CodeMapView::fill()
 	m_functionList->clear();
 	for (int i = 0; i < m_map.functions.size(); ++i) {
 		const CodeMap::Function &f = m_map.functions.at(i);
-		if (!matches(f.name)) {
+		if (!matches(f.name) && !matches(f.displayName)) {
 			continue;
 		}
-		auto *item = new QListWidgetItem(f.name, m_functionList);
+		auto *item = new QListWidgetItem(f.displayName.isEmpty()?f.name:f.displayName, m_functionList);
 		item->setToolTip(QStringLiteral("%1:%2").arg(f.file).arg(f.line));
 		item->setData(FileRole, f.file);
 		item->setData(LineRole, f.line);
@@ -297,12 +310,12 @@ void CodeMapView::fill()
 	m_unused->clear();
 	const QColor warn = RYTE_THEME.theme().color("warning"), error = RYTE_THEME.theme().color("error");
 	for (const CodeMap::Function &f : std::as_const(m_map.functions)) {
-		if (!matches(f.name)) {
+		if (!matches(f.name) && !matches(f.displayName)) {
 			continue;
 		}
 		const QString where = QStringLiteral("%1:%2").arg(f.file).arg(f.line);
 		if (f.complexity >= 5) {
-			auto *item = new NumberItem(m_complexity, { f.name, QString::number(f.complexity), QString::number(f.lines), where });
+			auto *item = new NumberItem(m_complexity, { f.displayName.isEmpty()?f.name:f.displayName, QString::number(f.complexity), QString::number(f.lines), where });
 			item->setData(0, FileRole, f.file);
 			item->setData(0, LineRole, f.line);
 			if (f.complexity > 10) {
@@ -310,7 +323,7 @@ void CodeMapView::fill()
 			}
 		}
 		if (CodeMap::possiblyUnused(f)) {
-			auto *item = new NumberItem(m_unused, { f.name, QString::number(f.lines), where });
+			auto *item = new NumberItem(m_unused, { f.displayName.isEmpty()?f.name:f.displayName, QString::number(f.lines), where });
 			item->setData(0, FileRole, f.file);
 			item->setData(0, LineRole, f.line);
 		}

@@ -4,8 +4,8 @@
 
 #include <functional>
 
-// Reads what a file holds (length, picture size, frame rate, sound and video streams) with Qt's
-// media backend, which ships with RYTE: nothing has to be installed.
+// Reads length, picture size, frame rate and streams with Qt's media backend; uses an
+// installed ffprobe when Qt's FFmpeg backend is absent to avoid native metadata races.
 namespace MediaCodec {
 
 MediaInfo probe(const QString &path, QString *error = nullptr, int timeoutMs = 15000);

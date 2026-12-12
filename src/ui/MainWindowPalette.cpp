@@ -3,6 +3,10 @@
 #include "core/FileSearch.h"
 #include "core/Hangul.h"
 #include "core/Workspace.h"
+#include "lsp/LanguageServers.h"
+#include <QTimer>
+#include <QFutureWatcher>
+#include <QtConcurrent>
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
 #include "editor/CodeEditor.h"
@@ -67,36 +71,30 @@ void MainWindow::showHierarchy(const QString &kind, const QString &direction)
 
 void MainWindow::workspaceSymbols()
 {
-	CodeEditorTab *tab = currentCodeTab();
-	LspClient *client = tab ? tab->editor()->lspClient() : nullptr;
-	if (!client || !client->hasCapability(QStringLiteral("workspaceSymbolProvider"))) {
-		notify(tr("Open a file with a language server to search its symbols"), Toast::Info);
-		return;
-	}
-	QPointer<LspClient> guard(client);
-	QPointer<MainWindow> self(this);
-	m_palette->openDynamic(tr("Search symbols in the workspace"), [guard, self](const QString &query, std::function<void(QList<PaletteItem>)> done) {
-		if (!guard || query.trimmed().isEmpty()) {
-			done({});
-			return;
-		}
-		guard->requestWorkspaceSymbols(query.trimmed(), [self, done](QList<LspHierarchyItem> symbols) {
-			QList<PaletteItem> items;
-			for (const LspHierarchyItem &s : std::as_const(symbols)) {
-				const QString path = s.path;
-				const int line = s.line;
-				const int column = s.character;
-				const QString detail = (s.detail.isEmpty() ? QString() : s.detail + QStringLiteral("  ·  ")) + FileSearch::displayPath(path);
-				items << PaletteItem { s.name, detail, s.kind == 12 || s.kind == 6 ? QStringLiteral("play") : QStringLiteral("list-tree"),
-					[self, path, line, column] {
-						if (self) {
-							self->openFile(path, line, column);
-						}
-					} };
-			}
+	const auto running=LanguageServers::instance().symbolClients();
+	if(running.isEmpty()){notify(tr("Open a file with a language server to search its symbols"),Toast::Info);return;}
+	QPointer<MainWindow> self(this);QList<QPointer<LspClient>> clients;for(auto *client:running)clients<<client;
+	m_palette->openDynamic(tr("Search symbols in the workspace"),[clients,self](const QString &query,std::function<void(QList<PaletteItem>)> done){
+		if(query.trimmed().isEmpty()||!self){done({});return;}
+		auto pending=std::make_shared<int>(0);auto finished=std::make_shared<bool>(false);auto collected=std::make_shared<QList<LspHierarchyItem>>();
+		auto complete=[self,done,finished,collected]{if(*finished||!self)return;*finished=true;QList<PaletteItem> items;QSet<QString> seen;
+			std::stable_sort(collected->begin(),collected->end(),[](const auto &a,const auto &b){return a.name<b.name;});
+			for(const auto &s:*collected){const auto key=s.path+QLatin1Char(':')+QString::number(s.line)+QLatin1Char(':')+s.name;if(seen.contains(key))continue;seen.insert(key);const auto path=s.path;const int line=s.line,column=s.character;items<<PaletteItem{s.name,(s.detail.isEmpty()?QString():s.detail+QStringLiteral(" · "))+FileSearch::displayPath(path),s.kind==12||s.kind==6?QStringLiteral("play"):QStringLiteral("list-tree"),[self,path,line,column]{if(self)self->openFile(path,line,column);}};}
 			done(items);
-		});
+		};
+		for(const auto &client:clients)if(client&&client->isReady())++*pending;
+		if(!*pending){complete();return;}
+		QTimer::singleShot(7000,self,complete);
+		for(const auto &client:clients)if(client&&client->isReady())client->requestWorkspaceSymbols(query.trimmed(),[collected,pending,finished,complete](const QList<LspHierarchyItem> &symbols){if(*finished)return;*collected+=symbols;if(--*pending==0)complete();});
 	});
+}
+
+void MainWindow::recentlyChangedFiles()
+{
+	const auto roots=Workspace::paths();if(roots.isEmpty())return;
+	auto *watcher=new QFutureWatcher<QList<QFileInfo>>(this);
+	connect(watcher,&QFutureWatcher<QList<QFileInfo>>::finished,this,[this,watcher]{QList<PaletteItem> items;const auto files=watcher->result();watcher->deleteLater();for(const auto &file:files){const auto path=file.absoluteFilePath();items<<PaletteItem{file.fileName(),file.lastModified().toString(Qt::ISODate)+QStringLiteral(" · ")+FileSearch::displayPath(path),QStringLiteral("file-code"),[this,path]{openFile(path);}};}m_palette->open(items,tr("Files: Recently Changed…"));});
+	watcher->setFuture(QtConcurrent::run([roots]{QList<QFileInfo> files;QStringList pending=roots;int visited=0;const QSet<QString> excluded{QStringLiteral(".git"),QStringLiteral("node_modules"),QStringLiteral("build"),QStringLiteral("target"),QStringLiteral(".venv"),QStringLiteral("vendor"),QStringLiteral(".ryte")};while(!pending.isEmpty()&&visited<50000){const auto folder=pending.takeLast();for(const auto &entry:QDir(folder).entryInfoList(QDir::Files|QDir::Dirs|QDir::NoDotAndDotDot|QDir::Hidden)){if(++visited>50000)break;if(entry.isSymLink())continue;if(entry.isDir()){if(!excluded.contains(entry.fileName()))pending<<entry.absoluteFilePath();}else files<<entry;}}std::stable_sort(files.begin(),files.end(),[](const auto &a,const auto &b){return a.lastModified()>b.lastModified();});return files.mid(0,200);}));
 }
 
 void MainWindow::newSearchEditor(bool fromSearchView)

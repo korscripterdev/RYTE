@@ -414,6 +414,8 @@ void AiChatPanel::focusInput()
 
 void AiChatPanel::newChat()
 {
+	m_screenAllowed = false; // a new chat asks again before driving a RYTE copy
+	m_windowAllowed = false;
 	if (m_agentRunner && m_agentRunner->busy()) return;
 	dropQuestion();
 	if (m_client.busy()) {
@@ -775,6 +777,7 @@ QList<Ai::Tool> AiChatPanel::tools() const
 					{ QStringLiteral("kind") }) });
 		}
 	}
+	t.append(ryteTools());
 	t.append({ QStringLiteral("ask_user"),
 		QStringLiteral("Ask the user a question with answers to pick (2 to 6 short options); they may also type their own. Use it when a choice is the user's to make; the answer comes back as the result."),
 		schema({ { QStringLiteral("question"), prop("string", QStringLiteral("The question, one or two sentences")) },
@@ -883,6 +886,7 @@ void AiChatPanel::runTools(QList<Ai::ToolCall> calls)
 		m.toolCallId = call.id;
 		m.toolName = call.name;
 		m.isError = isError;
+		m.imagePath = std::exchange(m_toolImage, QString());
 		m_messages.append(m);
 		render();
 		runTools(calls);
@@ -1219,6 +1223,9 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 		runCommandTool(call, std::move(done));
 		return;
 	}
+	if (runRyteTool(call, done)) {
+		return;
+	}
 	done(QStringLiteral("Unknown tool %1").arg(call.name), true);
 }
 
@@ -1230,7 +1237,9 @@ void AiChatPanel::note(const QString &text)
 
 void AiChatPanel::setBusy(bool busy)
 {
+	const bool ended = m_busy && !busy;
 	m_busy = busy;
+	if (ended) QTimer::singleShot(0, this, &AiChatPanel::turnFinished); // after the caller has saved the chat
 	m_agentSwitch->setEnabled(!busy);
 	m_newChatButton->setEnabled(!busy || m_selectedAgentId.isEmpty());
 	m_send->setText(busy ? tr("Stop") : tr("Send"));
@@ -1410,7 +1419,7 @@ void AiChatPanel::setStudio(const QString &studio)
 	save();
 	m_studioChats.insert(m_studio, m_chatId);
 	m_studio = studio;
-	m_title->setText(studio == QLatin1String("dev") ? tr("AI CHAT · DEV STUDIO") : studio == QLatin1String("designer") ? tr("AI CHAT · DESIGNER STUDIO") : tr("AI CHAT"));
+	m_title->setText(studio == QLatin1String("dev") ? tr("AI CHAT · DEV STUDIO") : studio == QLatin1String("designer") ? tr("AI CHAT · DESIGNER STUDIO") : studio == QLatin1String("hack") ? tr("AI CHAT · HACKABLE STUDIO") : tr("AI CHAT"));
 	const QString path = chatsDir() + QLatin1Char('/') + m_studioChats.value(studio) + QStringLiteral(".json");
 	if (m_studioChats.contains(studio) && QFileInfo::exists(path)) {
 		openChat(path);

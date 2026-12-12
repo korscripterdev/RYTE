@@ -152,7 +152,7 @@ QString integrationDir()
 
 QProcessEnvironment terminalEnvironment()
 {
-	QProcessEnvironment env = Env::environment();
+	QProcessEnvironment env = Env::programEnvironment();
 	env.insert(QStringLiteral("TERM"), QStringLiteral("xterm-256color"));
 	env.insert(QStringLiteral("COLORTERM"), QStringLiteral("truecolor"));
 	env.insert(QStringLiteral("TERM_PROGRAM"), QStringLiteral("RYTE"));

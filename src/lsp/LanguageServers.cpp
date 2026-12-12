@@ -1,4 +1,5 @@
 #include "lsp/LanguageServers.h"
+#include "core/Workspace.h"
 
 #include "core/Env.h"
 #include "editor/Languages.h"
@@ -610,6 +611,7 @@ void LanguageServers::startServer(const QString &serverId)
 			client->setInitializationOptions(QJsonObject { { "bundles", bundles }, { "settings", configurationFor(serverId, QString()) } });
 		}
 	}
+	client->setWorkspaceFolders(Workspace::paths());
 	m_clients.insert(serverId, client);
 	setStatus(serverId, QStringLiteral("starting"));
 	emit logMessage(tr("Starting %1: %2 %3").arg(serverId, program, args.join(QLatin1Char(' '))));
@@ -983,4 +985,11 @@ QJsonValue LanguageServers::configurationFor(const QString &serverId, const QStr
 		return section.isEmpty() ? QJsonValue(QJsonObject { { "java", java } }) : QJsonValue();
 	}
 	return QJsonValue();
+}
+
+QList<LspClient *> LanguageServers::symbolClients()
+{
+	QList<LspClient *> clients;
+	for (const auto &client : std::as_const(m_clients)) if (client && client->isReady() && client->hasCapability(QStringLiteral("workspaceSymbolProvider"))) {client->setWorkspaceFolders(Workspace::paths());clients<<client;}
+	return clients;
 }

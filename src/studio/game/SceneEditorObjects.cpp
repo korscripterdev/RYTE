@@ -6,6 +6,8 @@
 #include "studio/game/SceneEditorParts.h"
 
 #include <QComboBox>
+#include <QInputDialog>
+#include <QRegularExpression>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -123,7 +125,7 @@ void SceneEditor::addBehaviour()
 		m_status->setText(tr("Select an object first"));
 		return;
 	}
-	const QList<Kind> list = behaviours();
+	const QList<Kind> list = allBehaviours();
 	QStringList labels;
 	for (const Kind &k : list) labels << k.label;
 	const int i = EditorKit::askChoice(this, tr("Add Behaviour"), tr("Behaviour"), labels);
@@ -257,4 +259,75 @@ void SceneEditor::importAsset(bool sound)
 	});
 	m_status->setText(tr("\"%1\" added; sprites and sounds can use it now").arg(name));
 	refreshInspector();
+}
+
+QList<Kind> SceneEditor::allBehaviours()
+{
+	QList<Kind> list = behaviours();
+	QString error;
+	const QJsonArray defs = GameRuntime::pluginDefinitions(QFileInfo(m_path).absolutePath(), &error);
+	if (!error.isEmpty()) m_status->setText(tr("Plugin error: %1").arg(error));
+	static const QHash<QString, Field::Type> types { { QStringLiteral("number"), Field::Number }, { QStringLiteral("text"), Field::Text }, { QStringLiteral("bool"), Field::Bool },
+		{ QStringLiteral("color"), Field::Color }, { QStringLiteral("choice"), Field::Choice }, { QStringLiteral("image"), Field::Image }, { QStringLiteral("sound"), Field::Sound } };
+	for (const QJsonValue &v : defs) {
+		const QJsonObject d = v.toObject();
+		Kind k { d.value(QStringLiteral("type")).toString(), tr("%1 (plugin)").arg(d.value(QStringLiteral("label")).toString()), {} };
+		for (const QJsonValue &fv : d.value(QStringLiteral("fields")).toArray()) {
+			const QJsonObject f = fv.toObject();
+			const QString key = f.value(QStringLiteral("key")).toString();
+			if (key.isEmpty() || key == QLatin1String("type")) continue; // "type" names the behaviour itself
+			Field field { key, f.value(QStringLiteral("label")).toString(key), types.value(f.value(QStringLiteral("type")).toString().toLower(), Field::Text), f.value(QStringLiteral("default")).toVariant() };
+			for (const QJsonValue &o : f.value(QStringLiteral("options")).toArray()) field.options << o.toString();
+			if (field.type == Field::Choice && field.options.isEmpty()) field.type = Field::Text;
+			k.fields << field;
+		}
+		bool builtIn = false;
+		for (const Kind &b : list) builtIn |= b.id == k.id;
+		if (!builtIn) list << k; // a plugin cannot replace a built-in behaviour (the engine runs built-ins first)
+	}
+	return list;
+}
+
+void SceneEditor::newBehaviourPlugin()
+{
+	if (m_path.isEmpty()) {
+		m_status->setText(tr("Save the scene first; plugins live in a plugins folder next to it."));
+		return;
+	}
+	bool ok = false;
+	QString name = QInputDialog::getText(this, tr("New Behaviour Plugin"), tr("Behaviour name (letters, numbers, - and _)"), QLineEdit::Normal, QStringLiteral("wobble"), &ok).trimmed();
+	name.remove(QRegularExpression(QStringLiteral("[^A-Za-z0-9_-]")));
+	if (!ok || name.isEmpty()) return;
+	const QString dir = QDir(QFileInfo(m_path).absolutePath()).filePath(QStringLiteral("plugins"));
+	const QString path = QDir(dir).filePath(name + QStringLiteral(".js"));
+	if (!QFileInfo::exists(path)) {
+		QDir().mkpath(dir);
+		QFile f(path);
+		if (!f.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+			m_status->setText(tr("Could not create %1").arg(QDir::toNativeSeparators(path)));
+			return;
+		}
+		f.write(QStringLiteral(R"JS(// A behaviour plugin for RYTE game scenes. Every .js file in this plugins folder is loaded in
+// RYTE, in the desktop program and in exported HTML5 games. See docs/GAME-ENGINE.md, "Plugins".
+RyteEngine.defineBehavior({
+	type: '%1',
+	label: '%1',
+	// number, text, bool, color, choice (with options: [...]), image or sound
+	fields: [
+		{ key: 'amount', label: 'Amount (degrees)', type: 'number', default: 15 },
+		{ key: 'speed', label: 'Speed', type: 'number', default: 4 }
+	],
+	// every frame: entity has x, y, vx, vy, rotation, scaleX, scaleY, alpha, visible, state (yours), components
+	update: function (entity, settings, dt, game) {
+		entity.state.wobble = (entity.state.wobble || 0) + dt;
+		entity.rotation = Math.sin(entity.state.wobble * settings.speed) * settings.amount;
+	},
+	// when it touches another entity
+	collide: function (entity, settings, other, game) {
+	}
+});
+)JS").arg(name).toUtf8());
+	}
+	m_status->setText(tr("Plugin %1: edit it, then Add Behaviour lists it.").arg(name));
+	emit openFileRequested(path);
 }

@@ -347,7 +347,7 @@ void DebugManager::runStep(const QString &command, const QString &cwd, std::func
 {
 	emit output(QStringLiteral("console"), QStringLiteral("> %1\n").arg(command));
 	auto *proc = new QProcess(this);
-	proc->setProcessEnvironment(Env::environment());
+	proc->setProcessEnvironment(Env::programEnvironment());
 	proc->setWorkingDirectory(cwd);
 	proc->setProcessChannelMode(QProcess::MergedChannels);
 	connect(proc, &QProcess::readyRead, this, [this, proc] { emit output(QStringLiteral("console"), QString::fromLocal8Bit(proc->readAll())); });

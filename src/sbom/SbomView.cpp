@@ -1,6 +1,14 @@
 #include "sbom/SbomView.h"
 
 #include "theme/ThemeManager.h"
+#include "core/Env.h"
+#include "ai/AiCli.h"
+#include "project/ProjectTools.h"
+#include "python/PythonEnv.h"
+#include <QFile>
+#include <QMessageBox>
+#include <QUuid>
+#include <QSaveFile>
 
 #include <QDir>
 #include <QFileDialog>
@@ -50,6 +58,9 @@ SbomView::SbomView(const QString &root, QWidget *parent)
 	m_filter->setClearButtonEnabled(true);
 	bar->addWidget(scanButton);
 	bar->addWidget(m_check);
+	auto *update = new QPushButton(tr("Update and Test"), this);
+	bar->addWidget(update);
+	connect(update, &QPushButton::clicked, this, &SbomView::updateSelected);
 	bar->addWidget(exportButton);
 	bar->addWidget(m_filter, 1);
 	layout->addLayout(bar);
@@ -206,4 +217,40 @@ void SbomView::exportSbom()
 	}
 	m_status->setText(tr("Saved %1").arg(QDir::toNativeSeparators(path)));
 	emit openLocation(path, 1);
+}
+
+void SbomView::updateSelected()
+{
+	const auto *item=m_list->currentItem();if(!item)return;
+	const auto package=m_packages.at(item->data(0,IndexRole).toInt());auto arguments=Sbom::updateCommand(package);
+	if(arguments.isEmpty()){m_status->setText(tr("Check Online first; this package needs a supported exact version."));return;}
+	if (package.ecosystem == QLatin1String("NuGet")) arguments[2] = QFileInfo(package.manifest).fileName();
+	const auto tool=arguments.takeFirst();
+	const auto program=package.ecosystem == QLatin1String("PyPI") ? PythonEnv::interpreter(m_root) : Env::findTool(tool);
+	if(program.isEmpty()){m_status->setText(tr("The package manager is not installed."));return;}
+	const auto folder=QFileInfo(QDir(m_root).filePath(package.manifest)).absolutePath();
+	QString command=AiCli::shellCommand(program,arguments,Env::isWindows());
+	QString testFolder;const auto test=ProjectTools::commandFor(folder,ProjectTools::Action::Test,&testFolder);
+	// Keep the check in its actual project directory (it may be a parent in a monorepo).
+	if(!test.isEmpty()) command+=QStringLiteral(" && ")+(!testFolder.isEmpty()&&testFolder!=folder?QStringLiteral("cd ")+AiCli::shellCommand(testFolder,{},Env::isWindows())+QStringLiteral(" && "):QString())+test;
+	if(QMessageBox::question(this,tr("Update and Test"),command+QLatin1Char('\n')+(test.isEmpty()?tr("No test command was found; compatibility will not be verified."):tr("Project tests run only if the update succeeds.")))!=QMessageBox::Yes)return;
+	const auto backup=QDir(m_root).filePath(QStringLiteral(".ryte/dependency-backups/")+QUuid::createUuid().toString(QUuid::WithoutBraces));
+	if(!QDir().mkpath(backup)){m_status->setText(tr("Could not create a dependency backup."));return;}
+	for(const auto &file:QStringList{QFileInfo(package.manifest).fileName(),QStringLiteral("package-lock.json"),QStringLiteral("pnpm-lock.yaml"),QStringLiteral("yarn.lock"),QStringLiteral("Cargo.lock"),QStringLiteral("go.sum")}){
+		const auto source=QDir(folder).filePath(file);if(QFileInfo::exists(source)&&!QFile::copy(source,QDir(backup).filePath(file))){m_status->setText(tr("Could not create a dependency backup."));return;}
+	}
+	if (package.ecosystem == QLatin1String("PyPI")) {
+		const auto manifest=QDir(m_root).filePath(package.manifest);QFile source(manifest);
+		if(!source.open(QIODevice::ReadOnly)){m_status->setText(source.errorString());return;}
+		QString text=QString::fromUtf8(source.readAll());source.close();
+		const QString escaped=QRegularExpression::escape(package.name);
+		const bool requirements=QFileInfo(manifest).fileName().startsWith(QLatin1String("requirements"));
+		const QRegularExpression expression(requirements?QStringLiteral("(^|\\n)([ \\t]*%1(?:\\[[^\\]\\n]*\\])?)[ \\t]*(?:[<>=!~][^;#\\n]*)?").arg(escaped):QStringLiteral("([\"'])%1(?:[<>=!~][^\"'\\n]*)?([\"'])").arg(escaped),QRegularExpression::CaseInsensitiveOption);
+		const auto match=expression.match(text);
+		if(!match.hasMatch()){m_status->setText(tr("This Python manifest needs a manual version edit; the backup was kept."));return;}
+		const QString replacement=requirements?match.captured(1)+match.captured(2)+QStringLiteral("==")+package.latest:match.captured(1)+package.name+QStringLiteral("==")+package.latest+match.captured(2);
+		text.replace(match.capturedStart(),match.capturedLength(),replacement);QSaveFile output(manifest);
+		if(!output.open(QIODevice::WriteOnly)||output.write(text.toUtf8())<0||!output.commit()){m_status->setText(output.errorString());return;}
+	}
+	m_status->setText(tr("Backup: %1").arg(backup));emit runUpdate(command,folder);
 }

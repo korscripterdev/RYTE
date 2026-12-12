@@ -40,6 +40,43 @@ private slots:
 
 	}
 
+	void runLevelGivesToolsAndNoPrompts()
+	{
+		Agent a; a.backend = QStringLiteral("claude"); a.allowEdits = true; a.allowRun = true;
+		QStringList args = arguments(a);
+		QProcessEnvironment env;
+		QVERIFY(args.contains(QStringLiteral("bypassPermissions")));
+		addRyteTools(a, QStringLiteral("/x/ryte-mcp"), &args, &env);
+		QCOMPARE(args.at(args.indexOf(QStringLiteral("--mcp-config")) + 1), QStringLiteral("{\"mcpServers\":{\"ryte\":{\"command\":\"/x/ryte-mcp\"}}}"));
+		a.backend = QStringLiteral("codex");
+		args = arguments(a);
+		addRyteTools(a, QStringLiteral("/x/ryte \"mcp\""), &args, &env);
+		QCOMPARE(args.last(), QStringLiteral("-")); // the prompt still comes from standard input
+		QVERIFY(args.contains(QStringLiteral("mcp_servers.ryte.command=\"/x/ryte \\\"mcp\\\"\"")));
+		a.backend = QStringLiteral("gemini");
+		args = arguments(a);
+		QVERIFY(args.contains(QStringLiteral("yolo")));
+		QTemporaryDir home; // the extension goes to ~/.gemini, so not the real one
+		const QByteArray realHome = qgetenv("HOME");
+		qputenv("HOME", home.path().toUtf8());
+		addRyteTools(a, QStringLiteral("/x/ryte-mcp"), &args, &env);
+		qputenv("HOME", realHome);
+		QFile extension(home.path() + QStringLiteral("/.gemini/extensions/ryte/gemini-extension.json"));
+		QVERIFY(extension.open(QIODevice::ReadOnly));
+		const QJsonObject installed = QJsonDocument::fromJson(extension.readAll()).object();
+		QCOMPARE(installed.value(QStringLiteral("name")).toString(), QStringLiteral("ryte"));
+		QCOMPARE(installed.value(QStringLiteral("mcpServers")).toObject().value(QStringLiteral("ryte")).toObject().value(QStringLiteral("command")).toString(), QStringLiteral("/x/ryte-mcp"));
+		// without the run level nothing is added, and a saved run flag never comes back without edits
+		a.allowRun = false;
+		args = arguments(a);
+		const QStringList before = args;
+		addRyteTools(a, QStringLiteral("/x/ryte-mcp"), &args, &env);
+		QCOMPARE(args, before);
+		QVERIFY(!Agent::fromJson(QJsonObject { { "allowRun", true } }).allowRun);
+		QVERIFY(prompt(Agent { .allowEdits = true, .allowRun = true }, {}, {}, {}).contains(QStringLiteral("win_start")));
+		QVERIFY(prompt(Agent {}, {}, {}, {}).contains(QStringLiteral("never claim you ran or played it")));
+	}
+
 	void authenticationRequiresProof()
 	{
 		QVERIFY(claudeAuthenticated("{\"loggedIn\":true,\"email\":\"user@example.invalid\"}"));

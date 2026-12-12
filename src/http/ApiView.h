@@ -17,10 +17,11 @@ class QPushButton;
 class QSpinBox;
 class QTcpServer;
 class QTreeWidget;
+class QWebSocket;
 
 // API workbench: open an OpenAPI / Swagger file, a GraphQL endpoint (read by introspection) or
 // a gRPC server (through grpcurl), pick an operation to get a filled-in request, send it, and
-// serve the OpenAPI examples from a local mock server.
+// serve the OpenAPI examples from a local mock server; or talk to a WebSocket server.
 class ApiView : public EditorTab
 {
 	Q_OBJECT
@@ -32,7 +33,7 @@ public:
 	QString iconName() const override { return QStringLiteral("api"); }
 
 private:
-	enum Kind { OpenApi, GraphQl, Grpc };
+	enum Kind { OpenApi, GraphQl, Grpc, WebSocket };
 	Kind kind() const;
 	void kindChanged();
 	void load();
@@ -47,12 +48,15 @@ private:
 	void toggleMock();
 	void serveMock();
 	QStringList grpcBase() const;
+	void connectSocket(); // WebSocket: connect or disconnect m_source
+	void socketLog(const QString &line);
 
 	QString m_root;
 	ApiSpec::Spec m_spec;
 	QComboBox *m_kind;
 	QLineEdit *m_source;
 	QPushButton *m_browse;
+	QPushButton *m_loadButton;
 	QCheckBox *m_plaintext;
 	QTreeWidget *m_operations;
 	QComboBox *m_method;
@@ -68,4 +72,5 @@ private:
 	QPointer<QNetworkReply> m_reply;
 	QElapsedTimer m_timer;
 	QTcpServer *m_mock = nullptr;
+	QWebSocket *m_socket = nullptr;
 };

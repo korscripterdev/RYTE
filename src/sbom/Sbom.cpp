@@ -10,6 +10,7 @@
 #include <QUrl>
 #include <QUuid>
 #include <QVersionNumber>
+#include <QXmlStreamReader>
 
 namespace Sbom {
 
@@ -319,6 +320,10 @@ QList<Package> scan(const QString &root)
 	const QDir base(root);
 	for (const QString &dir : dirs) {
 		const QDir d(dir);
+		for (const auto &project : d.entryList({QStringLiteral("*.csproj"),QStringLiteral("Directory.Packages.props")}, QDir::Files)) {
+			auto packages = fromCsproj(QString::fromUtf8(readFile(d.filePath(project))));
+			for (auto &package : packages) {package.manifest = base.relativeFilePath(d.filePath(project)); all << package;}
+		}
 		auto rel = [&](const QString &name) { return base.relativeFilePath(d.filePath(name)); };
 		if (d.exists(QStringLiteral("package.json"))) {
 			QList<Package> found = fromPackageJson(readFile(d.filePath(QStringLiteral("package.json"))), readFile(d.filePath(QStringLiteral("package-lock.json"))));
@@ -357,6 +362,7 @@ QList<Package> scan(const QString &root)
 
 QString registryUrl(const Package &p)
 {
+	if (p.ecosystem == QLatin1String("NuGet")) return QStringLiteral("https://api.nuget.org/v3-flatcontainer/%1/index.json").arg(QString::fromLatin1(QUrl::toPercentEncoding(p.name.toLower())));
 	const QString name = QString::fromUtf8(QUrl::toPercentEncoding(p.name, "@/"));
 	if (p.ecosystem == QLatin1String("npm")) {
 		return QStringLiteral("https://registry.npmjs.org/%1/latest").arg(name);
@@ -379,6 +385,11 @@ QString registryUrl(const Package &p)
 
 void readRegistry(Package &p, const QByteArray &answer)
 {
+	if (p.ecosystem == QLatin1String("NuGet")) {
+		const auto versions = QJsonDocument::fromJson(answer).object().value("versions").toArray();
+		for (const auto &version : versions) { const auto value = version.toString(); if (!value.contains(QLatin1Char('-')) && QVersionNumber::fromString(value) > QVersionNumber::fromString(p.latest)) p.latest = value; }
+		return;
+	}
 	const QJsonObject o = QJsonDocument::fromJson(answer).object();
 	QString license;
 	if (p.ecosystem == QLatin1String("npm")) {
@@ -477,6 +488,36 @@ QByteArray cycloneDx(const QList<Package> &packages, const QString &projectName)
 		{ QStringLiteral("components"), components },
 	};
 	return QJsonDocument(doc).toJson(QJsonDocument::Indented);
+}
+
+QList<Package> fromCsproj(const QString &xml)
+{
+	QList<Package> result; QXmlStreamReader reader(xml);
+	while (!reader.atEnd()) {
+		reader.readNext();
+		if (!reader.isStartElement() || (reader.name() != QLatin1String("PackageReference") && reader.name() != QLatin1String("PackageVersion"))) continue;
+		const auto attributes = reader.attributes(); Package package;
+		package.name = attributes.value(QLatin1String("Include")).toString();
+		if (package.name.isEmpty()) package.name = attributes.value(QLatin1String("Update")).toString();
+		package.version = attributes.value(QLatin1String("Version")).toString(); package.ecosystem = QStringLiteral("NuGet");
+		while (!reader.atEnd()) { reader.readNext(); if (reader.isEndElement() && (reader.name() == QLatin1String("PackageReference") || reader.name() == QLatin1String("PackageVersion"))) break; if (reader.isStartElement() && reader.name() == QLatin1String("Version")) package.version = reader.readElementText(); }
+		if (!package.name.isEmpty()) result << package;
+	}
+	return reader.hasError() ? QList<Package>() : result;
+}
+QStringList updateCommand(const Package &p)
+{
+	static const QRegularExpression name(QStringLiteral("^(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_][A-Za-z0-9_.-]*$"));
+	static const QRegularExpression version(QStringLiteral("^[0-9][A-Za-z0-9_.+-]*$"));
+	const bool go = p.ecosystem == QLatin1String("Go");
+	const bool validName = go ? QRegularExpression(QStringLiteral("^[A-Za-z0-9][A-Za-z0-9_./~-]*$")).match(p.name).hasMatch() && !p.name.contains(QStringLiteral("..")) : name.match(p.name).hasMatch();
+	if (!validName || !version.match(p.latest.startsWith(QLatin1Char('v')) ? p.latest.mid(1) : p.latest).hasMatch()) return {};
+	if (p.ecosystem == QLatin1String("npm")) return {QStringLiteral("npm"),QStringLiteral("install"),p.name+QLatin1Char('@')+p.latest,p.dev?QStringLiteral("--save-dev"):QStringLiteral("--save")};
+	if (p.ecosystem == QLatin1String("PyPI")) return {QStringLiteral("python3"),QStringLiteral("-m"),QStringLiteral("pip"),QStringLiteral("install"),QStringLiteral("--upgrade"),p.name+QStringLiteral("==")+p.latest};
+	if (p.ecosystem == QLatin1String("crates.io")) return {QStringLiteral("cargo"),QStringLiteral("add"),p.name+QLatin1Char('@')+p.latest};
+	if (p.ecosystem == QLatin1String("Go")) return {QStringLiteral("go"),QStringLiteral("get"),p.name+QLatin1Char('@')+(p.latest.startsWith(QLatin1Char('v'))?p.latest:QStringLiteral("v")+p.latest)};
+	if (p.ecosystem == QLatin1String("NuGet")) return {QStringLiteral("dotnet"),QStringLiteral("add"),p.manifest,QStringLiteral("package"),p.name,QStringLiteral("--version"),p.latest};
+	return {};
 }
 
 } // namespace Sbom

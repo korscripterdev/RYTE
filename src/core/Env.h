@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QMap>
 #include <QProcessEnvironment>
 #include <QString>
 #include <QStringList>
@@ -11,6 +12,10 @@ namespace Env {
 void initialize();
 
 QProcessEnvironment environment();
+// environment() plus the project's chosen .env profile: for programs the user runs (terminals,
+// builds, tests, debugging), not for RYTE's own helpers.
+QProcessEnvironment programEnvironment();
+void setProfileVariables(const QMap<QString, QString> &variables);
 QStringList searchPaths();
 QString findTool(const QString &name);          // "" when not found
 QString findFirstTool(const QStringList &names); // first match

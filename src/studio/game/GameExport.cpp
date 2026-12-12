@@ -13,6 +13,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QMimeDatabase>
+#include <QRegularExpression>
+#include <QSaveFile>
 #include <QPainter>
 
 namespace GameExport {
@@ -80,7 +82,7 @@ QByteArray html(const QJsonObject &sceneIn, const QString &folder, QString *erro
 	// "</script>" inside JSON strings would end the script element early.
 	sceneJson.replace(QStringLiteral("</"), QStringLiteral("<\\/"));
 	assetJson.replace(QStringLiteral("</"), QStringLiteral("<\\/"));
-	QString safeEngine = engine;
+	QString safeEngine = engine + GameRuntime::pluginSource(folder);
 	safeEngine.replace(QStringLiteral("</script"), QStringLiteral("<\\/script"));
 	const QString page = QStringLiteral(R"(<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>%1</title>%5
@@ -144,8 +146,28 @@ function draw(list) {
     }
     ctx.restore();
   });
+  var L = list.lighting;
+  if (L) {
+    shade = shade || document.createElement('canvas');
+    var sw = Math.max(1, Math.round(W * v.s)), sh = Math.max(1, Math.round(H * v.s));
+    if (shade.width !== sw || shade.height !== sh) { shade.width = sw; shade.height = sh; }
+    var d = shade.getContext('2d'), glows = [];
+    d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, sw, sh);
+    d.globalAlpha = L.darkness; d.fillStyle = L.color; d.fillRect(0, 0, sw, sh); d.globalAlpha = 1;
+    d.globalCompositeOperation = 'destination-out';
+    L.lights.forEach(function (l) {
+      var x = (l.screen ? l.x : (l.x - cam.x) * cam.zoom + W / 2) * v.s, y = (l.screen ? l.y : (l.y - cam.y) * cam.zoom + H / 2) * v.s, r = l.r * v.s * (l.screen ? 1 : cam.zoom);
+      var g = d.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(0,0,0,' + l.intensity + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      d.fillStyle = g; d.fillRect(x - r, y - r, r * 2, r * 2); glows.push([x, y, r, l.color]);
+    });
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(shade, v.x, v.y);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.27;
+    glows.forEach(function (q) { var g = ctx.createRadialGradient(v.x + q[0], v.y + q[1], 0, v.x + q[0], v.y + q[1], q[2]); g.addColorStop(0, q[3]); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(v.x + q[0] - q[2], v.y + q[1] - q[2], q[2] * 2, q[2] * 2); });
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  }
   ctx.restore();
 }
+var shade = null;
 var last = performance.now();
 function frame(now) { game.update(Math.min(0.1, (now - last) / 1000)); last = now; draw(game.render()); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
@@ -214,6 +236,71 @@ QStringList check(const QJsonObject &scene, const QString &folder)
 		}
 	}
 	return out;
+}
+
+QString desktop(const QJsonObject &scene, const QString &folder, const QString &player, const QString &target, QString *error)
+{
+	const QString name = scene.value(QStringLiteral("name")).toString(QStringLiteral("Game")).remove(QRegularExpression(QStringLiteral("[\\\\/:*?\"<>|]"))).trimmed();
+	const QString program = name.isEmpty() ? QStringLiteral("Game") : name;
+	const bool bundle = target.endsWith(QLatin1String(".app"));
+	const QDir root(target);
+	const QString exe = bundle ? root.filePath(QStringLiteral("Contents/MacOS/") + program)
+							   : root.filePath(program + (player.endsWith(QLatin1String(".exe")) ? QStringLiteral(".exe") : QString()));
+	const QDir game(bundle ? root.filePath(QStringLiteral("Contents/Resources/game")) : root.filePath(QStringLiteral("game")));
+	const auto fail = [error](const QString &message) {
+		*error = message;
+		return QString();
+	};
+	if (!QFileInfo(player).isFile()) return fail(QCoreApplication::translate("GameExport", "The game player (ryte-player) is missing from this RYTE"));
+	if (!QDir().mkpath(QFileInfo(exe).absolutePath()) || !QDir().mkpath(game.path())) return fail(QCoreApplication::translate("GameExport", "Could not create %1").arg(QDir::toNativeSeparators(target)));
+	QFile::remove(exe);
+	if (!QFile::copy(player, exe)) return fail(QCoreApplication::translate("GameExport", "Could not copy the player to %1").arg(QDir::toNativeSeparators(exe)));
+	QFile::setPermissions(exe, QFile::permissions(exe) | QFileDevice::ExeOwner | QFileDevice::ExeGroup | QFileDevice::ExeOther);
+	const auto write = [](const QString &path, const QByteArray &data) {
+		QDir().mkpath(QFileInfo(path).absolutePath());
+		QSaveFile f(path);
+		return f.open(QIODevice::WriteOnly) && f.write(data) == data.size() && f.commit();
+	};
+	if (!write(game.filePath(QStringLiteral("main.ryscene")), QJsonDocument(scene).toJson())) return fail(QCoreApplication::translate("GameExport", "Could not write the scene"));
+	// The folder's other scenes ("change scene" loads them by name) and the assets of all of them.
+	QList<QJsonObject> scenes { scene };
+	for (const QFileInfo &other : QDir(folder).entryInfoList({ QStringLiteral("*.ryscene") }, QDir::Files)) {
+		QFile f(other.absoluteFilePath());
+		if (other.size() > 32 * 1024 * 1024 || !f.open(QIODevice::ReadOnly)) continue;
+		const QByteArray data = f.readAll();
+		if (!write(game.filePath(other.fileName()), data)) return fail(QCoreApplication::translate("GameExport", "Could not write %1").arg(other.fileName()));
+		scenes << QJsonDocument::fromJson(data).object();
+	}
+	for (const QJsonObject &s : scenes) {
+		const QJsonObject assets = s.value(QStringLiteral("assets")).toObject();
+		for (const char *group : { "images", "sounds" }) {
+			const QJsonObject list = assets.value(QLatin1String(group)).toObject();
+			for (auto it = list.begin(); it != list.end(); ++it) {
+				const QString rel = it.value().toString();
+				if (rel.isEmpty() || QDir::isAbsolutePath(rel) || rel.contains(QLatin1String(".."))) continue; // check() reports these
+				const QString from = QDir(folder).filePath(rel), to = game.filePath(rel);
+				if (!QFileInfo(from).isFile() || QFileInfo::exists(to)) continue;
+				QDir().mkpath(QFileInfo(to).absolutePath());
+				if (!QFile::copy(from, to)) return fail(QCoreApplication::translate("GameExport", "Could not copy %1").arg(rel));
+			}
+		}
+	}
+	for (const QString &plugin : GameRuntime::pluginFiles(folder)) { // behaviour plugins, read again by the player
+		const QString to = game.filePath(QStringLiteral("plugins/") + QFileInfo(plugin).fileName());
+		QDir().mkpath(QFileInfo(to).absolutePath());
+		QFile::remove(to);
+		if (!QFile::copy(plugin, to)) return fail(QCoreApplication::translate("GameExport", "Could not copy %1").arg(QFileInfo(plugin).fileName()));
+	}
+	if (bundle) {
+		const QString id = QStringLiteral("game.ryte.") + program.toLower().remove(QRegularExpression(QStringLiteral("[^a-z0-9]")));
+		const QString plist = QStringLiteral("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+											 "<plist version=\"1.0\"><dict>\n<key>CFBundleExecutable</key><string>%1</string>\n<key>CFBundleName</key><string>%1</string>\n"
+											 "<key>CFBundleIdentifier</key><string>%2</string>\n<key>CFBundlePackageType</key><string>APPL</string>\n"
+											 "<key>CFBundleShortVersionString</key><string>1.0</string>\n<key>NSHighResolutionCapable</key><true/>\n</dict></plist>\n")
+								  .arg(program.toHtmlEscaped(), id);
+		if (!write(root.filePath(QStringLiteral("Contents/Info.plist")), plist.toUtf8())) return fail(QCoreApplication::translate("GameExport", "Could not write Info.plist"));
+	}
+	return exe;
 }
 
 } // namespace GameExport

@@ -32,6 +32,7 @@ BinaryView::BinaryView(const QString &path, QWidget *parent)
 	: EditorTab(parent)
 	, m_path(path)
 {
+	setProperty("ryteStudio", QStringLiteral("hack")); // opens in Hackable Studio
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(16, 12, 16, 8);
 	m_summary = new QLabel(this);

@@ -25,6 +25,7 @@ public:
 signals:
 	void openLocation(const QString &path, int line);
 	void openUrl(const QString &url);
+	void runUpdate(const QString &command, const QString &folder);
 
 private:
 	void scan();
@@ -33,6 +34,7 @@ private:
 	void finishIfDone();
 	void fill();
 	void exportSbom();
+	void updateSelected();
 
 	QString m_root;
 	QList<Sbom::Package> m_packages;

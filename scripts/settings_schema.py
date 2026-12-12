@@ -144,6 +144,7 @@ S("editor.focusMode", "bool", False, "Focus Mode", "Dim everything except the bl
 S("editor.focusMode.dimming", "double", 0.6, "Focus Mode Dimming", "How much the rest of the code fades in focus mode (0.1 faint – 0.9 almost hidden).", min=0.1, max=0.9, step=0.05)
 S("editor.outdentOnCloseBrace", "bool", True, "Outdent Closing Brace", "Move a closing brace back to the block's indentation.")
 S("editor.smartBackspace", "bool", True, "Smart Backspace", "Backspace in leading whitespace removes a whole indentation level.")
+S("editor.checkBeforeSave", "bool", False, "Check Before Saving", "Before saving, review TODO notes, debug output and possible secrets.", perLanguage=True)
 S("editor.formatOnSave", "bool", False, "Format On Save", "Format the document with its language server when saving.", perLanguage=True)
 S("editor.formatOnSaveTimeout", "int", 1500, "Format On Save Timeout", "Milliseconds to wait for the formatter before saving anyway.", min=200, max=10000)
 S("emmet.triggerExpansionOnTab", "bool", True, "Emmet: Expand on Tab", "Expand Emmet abbreviations (ul>li*3, .box, m10…) with Tab in HTML, CSS and similar files.", perLanguage=True)
@@ -237,6 +238,8 @@ S("ai.permissions.runCommand", "enum", "ask", "Permission: Run Commands", "Wheth
   options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
 S("ai.permissions.ssh", "enum", "ask", "Permission: Run Commands on SSH Hosts", "Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.",
   options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.permissions.record", "enum", "ask", "Permission: Record RYTE's Window", "Whether the AI chat asks before recording RYTE's window to a GIF or MP4 (up to 2 minutes). Only RYTE's own window is recorded, never other apps, but it can show code or keys that are on screen.",
+  options=[("ask", "Ask every time"), ("allow", "Allow all")])
 S("ai.permissions.studio", "enum", "ask", "Permission: Change Studio Editors", "What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.",
   options=[("readOnly", "Read only"), ("ask", "Ask every time"), ("allow", "Allow all")])
 S("ai.chat.commandTimeout", "int", 600, "Command Time Limit", "Seconds a command the AI runs may take before it is stopped.", min=10, max=86400)
@@ -594,6 +597,7 @@ S("git.enableSmartCommit", "bool", True, "Smart Commit", "Commit all changes whe
 S("git.confirmSmartCommit", "bool", True, "Choose Files When Nothing Is Staged", "When nothing is staged, show the changed files to pick from (all checked) instead of committing everything right away.")
 S("git.postCommitCommand", "enum", "none", "After Commit", "Run a command after committing.",
   options=[("none", "Nothing"), ("push", "Push"), ("sync", "Pull and push")])
+S("git.checkLeftovers", "bool", True, "Check Commits for Leftovers", "Before committing, look in the staged lines for TODO / FIXME notes and debug output (console.log, debugger, print(, dbg!, var_dump, breakpoint()) and ask before committing them.")
 S("git.pullRebase", "bool", False, "Pull With Rebase", "Rebase instead of fast-forward only when pulling.")
 S("git.confirmDiscard", "bool", True, "Confirm Discard", "Ask before discarding changes.")
 S("git.inputValidationLength", "int", 72, "Subject Length Warning", "Warn when the first line of a commit message is longer than this.", min=0, max=200)

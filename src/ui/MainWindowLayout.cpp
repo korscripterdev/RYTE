@@ -1,5 +1,8 @@
 #include "ui/MainWindow.h"
 
+#include "studio/home/DevProjectPanel.h"
+#include "studio/home/HackPanel.h"
+
 #include "core/Workspace.h"
 #include "debug/DebugConsole.h"
 #include "debug/DebugPanel.h"
@@ -115,6 +118,7 @@ void MainWindow::buildLayout()
 	m_activityBar->addItem(QStringLiteral("project"), tr("Project, Build & Run"));
 	m_activityBar->addItem(QStringLiteral("bug"), tr("Run and Debug (Ctrl+Shift+D)"));
 	m_activityBar->addItem(QStringLiteral("check"), tr("Testing"));
+	addCommandBundles();
 #ifdef RYTE_HAS_WEBENGINE
 	m_activityBar->addBottomItem(QStringLiteral("globe"), tr("Web Browser"), [this] { openBrowser(QUrl(), true); });
 	// Links that open a new window become RYTE browser tabs.
@@ -188,6 +192,19 @@ void MainWindow::buildLayout()
 	m_sideStack->addWidget(m_debugPanel);
 	m_testing = new TestingPanel(m_sideStack);
 	m_sideStack->addWidget(m_testing);
+	m_devPanel = new DevProjectPanel(m_sideStack);
+	m_sideStack->addWidget(m_devPanel);
+	m_devPanel->setFolderSource([this] { return m_root; });
+	connect(m_devPanel, &DevProjectPanel::openRequested, this, [this](const QString &path) { openFile(path); });
+	connect(m_devPanel, &DevProjectPanel::newRequested, this, [this](DevProjectPanel::NewKind kind) { newDevFile(kind); });
+	connect(m_devPanel, &DevProjectPanel::runRequested, this, &MainWindow::runDevTab);
+	connect(m_devPanel, &DevProjectPanel::openFolderRequested, this, &MainWindow::openFolderDialog);
+	m_hackPanel = new HackPanel(m_sideStack);
+	m_sideStack->addWidget(m_hackPanel);
+	m_hackPanel->setFolderSource([this] { return m_root; });
+	connect(m_hackPanel, &HackPanel::openRequested, this, [this](const QString &path) { openReverse(path); });
+	connect(m_hackPanel, &HackPanel::runCommand, this, &MainWindow::runCommandById);
+	connect(m_hackPanel, &HackPanel::openFolderRequested, this, &MainWindow::openFolderDialog);
 	m_sideCard->setMinimumWidth(160);
 
 	// Editor + bottom panel.
@@ -452,7 +469,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	layout->addSpacing(8);
 	// Studio switch: a segmented row, the active Studio highlighted.
 	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("dev"), tr("Dev") },
-		{ QStringLiteral("designer"), tr("Designer") } };
+		{ QStringLiteral("designer"), tr("Designer") }, { QStringLiteral("hack"), tr("Hackable") } };
 	for (const auto &s : studios) {
 		auto *b = new QToolButton(m_backdrop);
 		b->setText(s.second);

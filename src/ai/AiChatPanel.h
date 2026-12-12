@@ -56,6 +56,7 @@ public:
 	void focusInput();
 	void newChat();
 	void ask(const QString &text); // sends text as if typed (e.g. "Explain this" with a selection)
+	bool isWorking() const { return m_busy; }
 	void applySettings();
 	// Each Studio keeps its own conversation: switching saves this one and shows that Studio's last.
 	void setStudio(const QString &studio);
@@ -68,6 +69,7 @@ signals:
 	void openFileRequested(const QString &path);
 	void setApiKeyRequested(const QString &providerId);
 	void message(const QString &text, bool error);
+	void turnFinished(); // an answer (with all its tool rounds) ended, stopped or failed
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
@@ -99,6 +101,9 @@ private:
 	QJsonObject m_defaultSession;
 	QHash<QString, QJsonObject> m_agentSessions;
 	bool m_busy = false;
+	QString m_toolImage; // set by a tool before it reports: the picture its result carries
+	bool m_screenAllowed = false; // the user let the AI drive its own hidden RYTE in this chat
+	bool m_windowAllowed = false; // ... and start and drive another app
 
 	void send();
 	bool runSlash(const QString &text);
@@ -131,6 +136,9 @@ private:
 	// Changes, terminals, permissions and export (AiChatActions.cpp).
 	void runFileTool(const Ai::ToolCall &call, std::function<void(QString, bool)> done);
 	void runCommandTool(const Ai::ToolCall &call, std::function<void(QString, bool)> done);
+	// RYTE's tools: text tools, executables, media, recording (AiChatTools.cpp).
+	QList<Ai::Tool> ryteTools() const;
+	bool runRyteTool(const Ai::ToolCall &call, std::function<void(QString, bool)> &done);
 	bool permitted(int kind, const QString &path, bool inside, bool createdByAi, const QString &command, const QString &title, const QString &question);
 	int currentMessage() const;
 	QString chatTitle() const;

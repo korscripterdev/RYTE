@@ -124,6 +124,7 @@ ReverseView::ReverseView(const QString &path, Disasm::Arch arch, QWidget *parent
 	, m_path(path)
 	, m_arch(arch)
 {
+	setProperty("ryteStudio", QStringLiteral("hack")); // opens in Hackable Studio
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
 	layout->setSpacing(0);

@@ -48,17 +48,41 @@ void SceneEditor::buildToolbar()
 	EditorKit::add(more, tr("Scene Settings…"), [this] {
 		QList<EditorKit::Field> f { { tr("Width"), m_scene.value(QStringLiteral("width")).toDouble(960), 64, 8192, 0, tr(" px") },
 			{ tr("Height"), m_scene.value(QStringLiteral("height")).toDouble(540), 64, 8192, 0, tr(" px") },
-			{ tr("Gravity"), m_scene.value(QStringLiteral("gravity")).toArray().at(1).toDouble(980), -10000, 10000, 0 } };
+			{ tr("Gravity"), m_scene.value(QStringLiteral("gravity")).toArray().at(1).toDouble(980), -10000, 10000, 0 },
+			{ tr("Darkness for lights (0 = off)"), m_scene.value(QStringLiteral("lighting")).toObject().value(QStringLiteral("darkness")).toDouble(0), 0, 1, 2 } };
 		if (!EditorKit::askNumbers(this, tr("Scene Settings"), f)) return;
 		edit(tr("Scene Settings"), [f](QJsonObject &s) {
 			s.insert(QStringLiteral("width"), f[0].value);
 			s.insert(QStringLiteral("height"), f[1].value);
 			s.insert(QStringLiteral("gravity"), QJsonArray { 0, f[2].value });
+			QJsonObject lighting = s.value(QStringLiteral("lighting")).toObject();
+			lighting.insert(QStringLiteral("darkness"), f[3].value);
+			if (f[3].value > 0) s.insert(QStringLiteral("lighting"), lighting); else s.remove(QStringLiteral("lighting"));
 		});
 	});
 	EditorKit::add(more, tr("Background Colour…"), [this] {
 		const QColor c = EditorKit::pickColor(this, QColor(m_scene.value(QStringLiteral("background")).toString()), tr("Background"));
 		if (c.isValid()) edit(tr("Background"), [c](QJsonObject &s) { s.insert(QStringLiteral("background"), c.name()); });
+	});
+	EditorKit::add(more, tr("New Behaviour Plugin…"), [this] { newBehaviourPlugin(); });
+	EditorKit::add(more, tr("Lock Layers…"), [this] {
+		QStringList now;
+		for (const QJsonValue &v : m_scene.value(QStringLiteral("lockedLayers")).toArray()) now << QString::number(v.toDouble());
+		bool ok = false;
+		const QString text = QInputDialog::getText(this, tr("Lock Layers"), tr("Layers that can't be picked or moved in the scene (like 0, 2); empty unlocks all"),
+			QLineEdit::Normal, now.join(QStringLiteral(", ")), &ok);
+		if (!ok) return;
+		QJsonArray layers;
+		for (const QString &part : text.split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+			bool isNumber = false;
+			const double n = part.trimmed().toDouble(&isNumber);
+			if (isNumber && !layers.contains(QJsonValue(n))) layers.append(n);
+		}
+		edit(tr("Lock Layers"), [layers](QJsonObject &s) {
+			if (layers.isEmpty()) s.remove(QStringLiteral("lockedLayers")); else s.insert(QStringLiteral("lockedLayers"), layers);
+		});
+		if (!m_selected.isEmpty() && layers.contains(QJsonValue(entity(m_selected).value(QStringLiteral("layer")).toDouble(0)))) select(QString());
+		m_status->setText(layers.isEmpty() ? tr("No layer is locked") : tr("Locked layers: %1. Objects on them can still be picked in the list.").arg(text.trimmed()));
 	});
 	EditorKit::add(more, tr("Add Variable…"), [this] {
 		bool ok = false;

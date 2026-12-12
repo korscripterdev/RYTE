@@ -21,6 +21,8 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMessageBox>
+#include "ui/EmptyState.h"
+
 #include <QPushButton>
 #include <QSaveFile>
 #include <QScopedValueRollback>
@@ -141,6 +143,7 @@ DbView::DbView(QWidget *parent)
 	m_status->setTextInteractionFlags(Qt::TextSelectableByMouse);
 	m_status->setWordWrap(true);
 	layout->addWidget(m_status);
+	new EmptyState(m_grid, m_status, QStringLiteral("files"));
 
 	connect(add, &QPushButton::clicked, this, [this] { editConnection(true); });
 	connect(edit, &QPushButton::clicked, this, [this] { editConnection(false); });

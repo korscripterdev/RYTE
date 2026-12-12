@@ -185,6 +185,22 @@ void MainWindow::buildSecurityCommands(QMenu *tools)
 		}
 	});
 
+	connect(&GitService::instance(), &GitService::commitHasLeftovers, this, [this](const QString &message, bool amend, const QStringList &findings) {
+		QMessageBox box(this);
+		box.setIcon(QMessageBox::Information);
+		box.setWindowTitle(tr("Leftovers in This Commit"));
+		box.setText(tr("The staged changes add %n TODO note(s) or debug line(s).", nullptr, int(findings.size())));
+		box.setInformativeText(tr("Notes such as TODO and FIXME, and debug output such as console.log or print(, are often left in by mistake. "
+								  "Turn this check off with the setting git.checkLeftovers."));
+		box.setDetailedText(findings.join(QLatin1Char('\n')));
+		QPushButton *anyway = box.addButton(tr("Commit Anyway"), QMessageBox::AcceptRole);
+		box.addButton(QMessageBox::Cancel);
+		box.setDefaultButton(anyway);
+		box.exec();
+		if (box.clickedButton() == static_cast<QAbstractButton *>(anyway)) {
+			GitService::instance().commitUnchecked(message, amend);
+		}
+	});
 	connect(&GitService::instance(), &GitService::commitHasSecrets, this, [this](const QString &message, bool amend, const QStringList &findings) {
 		QMessageBox box(this);
 		box.setIcon(QMessageBox::Warning);

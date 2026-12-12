@@ -22,6 +22,7 @@ ryte_add_test(tst_dataparsers SOURCES
 	${RYTE_SRC}/core/ContentLength.cpp
 	${RYTE_SRC}/data/JsonNode.cpp
 	${RYTE_SRC}/http/HttpRequest.cpp
+	${RYTE_SRC}/core/EnvProfiles.cpp
 	${RYTE_SRC}/git/GitGraphLayout.cpp)
 
 set(RYTE_TEXT_LIBS Qt6::Gui)
@@ -120,6 +121,25 @@ ryte_add_test(tst_aipermissions SOURCES
 	${RYTE_SRC}/core/Settings.cpp
 	${RYTE_SRC}/core/Workspace.cpp)
 
+ryte_add_test(tst_envprofiles SOURCES ${RYTE_SRC}/core/EnvProfiles.cpp ${RYTE_SRC}/http/HttpRequest.cpp)
+ryte_add_test(tst_commitchecks SOURCES ${RYTE_SRC}/git/CommitChecks.cpp)
+ryte_add_test(tst_logfilter SOURCES ${RYTE_SRC}/logview/LogFilter.cpp)
+ryte_add_test(tst_ports SOURCES ${RYTE_SRC}/ports/Ports.cpp ${RYTE_SRC}/core/Env.cpp LIBS Qt6::Concurrent)
+
+ryte_add_test(tst_airytetools SOURCES
+	${RYTE_SRC}/ai/AiRyteTools.cpp
+	${RYTE_SRC}/editor/TextTools.cpp
+	${RYTE_SRC}/editor/ListNumbering.cpp
+	${RYTE_SRC}/core/Settings.cpp
+	${RYTE_SRC}/core/Workspace.cpp
+	${RYTE_SRC}/reverse/BinaryFile.cpp
+	${RYTE_SRC}/reverse/Disassembler.cpp
+	${RYTE_SRC}/studio/home/HackProject.cpp)
+if(RYTE_DISASM)
+	target_link_libraries(tst_airytetools PRIVATE capstone::capstone)
+	target_compile_definitions(tst_airytetools PRIVATE RYTE_HAS_DISASM=1)
+endif()
+
 # tst_aiactions.cpp was removed from the tree; the test comes back when the file does.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tst_aiactions.cpp)
 	ryte_add_test(tst_aiactions SOURCES
@@ -209,6 +229,7 @@ ryte_add_test(tst_media SOURCES
 	${RYTE_SRC}/media/codec/AudioDecoder.cpp
 	${RYTE_SRC}/media/codec/AudioEncoder.cpp
 	${RYTE_SRC}/media/codec/MediaWriter.cpp
+	${RYTE_SRC}/media/codec/FfmpegFallback.cpp
 	${RYTE_SRC}/media/codec/VideoFrameReader.cpp
 	${RYTE_SRC}/media/video/VideoProject.cpp
 	${RYTE_SRC}/media/video/VideoCompositor.cpp
@@ -217,7 +238,7 @@ ryte_add_test(tst_media SOURCES
 	${RYTE_SRC}/studio/pixel/PhotoOps.cpp
 	${RYTE_SRC}/studio/pixel/PixelDoc.cpp
 	${RYTE_SRC}/studio/pixel/PixelOps.cpp
-	LIBS Qt6::Gui Qt6::Multimedia)
+	LIBS Qt6::Gui Qt6::Multimedia Qt6::Network)
 
 find_package(Qt6 QUIET COMPONENTS Qml)
 if(TARGET Qt6::Qml)
@@ -284,3 +305,28 @@ ryte_add_test(tst_pcap SOURCES ${RYTE_SRC}/pcap/Pcap.cpp LIBS Qt6::Network)
 ryte_add_test(tst_devkits SOURCES ${RYTE_SRC}/core/Yaml.cpp ${RYTE_SRC}/http/ApiSpec.cpp ${RYTE_SRC}/cron/Cron.cpp
 	${RYTE_SRC}/sbom/Sbom.cpp ${RYTE_SRC}/translate/TranslationFiles.cpp ${RYTE_SRC}/codemap/CodeMap.cpp
 	${RYTE_SRC}/loadtest/LoadTest.cpp LIBS Qt6::Network Qt6::Xml)
+ryte_add_test(tst_lab SOURCES ${RYTE_SRC}/plot/Expr.cpp ${RYTE_SRC}/trace/Trace.cpp ${RYTE_SRC}/studio/home/DevProject.cpp)
+
+if(TARGET Qt6::WebEngineWidgets)
+	ryte_add_test(tst_rtc SOURCES ${RYTE_SRC}/collab/RtcTunnel.cpp ${RYTE_SRC}/collab/Collab.cpp
+		${RYTE_SRC}/collab/TextOperation.cpp LIBS Qt6::WebEngineWidgets Qt6::Network)
+	target_compile_definitions(tst_rtc PRIVATE RYTE_HAS_WEBENGINE=1)
+	set_tests_properties(tst_rtc PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTWEBENGINE_DISABLE_SANDBOX=1;QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu")
+endif()
+
+ryte_add_test(tst_advanced SOURCES ${RYTE_SRC}/studio/game/LogicGraph.cpp ${RYTE_SRC}/codemap/CodeMap.cpp
+	${RYTE_SRC}/codemap/CompilerMap.cpp ${RYTE_SRC}/profiler/GpuProfile.cpp ${RYTE_SRC}/data/CsvData.cpp
+	${RYTE_SRC}/sbom/Sbom.cpp ${RYTE_SRC}/ports/Ports.cpp ${RYTE_SRC}/core/Env.cpp ${RYTE_SRC}/http/ApiSpec.cpp ${RYTE_SRC}/core/Yaml.cpp
+	LIBS Qt6::Xml Qt6::Concurrent)
+find_package(Python3 QUIET COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+	add_test(NAME tst_native_tools COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_native_tools.py)
+endif()
+
+ryte_add_test(tst_hotreload SOURCES ${RYTE_SRC}/reload/HotReload.cpp ${RYTE_SRC}/core/Env.cpp ${RYTE_SRC}/ai/AiCli.cpp LIBS Qt6::Concurrent)
+qt_add_resources(tst_hotreload "native_hot_fixture" PREFIX "/native" BASE ${CMAKE_SOURCE_DIR}/resources/native FILES ${CMAKE_SOURCE_DIR}/resources/native/hotswap.py)
+if(Python3_Interpreter_FOUND)
+	add_test(NAME tst_native_live COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_native_live.py)
+	set_tests_properties(tst_native_live PROPERTIES TIMEOUT 90)
+set_tests_properties(tst_profiler tst_native_live PROPERTIES RUN_SERIAL TRUE)
+endif()

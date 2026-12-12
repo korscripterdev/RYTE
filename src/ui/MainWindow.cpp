@@ -1,5 +1,6 @@
 #include "ui/ArchiveViewer.h"
 #include "ui/MainWindow.h"
+#include "collab/RtcTunnel.h"
 #include "log/Log.h"
 #include "remote/ExecTarget.h"
 
@@ -193,7 +194,6 @@ MainWindow::MainWindow(QWidget *parent)
 	QTimer::singleShot(3000, this, &MainWindow::recommendHangulFont);
 	setupExtensions();
 	setupAi();
-	setupReverse();
 	applyLayout();
 
 	auto &servers = LanguageServers::instance();
@@ -604,6 +604,7 @@ QList<EditorTab *> MainWindow::allTabs() const
 // on the way out (an undo stack's "clean", a title) must not reach this half-destroyed window.
 MainWindow::~MainWindow()
 {
+	if (m_rtcTunnel) { disconnect(m_rtcTunnel, nullptr, this, nullptr); m_rtcTunnel->close(); }
 	for (EditorTab *tab : allTabs()) {
 		disconnect(tab, nullptr, this, nullptr);
 	}
@@ -772,6 +773,7 @@ void MainWindow::applyWorkspace()
 	m_search->setRoots(Workspace::paths());
 	m_project->setRoot(m_root);
 	m_testing->setRoot(m_root);
+	applyEnvProfile();
 	if (Settings::boolValue("security.dependencies.checkOnOpen")) {
 		QTimer::singleShot(4000, this, [this] { checkDependencies(true); });
 	}
@@ -1072,7 +1074,9 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new PdfViewer(abs, m_activeGroup);
 #endif
 	} else if (SceneEditor::handles(abs)) {
-		tab = new SceneEditor(abs, m_activeGroup); // Dev Studio: 2D games
+		auto *scene = new SceneEditor(abs, m_activeGroup); // Dev Studio: 2D games
+		connect(scene, &SceneEditor::openFileRequested, this, [this](const QString &path) { openFile(path); });
+		tab = scene;
 	} else if (VideoEditor::handles(abs)) {
 		tab = new VideoEditor(abs, m_activeGroup); // multi-track video projects
 	} else if (AudioEditor::handles(abs) && Settings::boolValue("audio.openInEditor")) {

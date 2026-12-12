@@ -129,6 +129,7 @@ private:
 	void navigate(int direction);
 	void runGit(const QStringList &args, const QString &doneMessage);
 	void pasteFromHistory();
+	void pinClipboardItem(bool unpin); // pinned snippets stay at the top of the history, across restarts
 	void insertSymbol();
 	void showBookmarks();
 
@@ -353,6 +354,7 @@ private:
 	void newSearchEditor(bool fromSearchView);
 	void showHierarchy(const QString &kind, const QString &direction);
 	void workspaceSymbols();
+	void recentlyChangedFiles();
 	void configureUserSnippets();
 	void applyWorkspace();
 	void commandPalette();
@@ -429,6 +431,23 @@ private:
 	QString commandKeys(const QString &commandId) const; // the shortcut of a command, for tooltips
 	void runCommandById(const QString &commandId);
 	void buildStatusExtras(QHBoxLayout *layout);
+	// Environment profiles (.env.dev / .env.prod …, MainWindowEnv.cpp).
+	void applyEnvProfile();
+	void pickEnvProfile();
+	void changeProjectPort(int port);
+	void workspaceTerminals(bool stop);
+	void nativeRecord(const QString &action);
+	void nativeHotSwap();
+	class HotReload *m_hotReload = nullptr;
+	QPointer<TerminalWidget> m_dotnetWatchTerminal;
+	void importGpuProfile(const QString &file = QString());
+	void captureGpuProfile();
+	QPointer<QProcess> m_gpuProcess;
+	QString m_nativeTrace;
+	QPointer<TerminalWidget> m_nativeReplayTerminal;
+	void terminalFavourites();
+	QList<QPointer<TerminalWidget>> m_workspaceTerminals;
+	QToolButton *m_envStatus = nullptr;
 	QHash<QString, QWidget *> statusItems() const;
 	void showStatusBarMenu(QWidget *child, const QPoint &globalPos);
 	void updateStatusExtras();
@@ -473,6 +492,14 @@ private:
 	void startAiCliAgent(const QString &cliId = QString());
 	void showAiAgents();
 	void sendSelectionToAgent();
+	void shareToolsWithAgents();
+	// Build Agent (MainWindowBuildAgent.cpp)
+	void startBuildAgent();
+	void buildAgentStep();
+	void stopBuildAgent(const QString &why, Toast::Kind kind);
+	class QProcess *m_buildAgentProcess = nullptr;
+	int m_buildAgentRound = 0; // 0 = not running
+	QMetaObject::Connection m_buildAgentWait;
 	struct AgentSession
 	{
 		QPointer<TerminalWidget> terminal;
@@ -631,7 +658,6 @@ private:
 	void openToSide(EditorTab *tab);
 	void openDataView(int kind); // 0 table, 1 tree
 	void openHexEditor(const QString &path, qint64 offset = -1);
-	void setupReverse(); // activity bar button and panel
 	void openReverse(QString path); // asks for the file when empty, then the CPU
 	void profilePythonFile(); // Run > Profile Current Python File
 	void profileProgram();    // Run > Profile Program…: asks for the program and its arguments
@@ -656,9 +682,20 @@ private:
 	void syncRemoteNow(bool announce);
 	QPointer<class RemoteSync> m_remoteSync;
 	// Real-time co-editing (MainWindowCollab.cpp).
-	void hostCollab();
+	void hostCollab(bool webRtc = false);
+	void showRtcCollab(bool hosting);
+	void connectCollabGuest(const QString &host, quint16 port, const QString &code, const QString &name);
+	class RtcTunnel *m_rtcTunnel = nullptr;
 	void joinCollab();
 	void openCollabFile();
+	void shareCollabView(bool stop);
+	void openCollabView();
+	void applyCollabControl(const QString &peer, const QJsonObject &action);
+	QPointer<QWidget> m_sharedWidget;
+	class QTimer *m_sharedViewTimer = nullptr;
+	QString m_sharedController;
+	bool m_shareControlPending = false;
+	QPointer<class SharedView> m_remoteView;
 	void leaveCollab();
 	void collabWireTab(CodeEditorTab *code);
 	void collabSaved(EditorTab *tab);
@@ -708,10 +745,16 @@ private:
 	void showDevelopmentTools();
 	// Title strip tools next to Development Tools (MainWindowDevKits.cpp).
 	void addDevKitButtons(QHBoxLayout *layout);
+	// Bundles at the bottom of the activity bar: menus of commands added together, filled when opened.
+	void addCommandBundles();
+	void addCommandBundle(const QString &icon, const QString &tip, const QList<const char *> &ids,
+		const char *toggleKey = nullptr, const QString &toggleText = QString());
 	void addDevKitCommands(QMenu *tools);
 	void updateDevKitIcons();
 	void openApiWorkbench();
 	void openCodeMap();
+	class TraceView *traceView();
+	void recordTrace();
 	void openLoadTest();
 	void openTranslations();
 	void openScheduledJobs();
@@ -754,6 +797,18 @@ private:
 	SearchPanel *m_search = nullptr;
 	GitPanel *m_git = nullptr;
 	ProjectPanel *m_project = nullptr;
+	// Dev and Hackable Studio's own workspaces (MainWindowDev.cpp): their side bar replaces the activity bar and side views.
+	class DevProjectPanel *m_devPanel = nullptr;
+	class HackPanel *m_hackPanel = nullptr;
+	bool m_devMode = false; // one of those side bars is showing
+	int m_sideBeforeDev = 0;
+	bool m_sideShownBeforeDev = true;
+	void setStudioWorkspace(const QString &studio);
+	void showAgentScreen(); // MainWindowAiCli.cpp: the AI Screen tab
+	qint64 m_agentScreenSeen = 0;
+	void newDevFile(int kind);
+	void runDevTab();
+	class StudioHome *newStudioHome(const QString &studio, QTabWidget *group);
 	OutlinePanel *m_outline = nullptr;
 	DebugPanel *m_debugPanel = nullptr;
 	DebugConsole *m_debugConsole = nullptr;

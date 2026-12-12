@@ -1,8 +1,10 @@
 #include "ai/AiProtocol.h"
 
-#include <QRegularExpression>
-
+#include <QFile>
+#include <QFileInfo>
 #include <QJsonDocument>
+#include <QRegularExpression>
+#include <QSet>
 
 #include <utility>
 
@@ -77,6 +79,7 @@ QJsonObject messageToJson(const Message &m)
 		o.insert(QStringLiteral("toolCallId"), m.toolCallId);
 		o.insert(QStringLiteral("toolName"), m.toolName);
 		o.insert(QStringLiteral("isError"), m.isError);
+		if (!m.imagePath.isEmpty()) o.insert(QStringLiteral("image"), m.imagePath);
 	}
 	return o;
 }
@@ -93,6 +96,7 @@ Message messageFromJson(const QJsonObject &o)
 	m.toolCallId = o.value(QStringLiteral("toolCallId")).toString();
 	m.toolName = o.value(QStringLiteral("toolName")).toString();
 	m.isError = o.value(QStringLiteral("isError")).toBool();
+	m.imagePath = o.value(QStringLiteral("image")).toString();
 	return m;
 }
 
@@ -122,8 +126,34 @@ QStringList parseModels(const QByteArray &json)
 	return out;
 }
 
+namespace {
+
+// The pictures to send: only the newest few, since each costs about a thousand tokens.
+QSet<int> recentImages(const QList<Message> &messages)
+{
+	QSet<int> out;
+	for (int i = int(messages.size()) - 1; i >= 0 && out.size() < 3; --i) {
+		if (!messages[i].imagePath.isEmpty() && QFileInfo::exists(messages[i].imagePath)) out.insert(i);
+	}
+	return out;
+}
+
+QString imageType(const QString &path)
+{
+	return path.endsWith(QLatin1String(".png"), Qt::CaseInsensitive) ? QStringLiteral("image/png") : QStringLiteral("image/jpeg");
+}
+
+QByteArray imageBase64(const QString &path)
+{
+	QFile f(path);
+	return f.open(QIODevice::ReadOnly) ? f.readAll().toBase64() : QByteArray();
+}
+
+} // namespace
+
 QJsonObject requestBody(const Provider &provider, const QList<Message> &messages, const QList<Tool> &tools, const Options &options)
 {
+	const QSet<int> images = recentImages(messages);
 	QJsonObject body { { QStringLiteral("model"), provider.model }, { QStringLiteral("stream"), options.stream } };
 	if (options.temperature >= 0) {
 		body.insert(QStringLiteral("temperature"), options.temperature);
@@ -134,11 +164,19 @@ QJsonObject requestBody(const Provider &provider, const QList<Message> &messages
 		if (!options.system.isEmpty()) {
 			body.insert(QStringLiteral("system"), options.system);
 		}
-		for (const Message &m : messages) {
+		for (int i = 0; i < messages.size(); ++i) {
+			const Message &m = messages[i];
 			if (m.role == QLatin1String("tool")) {
 				// Tool results are user content; consecutive ones share one message.
-				const QJsonObject result { { QStringLiteral("type"), QStringLiteral("tool_result") }, { QStringLiteral("tool_use_id"), m.toolCallId },
+				QJsonObject result { { QStringLiteral("type"), QStringLiteral("tool_result") }, { QStringLiteral("tool_use_id"), m.toolCallId },
 					{ QStringLiteral("content"), m.text }, { QStringLiteral("is_error"), m.isError } };
+				if (images.contains(i)) {
+					result.insert(QStringLiteral("content"), QJsonArray { QJsonObject { { QStringLiteral("type"), QStringLiteral("text") }, { QStringLiteral("text"), m.text } },
+																 QJsonObject { { QStringLiteral("type"), QStringLiteral("image") },
+																	 { QStringLiteral("source"), QJsonObject { { QStringLiteral("type"), QStringLiteral("base64") },
+																									 { QStringLiteral("media_type"), imageType(m.imagePath) },
+																									 { QStringLiteral("data"), QString::fromLatin1(imageBase64(m.imagePath)) } } } } });
+				}
 				QJsonObject last = out.isEmpty() ? QJsonObject() : out.last().toObject();
 				if (last.value(QStringLiteral("role")).toString() == QLatin1String("user") && last.value(QStringLiteral("content")).isArray()) {
 					QJsonArray content = last.value(QStringLiteral("content")).toArray();
@@ -177,12 +215,26 @@ QJsonObject requestBody(const Provider &provider, const QList<Message> &messages
 		if (!options.system.isEmpty()) {
 			out.append(QJsonObject { { QStringLiteral("role"), QStringLiteral("system") }, { QStringLiteral("content"), options.system } });
 		}
-		for (const Message &m : messages) {
+		// Chat Completions takes pictures only from the user, so they follow the tool results as one user message.
+		QJsonArray pictures;
+		const auto flushPictures = [&] {
+			if (pictures.isEmpty()) return;
+			pictures.prepend(QJsonObject { { QStringLiteral("type"), QStringLiteral("text") }, { QStringLiteral("text"), QStringLiteral("Pictures from the tool results above.") } });
+			out.append(QJsonObject { { QStringLiteral("role"), QStringLiteral("user") }, { QStringLiteral("content"), pictures } });
+			pictures = QJsonArray();
+		};
+		for (int i = 0; i < messages.size(); ++i) {
+			const Message &m = messages[i];
 			if (m.role == QLatin1String("tool")) {
 				out.append(QJsonObject { { QStringLiteral("role"), QStringLiteral("tool") }, { QStringLiteral("tool_call_id"), m.toolCallId },
 					{ QStringLiteral("content"), m.text } });
+				if (images.contains(i)) {
+					pictures.append(QJsonObject { { QStringLiteral("type"), QStringLiteral("image_url") },
+						{ QStringLiteral("image_url"), QJsonObject { { QStringLiteral("url"), QStringLiteral("data:%1;base64,%2").arg(imageType(m.imagePath), QString::fromLatin1(imageBase64(m.imagePath))) } } } });
+				}
 				continue;
 			}
+			flushPictures();
 			QJsonObject o { { QStringLiteral("role"), m.role }, { QStringLiteral("content"), m.text } };
 			if (!m.toolCalls.isEmpty()) {
 				QJsonArray calls;
@@ -195,6 +247,7 @@ QJsonObject requestBody(const Provider &provider, const QList<Message> &messages
 			}
 			out.append(o);
 		}
+		flushPictures();
 		if (!tools.isEmpty()) {
 			QJsonArray t;
 			for (const Tool &tool : tools) {

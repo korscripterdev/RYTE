@@ -10,13 +10,16 @@
 //   allow  – everything runs without asking (chosen only after a warning)
 namespace AiPermissions {
 
-enum class Kind { WriteFile, EditFile, DeleteFile, RunCommand, RunRemote }; // RunRemote: a command on an SSH host
+enum class Kind { WriteFile, EditFile, DeleteFile, RunCommand, RunRemote, Record }; // RunRemote: a command on an SSH host; Record: RYTE's window to a video
 enum class Mode { Ask, Auto, Allow };
 enum class Decision { Run, Ask };
 
 QString settingKey(Kind kind);
 Mode mode(Kind kind);
 void setMode(Kind kind, Mode mode);
+QList<Kind> kinds();
+// Every kind and the Studio editors at once: Allow gives the AI full access, Ask takes it back.
+void setEveryMode(Mode mode);
 QString modeName(Mode mode);
 Mode modeFromName(const QString &name);
 

@@ -48,6 +48,50 @@ class TestCollab : public QObject
 	Q_OBJECT
 
 private slots:
+	void leaveAndRehost()
+	{
+		QTemporaryDir root;
+		CollabSession host, guest;
+		QString error;
+		QVERIFY2(host.host(root.path(), 0, "Host", &error, true), qPrintable(error));
+		auto *oldDocument = new QTextDocument;
+		oldDocument->setPlainText("old session");
+		host.share("file.cpp", oldDocument);
+		host.setCursor("file.cpp", 2, 2);
+		host.leave();
+		QVERIFY(!host.isActive());
+		QVERIFY(host.code().isEmpty());
+		QVERIFY(host.peers().isEmpty());
+		QVERIFY2(host.host(root.path(), 0, "Host", &error, true), qPrintable(error));
+		QTextDocument current;
+		current.setPlainText("new session");
+		host.share("file.cpp", &current);
+		delete oldDocument; // closing an old copy must not remove the newly shared file
+		connect(&host, &CollabSession::joinRequested, &host, [&host](const QString &id) { host.admit(id, true); });
+		QSignalSpy joined(&guest, &CollabSession::joined), arrived(&guest, &CollabSession::fileArrived);
+		guest.join("127.0.0.1", host.port(), host.code(), "Guest");
+		QVERIFY(joined.wait(5000));
+		QCOMPARE(joined[0][0].toStringList(), QStringList{"file.cpp"});
+		guest.requestFile("file.cpp");
+		QTRY_COMPARE(arrived.size(), 1);
+		QCOMPARE(arrived[0][1].toString(), QStringLiteral("new session"));
+		guest.leave();
+		QVERIFY(!guest.isActive());
+		QTRY_VERIFY(host.peers().isEmpty());
+	}
+	void sharedViewsRequireAdmission()
+	{
+		QTemporaryDir root;CollabSession host,guest;QString error;
+		QVERIFY2(host.host(root.path(),0,"Host",&error,true),qPrintable(error));
+		QSignalSpy requests(&host,&CollabSession::joinRequested),joined(&guest,&CollabSession::joined),frames(&guest,&CollabSession::viewFrame),controls(&host,&CollabSession::viewControl);
+		guest.join("127.0.0.1",host.port(),host.code(),"Guest");QTRY_COMPARE(requests.size(),1);
+		host.publishView({{"image","example"}});QTest::qWait(20);QCOMPARE(frames.size(),0);
+		host.admit(requests[0][0].toString(),true);QTRY_COMPARE(joined.size(),1);
+		host.publishView({{"image","example"},{"controller",guest.myId()}});QTRY_COMPARE(frames.size(),1);
+		guest.requestViewControl({{"action","request"}});QTRY_COMPARE(controls.size(),1);
+		guest.requestViewControl({{"action","request"}});QTest::qWait(20);QCOMPARE(controls.size(),1);
+		host.publishView({{"image",QString(1024*1024+1,QLatin1Char('x'))}});QTest::qWait(20);QCOMPARE(frames.size(),1);
+	}
 	void applyComposeJson()
 	{
 		TextOperation op;

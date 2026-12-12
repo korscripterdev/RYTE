@@ -1,5 +1,9 @@
 #include "http/ApiView.h"
 
+#ifdef RYTE_HAS_WEBSOCKETS
+#include <QWebSocket>
+#endif
+
 #include "core/Env.h"
 #include "theme/ThemeManager.h"
 
@@ -14,6 +18,7 @@
 #include <QHeaderView>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
@@ -28,6 +33,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTreeWidget>
+#include <QTime>
 #include <QVBoxLayout>
 
 namespace {
@@ -64,11 +70,15 @@ ApiView::ApiView(const QString &root, const QString &specFile, QWidget *parent)
 	m_kind->addItem(tr("OpenAPI / Swagger file"));
 	m_kind->addItem(tr("GraphQL endpoint"));
 	m_kind->addItem(tr("gRPC server (grpcurl)"));
+#ifdef RYTE_HAS_WEBSOCKETS
+	m_kind->addItem(tr("WebSocket"));
+#endif
 	m_source = new QLineEdit(specFile, this);
 	m_browse = new QPushButton(RYTE_THEME.icon(QStringLiteral("folder-open")), tr("Browse…"), this);
 	m_plaintext = new QCheckBox(tr("Plaintext (no TLS)"), this);
 	m_plaintext->setChecked(true);
 	auto *loadButton = new QPushButton(RYTE_THEME.icon(QStringLiteral("refresh")), tr("Load"), this);
+	m_loadButton = loadButton;
 	bar->addWidget(m_kind);
 	bar->addWidget(m_source, 1);
 	bar->addWidget(m_browse);
@@ -124,6 +134,26 @@ ApiView::ApiView(const QString &root, const QString &specFile, QWidget *parent)
 	m_mockStatus->setTextInteractionFlags(Qt::TextSelectableByMouse);
 	mockRow->addWidget(m_port);
 	mockRow->addWidget(m_mockButton);
+	auto *schemaMock = new QPushButton(tr("Mock JSON Schema"), this);
+	mockRow->addWidget(schemaMock);
+	connect(schemaMock, &QPushButton::clicked, this, [this] {
+		QJsonParseError error;
+		const auto document = QJsonDocument::fromJson(m_body->toPlainText().toUtf8(), &error);
+		if (!document.isObject() || error.error != QJsonParseError::NoError) { m_mockStatus->setText(tr("Paste a JSON Schema object into Body first.")); return; }
+		if (m_mock) toggleMock();
+		m_kind->setCurrentIndex(OpenApi);
+		const auto value = ApiSpec::example(document.object(), document.object());
+		QByteArray response = QJsonDocument(QJsonArray{value}).toJson(QJsonDocument::Compact);
+		response = response.mid(1, response.size() - 2);
+		ApiSpec::Operation operation;
+		operation.method = m_method->currentText();
+		operation.path = QUrl(m_url->text()).path();
+		if (operation.path.isEmpty()) operation.path = QStringLiteral("/");
+		operation.summary = tr("Mock JSON Schema");
+		operation.response = response;
+		m_spec = {}; m_spec.title = operation.summary; m_spec.operations = {operation};
+		showOperations(); toggleMock();
+	});
 	mockRow->addWidget(m_mockStatus, 1);
 	layout->addLayout(mockRow);
 
@@ -169,8 +199,20 @@ ApiView::Kind ApiView::kind() const
 void ApiView::kindChanged()
 {
 	const Kind k = kind();
-	m_source->setPlaceholderText(k == OpenApi ? tr("openapi.yaml") : k == GraphQl ? QStringLiteral("https://example.com/graphql") : QStringLiteral("localhost:50051"));
-	m_browse->setVisible(k != GraphQl);
+#ifdef RYTE_HAS_WEBSOCKETS
+	if (k != WebSocket && m_socket) { // left the WebSocket kind: hang up
+		m_socket->abort();
+		m_socket->deleteLater();
+		m_socket = nullptr;
+	}
+#endif
+	m_source->setPlaceholderText(k == OpenApi ? tr("openapi.yaml") : k == GraphQl ? QStringLiteral("https://example.com/graphql")
+		: k == WebSocket ? QStringLiteral("wss://example.com/socket") : QStringLiteral("localhost:50051"));
+	m_browse->setVisible(k != GraphQl && k != WebSocket);
+	m_loadButton->setText(k == WebSocket ? (m_socket ? tr("Disconnect") : tr("Connect")) : tr("Load"));
+	m_url->setVisible(k != WebSocket);
+	m_method->setVisible(k != WebSocket);
+	m_operations->setVisible(k != WebSocket);
 	m_browse->setToolTip(k == Grpc ? tr("A .proto file, for servers without reflection") : QString());
 	m_plaintext->setVisible(k == Grpc);
 	m_method->setEnabled(k == OpenApi);
@@ -182,10 +224,18 @@ void ApiView::kindChanged()
 
 void ApiView::load()
 {
+#ifdef RYTE_HAS_WEBSOCKETS
+	// A ws:// or wss:// address is a WebSocket, whatever kind was picked.
+	const QString source = m_source->text().trimmed();
+	if (kind() != WebSocket && (source.startsWith(QLatin1String("ws://")) || source.startsWith(QLatin1String("wss://")))) {
+		m_kind->setCurrentIndex(WebSocket);
+	}
+#endif
 	switch (kind()) {
 	case OpenApi: loadOpenApi(); break;
 	case GraphQl: loadGraphQl(); break;
 	case Grpc: loadGrpc(); break;
+	case WebSocket: connectSocket(); break;
 	}
 }
 
@@ -351,6 +401,18 @@ void ApiView::send()
 		sendGrpc();
 		return;
 	}
+#ifdef RYTE_HAS_WEBSOCKETS
+	if (kind() == WebSocket) {
+		if (!m_socket || m_socket->state() != QAbstractSocket::ConnectedState) {
+			m_status->setText(tr("Connect first."));
+			return;
+		}
+		const QString message = m_body->toPlainText();
+		m_socket->sendTextMessage(message);
+		socketLog(QStringLiteral("→ ") + message);
+		return;
+	}
+#endif
 	const QUrl url(m_url->text().trimmed());
 	if (!url.isValid() || url.scheme().isEmpty()) {
 		m_status->setText(tr("Enter a full URL, with http:// or https://"));
@@ -452,6 +514,7 @@ void ApiView::serveMock()
 		connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
 		connect(socket, &QTcpSocket::readyRead, this, [this, socket] {
 			QByteArray buffer = socket->property("buffer").toByteArray() + socket->readAll();
+			if(buffer.size()>2*1024*1024){socket->abort();return;}
 			const int end = buffer.indexOf("\r\n\r\n");
 			if (end < 0) {
 				socket->setProperty("buffer", buffer);
@@ -463,6 +526,7 @@ void ApiView::serveMock()
 					length = line.mid(15).trimmed().toInt();
 				}
 			}
+			if(length<0||length>2*1024*1024){socket->abort();return;}
 			if (buffer.size() < end + 4 + length) {
 				socket->setProperty("buffer", buffer);
 				return;
@@ -494,4 +558,56 @@ void ApiView::serveMock()
 			m_mockStatus->setText(tr("Answering at %1").arg(QStringLiteral("http://127.0.0.1:%1").arg(m_port->value())) + QStringLiteral(" · ") + method + QLatin1Char(' ') + path + QStringLiteral(" → ") + QString::number(status));
 		});
 	}
+}
+
+void ApiView::socketLog(const QString &line)
+{
+	m_answer->appendPlainText(QTime::currentTime().toString(QStringLiteral("HH:mm:ss.zzz  ")) + line);
+}
+
+void ApiView::connectSocket()
+{
+#ifdef RYTE_HAS_WEBSOCKETS
+	if (m_socket) {
+		m_socket->close();
+		m_socket->deleteLater();
+		m_socket = nullptr;
+		kindChanged();
+		return;
+	}
+	const QUrl url(m_source->text().trimmed());
+	if (!url.isValid() || (url.scheme() != QLatin1String("ws") && url.scheme() != QLatin1String("wss"))) {
+		m_status->setText(tr("Enter a ws:// or wss:// address."));
+		return;
+	}
+	QNetworkRequest request(url);
+	for (const QString &line : m_headers->toPlainText().split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+		const int colon = line.indexOf(QLatin1Char(':'));
+		if (colon > 0) request.setRawHeader(line.left(colon).trimmed().toUtf8(), line.mid(colon + 1).trimmed().toUtf8());
+	}
+	m_socket = new QWebSocket(QString(), QWebSocketProtocol::VersionLatest, this);
+	QWebSocket *socket = m_socket;
+	connect(socket, &QWebSocket::connected, this, [this] {
+		m_status->setText(tr("Connected. Write a message in Body and press Send."));
+		socketLog(tr("connected"));
+	});
+	connect(socket, &QWebSocket::disconnected, this, [this, socket] {
+		socketLog(tr("closed (%1)").arg(int(socket->closeCode())));
+		if (m_socket == socket) {
+			m_socket->deleteLater();
+			m_socket = nullptr;
+			m_status->setText(tr("Disconnected."));
+			kindChanged();
+		}
+	});
+	connect(socket, &QWebSocket::textMessageReceived, this, [this](const QString &message) { socketLog(QStringLiteral("← ") + message); });
+	connect(socket, &QWebSocket::binaryMessageReceived, this, [this](const QByteArray &data) {
+		socketLog(QStringLiteral("← ") + tr("%n binary byte(s)", nullptr, int(data.size())) + QStringLiteral(": ") + QString::fromLatin1(data.left(64).toHex(' ')));
+	});
+	connect(socket, &QWebSocket::errorOccurred, this, [this, socket] { socketLog(tr("error: %1").arg(socket->errorString())); });
+	m_answer->clear();
+	m_status->setText(tr("Connecting…"));
+	socket->open(request);
+	kindChanged();
+#endif
 }

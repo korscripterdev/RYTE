@@ -8,6 +8,9 @@
 	'use strict';
 
 	function clone(v) { return JSON.parse(JSON.stringify(v)); }
+	var plugins = {}; // type -> definition, from defineBehavior
+	// A plugin behaviour's settings: its fields' defaults, then what the scene stores.
+	function pluginSettings(def, b) { var out = {}; (def.fields || []).forEach(function (f) { if (f && f.key) out[f.key] = f['default']; }); for (var k in b) out[k] = b[k]; return out; }
 	function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
 	// Named clips of a sprite sheet: "idle 0-3, run 4-9@12, jump 10-12 once" → { idle: { from, to, fps, loop } }.
 	function clips(frames) {
@@ -38,10 +41,59 @@
 				tiles.push({ col: c, row: r, ch: ch, color: colors[ch] || '#808080', solid: solid.indexOf(ch) >= 0, frame: frames[ch] });
 			}
 		}
-		var info = { size: size, tiles: tiles };
+		var info = { size: size, tiles: tiles, rows: rows.length, cols: rows.reduce(function (m, row) { return Math.max(m, row.length); }, 0) };
 		Object.defineProperty(tm, '_key', { value: key, writable: true, configurable: true });
 		Object.defineProperty(tm, '_info', { value: info, writable: true, configurable: true });
 		return info;
+	}
+	// A* over a tilemap's grid: solid tiles block, diagonal steps may not cut a corner.
+	// Returns world points (tile centres) from the tile after `from` to the goal tile, or null.
+	function findPath(tme, fx, fy, tx, ty, limit) {
+		var info = tileInfo(tme.components.tilemap), size = info.size, blocked = {}, maxC = info.cols - 1, maxR = info.rows - 1;
+		for (var i = 0; i < info.tiles.length; i++) if (info.tiles[i].solid) blocked[info.tiles[i].col + ',' + info.tiles[i].row] = true;
+		var cell = function (x, y) { return [Math.floor((x - tme.x) / size), Math.floor((y - tme.y) / size)]; };
+		var a = cell(fx, fy), b = cell(tx, ty);
+		var inside = function (c, r) { return c >= 0 && r >= 0 && c <= maxC && r <= maxR && !blocked[c + ',' + r]; }; // inside the map
+		if (!inside(b[0], b[1])) return null;
+		var key = function (c, r) { return c + ',' + r; };
+		var h = function (c, r) { var dx = Math.abs(c - b[0]), dy = Math.abs(r - b[1]); return Math.max(dx, dy) + 0.41421356 * Math.min(dx, dy); };
+		var open = [{ c: a[0], r: a[1], g: 0, f: h(a[0], a[1]) }], from = {}, cost = {}, seen = 0;
+		cost[key(a[0], a[1])] = 0;
+		while (open.length && seen++ < (limit || 20000)) {
+			var best = 0;
+			for (var o = 1; o < open.length; o++) if (open[o].f < open[best].f) best = o;
+			var cur = open.splice(best, 1)[0];
+			if (cur.c === b[0] && cur.r === b[1]) {
+				var path = [], k = key(cur.c, cur.r);
+				while (from[k]) { var parts = k.split(','); path.unshift({ x: tme.x + (+parts[0] + 0.5) * size, y: tme.y + (+parts[1] + 0.5) * size }); k = from[k]; }
+				return path;
+			}
+			if (cur.g > cost[key(cur.c, cur.r)]) continue;
+			for (var dc = -1; dc <= 1; dc++) {
+				for (var dr = -1; dr <= 1; dr++) {
+					if (!dc && !dr) continue;
+					var nc = cur.c + dc, nr = cur.r + dr;
+					if (!inside(nc, nr) || (dc && dr && (!inside(cur.c + dc, cur.r) || !inside(cur.c, cur.r + dr)))) continue;
+					var g = cur.g + (dc && dr ? 1.41421356 : 1), nk = key(nc, nr);
+					if (cost[nk] !== undefined && cost[nk] <= g) continue;
+					cost[nk] = g; from[nk] = key(cur.c, cur.r);
+					open.push({ c: nc, r: nr, g: g, f: g + h(nc, nr) });
+				}
+			}
+		}
+		return null;
+	}
+	// Keyframes: tracks { x: [[t, v], …] } of tweenable fields, straight lines between keys.
+	function keyValue(keys, t) {
+		if (!keys.length) return undefined;
+		if (t <= keys[0][0]) return keys[0][1];
+		for (var i = 1; i < keys.length; i++) {
+			if (t <= keys[i][0]) {
+				var a = keys[i - 1], b = keys[i], span = b[0] - a[0];
+				return span > 0 ? a[1] + (b[1] - a[1]) * (t - a[0]) / span : b[1];
+			}
+		}
+		return keys[keys.length - 1][1];
 	}
 	// Easing for tweens: t from 0 to 1.
 	var easings = {
@@ -223,6 +275,13 @@
 		return e;
 	};
 	Game.prototype.destroy = function (e) { if (e) e.dead = true; };
+	// The path from one point to another around the solid tiles of a tilemap (its name, or the first tilemap).
+	Game.prototype.findPath = function (fx, fy, tx, ty, tilemap) {
+		var tme = tilemap ? this.find(tilemap) : null;
+		for (var i = 0; !tme && i < this.entities.length; i++) if (!this.entities[i].dead && this.entities[i].components.tilemap) tme = this.entities[i];
+		if (!tme || !tme.components.tilemap) return null;
+		return findPath(tme, num(fx, 0), num(fy, 0), num(tx, 0), num(ty, 0));
+	};
 	Game.prototype.key = function (k) { return !!this.keys[k]; };
 	Game.prototype.keyPressed = function (k) { return !!this.pressed[k]; };
 	Game.prototype.error = function (message) {
@@ -339,12 +398,38 @@
 		}
 	};
 
+	Game.prototype.runLogicGraph = function (e, when, other, match) {
+		var graph = e.components.logicGraph, nodes = graph && graph.nodes;
+		if (!nodes || !nodes.length) return;
+		if (nodes.length > 512) { this.error('logic graph exceeds 512 nodes'); return; }
+		var map = {}, budget = 4096, self = this;
+		nodes.forEach(function (n) { map[n.id] = n; });
+		for (var i = 0; i < nodes.length; ++i) {
+			var root = nodes[i];
+			if (root.type !== 'event' || !(match ? match(root.when) : this.matches(e, root.when, when, other))) continue;
+			var id = root.next;
+			while (id && budget-- > 0) {
+				var node = map[id];
+				if (!node) { this.error('logic graph: missing node ' + id); break; }
+				try {
+					if (node.type === 'condition') id = evaluate(node['if'], this.scope(e, other)) ? node.yes : node.no;
+					else if (node.type === 'action') { this.act(e, node['do'] || {}, other); id = node.next; }
+					else { this.error('logic graph: invalid target ' + id); break; }
+				} catch (err) { this.error('logic graph: ' + err.message); break; }
+			}
+		}
+		if (budget <= 0) this.error('logic graph: execution limit reached');
+	};
+
 	Game.prototype.runEvents = function (e, when, other) {
+		var self = this, matched = {};
+		function match(pattern) { if (!Object.prototype.hasOwnProperty.call(matched, pattern)) matched[pattern] = self.matches(e, pattern, when, other); return matched[pattern]; }
+		this.runLogicGraph(e, when, other, match);
 		var events = e.components.events;
 		if (!events || !events.length) return;
 		for (var i = 0; i < events.length; i++) {
 			var ev = events[i];
-			if (!this.matches(e, ev.when, when, other)) continue;
+			if (!match(ev.when)) continue;
 			if (ev['if'] !== undefined && ev['if'] !== '') {
 				var ok;
 				try { ok = evaluate(ev['if'], this.scope(e, other)); } catch (err) { this.error(err.message); ok = false; }
@@ -469,6 +554,23 @@
 				}
 				break;
 			}
+			case 'pathfind': {
+				// Walks to the target around solid tiles; the path is worked out again every `repath` seconds.
+				var goal = this.find(b.target);
+				if (!goal) break;
+				e.state.pathClock = num(e.state.pathClock, 1e9) + dt;
+				if (e.state.pathClock >= num(b.repath, 0.5)) {
+					e.state.pathClock = 0;
+					e.state.path = this.findPath(e.x, e.y, goal.x, goal.y, b.tilemap) || [];
+				}
+				var path = e.state.path || [], step = num(b.speed, 120) * dt;
+				while (path.length && step > 0) {
+					var px = path[0].x - e.x, py = path[0].y - e.y, pd = Math.sqrt(px * px + py * py);
+					if (pd <= step) { e.x = path[0].x; e.y = path[0].y; step -= pd; path.shift(); }
+					else { e.x += px / pd * step; e.y += py / pd * step; step = 0; }
+				}
+				break;
+			}
 			case 'wrap':
 				if (e.x < 0) e.x += this.width; if (e.x > this.width) e.x -= this.width;
 				if (e.y < 0) e.y += this.height; if (e.y > this.height) e.y -= this.height;
@@ -485,7 +587,13 @@
 				if (e.state.spawnClock >= period) { e.state.spawnClock -= period; this.spawn(b.template, e.x, e.y); }
 				break;
 			}
-			default: break;
+			default: {
+				var pl = plugins[b.type];
+				if (pl && typeof pl.update === 'function') {
+					try { pl.update(e, pluginSettings(pl, b), dt, this); } catch (err) { this.error(b.type + ': ' + err.message); }
+				}
+				break;
+			}
 			}
 		}
 	};
@@ -613,6 +721,10 @@
 				if (b.sound) this.playSound(b.sound);
 				e.dead = true;
 			}
+			var cp = plugins[b.type];
+			if (cp && typeof cp.collide === 'function') {
+				try { cp.collide(e, pluginSettings(cp, b), other, this); } catch (err) { this.error(b.type + ': ' + err.message); }
+			}
 			if (b.type === 'hurt' && other.tags.indexOf(b.target || 'player') >= 0) {
 				this.vars[b.variable || 'lives'] = num(this.vars[b.variable || 'lives'], 3) - num(b.amount, 1);
 				if (b.restart !== false && num(this.vars[b.variable || 'lives'], 0) <= 0) this.pendingScene = '__restart';
@@ -652,6 +764,17 @@
 			if (clickWorld && this.hitTest(e, clickWorld.x, clickWorld.y)) {
 				this.call(e, 'onClick', [e, this]);
 				this.runEvents(e, 'click', null);
+			}
+			var kf = e.components.keyframes;
+			if (kf && kf.tracks && kf.playing !== false) {
+				var dur = Math.max(0.01, num(kf.duration, 1));
+				e.keyTime = num(e.keyTime, 0) + dt;
+				var kt = kf.loop === false ? Math.min(e.keyTime, dur) : e.keyTime % dur;
+				for (var prop in kf.tracks) {
+					if (!kf.tracks.hasOwnProperty(prop) || !tweenable.hasOwnProperty(prop) || !Array.isArray(kf.tracks[prop])) continue;
+					var kv = keyValue(kf.tracks[prop], kt);
+					if (typeof kv === 'number' && isFinite(kv)) e[prop] = kv;
+				}
 			}
 			var spr = e.components.sprite;
 			if (spr && spr.frames && spr.frames.playing !== false) e.animTime += dt;
@@ -738,13 +861,16 @@
 		for (var i = 0; i < ents.length; i++) {
 			var e = ents[i];
 			if (e.dead || !e.visible) continue;
-			var base = { x: e.x, y: e.y, rot: e.rotation, sx: e.scaleX, sy: e.scaleY, screen: !!e.screen, alpha: num(e.alpha, 1), id: e.id };
+			// Parallax: 0 stays with the screen, 0.5 moves at half the camera's speed, 1 is the world.
+			// Counted from the camera's start (the scene centre), so objects start where they were placed.
+			var par = e.screen ? 1 : num(e.parallax, 1), ox = (this.camera.x - this.width / 2) * (1 - par), oy = (this.camera.y - this.height / 2) * (1 - par);
+			var base = { x: e.x + ox, y: e.y + oy, rot: e.rotation, sx: e.scaleX, sy: e.scaleY, screen: !!e.screen, alpha: num(e.alpha, 1), id: e.id };
 			var tmr = e.components.tilemap;
 			if (tmr) {
 				var tinfo = tileInfo(tmr);
 				for (var tk = 0; tk < tinfo.tiles.length; tk++) {
 					var tl = tinfo.tiles[tk];
-					var cell = { x: e.x + (tl.col + 0.5) * tinfo.size, y: e.y + (tl.row + 0.5) * tinfo.size, rot: 0, sx: 1, sy: 1, w: tinfo.size, h: tinfo.size };
+					var cell = { x: base.x + (tl.col + 0.5) * tinfo.size, y: base.y + (tl.row + 0.5) * tinfo.size, rot: 0, sx: 1, sy: 1, w: tinfo.size, h: tinfo.size };
 					out.push(Object.assign({}, base, cell, tl.frame === undefined ? { t: 'rect', r: 0, color: tl.color, outline: '', round: 0 }
 						: { t: 'image', image: tmr.tileset, flip: false, color: tl.color, frame: tl.frame,
 							cols: Math.max(1, num(tmr.tilesetColumns, 1)), rows: Math.max(1, num(tmr.tilesetRows, 1)) }));
@@ -769,7 +895,12 @@
 					}
 					cmd.frame = f; cmd.cols = cols; cmd.rows = rows;
 				}
-				out.push(cmd);
+				if (spr.repeatX && !e.screen && cmd.w > 0) {
+					// A background that repeats sideways: copies across the visible width.
+					var tileW = cmd.w * Math.abs(e.scaleX), half = this.width / 2 / this.camera.zoom + tileW;
+					var first = Math.floor((this.camera.x - half - cmd.x) / tileW), last = Math.ceil((this.camera.x + half - cmd.x) / tileW);
+					for (var rx = first; rx <= last && rx - first < 200; rx++) out.push(Object.assign({}, cmd, { x: cmd.x + rx * tileW }));
+				} else out.push(cmd);
 			}
 			var text = e.components.text;
 			if (text) {
@@ -782,12 +913,24 @@
 				var plife = Math.max(0.01, num(pr.life, 1)), psize = num(pr.size, 6), fade = pr.fade !== false;
 				for (var pi = 0; pi < e.particles.length; pi++) {
 					var q = e.particles[pi], k = 1 - q.age / plife;
-					out.push(Object.assign({}, base, { t: 'circle', x: q.x, y: q.y, rot: 0, sx: 1, sy: 1, w: 0, h: 0, r: Math.max(0.5, psize / 2 * (fade ? k : 1)),
+					out.push(Object.assign({}, base, { t: 'circle', x: q.x + ox, y: q.y + oy, rot: 0, sx: 1, sy: 1, w: 0, h: 0, r: Math.max(0.5, psize / 2 * (fade ? k : 1)),
 						color: pr.color || '#ffcc33', outline: '', round: 0, alpha: base.alpha * (fade ? k : 1) }));
 				}
 			}
 		}
-		return { background: this.background, camera: { x: this.camera.x + this.shakeOffset.x, y: this.camera.y + this.shakeOffset.y, zoom: this.camera.zoom }, width: this.width, height: this.height, items: out,
+		// Lighting: the scene is darkened by `darkness` (0 to 1) except around entities with a light.
+		var lighting = null, sl = this.scene.lighting;
+		if (sl && num(sl.darkness, 0) > 0) {
+			lighting = { darkness: clamp(num(sl.darkness, 0.8), 0, 1), color: sl.color || '#000000', lights: [] };
+			for (var li = 0; li < ents.length; li++) {
+				var le = ents[li], lc = le.components.light;
+				if (le.dead || !le.visible || !lc) continue;
+				var lp = le.screen ? 1 : num(le.parallax, 1);
+				lighting.lights.push({ x: le.x + num(lc.offsetX, 0) + (this.camera.x - this.width / 2) * (1 - lp), y: le.y + num(lc.offsetY, 0) + (this.camera.y - this.height / 2) * (1 - lp), r: Math.max(1, num(lc.radius, 160)),
+					color: lc.color || '#ffd890', intensity: clamp(num(lc.intensity, 1), 0, 1), screen: !!le.screen });
+			}
+		}
+		return { lighting: lighting, background: this.background, camera: { x: this.camera.x + this.shakeOffset.x, y: this.camera.y + this.shakeOffset.y, zoom: this.camera.zoom }, width: this.width, height: this.height, items: out,
 			errors: this.errors.slice(-5) };
 	};
 
@@ -796,7 +939,13 @@
 		return { time: this.time, frame: this.frame, fired: this.fired || [], breakHit: this.breakHit || null, vars: clone(this.vars), entities: this.entities.map(function (e) { var fr = e.components.sprite && e.components.sprite.frames; return { id: e.id, name: e.name, x: e.x, y: e.y, vx: e.vx, vy: e.vy, grounded: e.grounded, anim: fr ? fr.play || '' : undefined }; }) };
 	};
 
-	var api = { Game: Game, evaluate: evaluate, version: 1 };
+	// Behaviour plugins (the .js files in a scene's plugins folder): RyteEngine.defineBehavior({ type, label,
+	// fields: [{ key, label, type, default }], update(entity, settings, dt, game), collide(entity, settings, other, game) }).
+	function defineBehavior(def) {
+		if (!def || typeof def.type !== 'string' || !def.type) throw new Error('defineBehavior needs a type');
+		plugins[def.type] = def;
+	}
+	var api = { Game: Game, evaluate: evaluate, defineBehavior: defineBehavior, plugins: plugins, version: 1 };
 	if (typeof module !== 'undefined' && module.exports) module.exports = api;
 	root.RyteEngine = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -9,10 +9,13 @@
 #include "debug/DebugManager.h"
 #include "editor/FindBar.h"
 #include "git/GitService.h"
+#include "git/CommitChecks.h"
+#include "security/SecretScanner.h"
 #include "lsp/LanguageServers.h"
 #include "theme/ThemeManager.h"
 
 #include <QDir>
+#include <QMessageBox>
 #include <QFile>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -770,6 +773,20 @@ bool CodeEditorTab::save()
 	}
 	if (m_crlf) {
 		text.replace(QLatin1Char('\n'), QLatin1String("\r\n"));
+	}
+	if (Settings::boolValue("editor.checkBeforeSave", lang)) {
+		QString safe = m_editor->toPlainText(); QStringList findings;
+		for (const auto &diagnostic : Diagnostics::instance().forPath(m_path)) if (diagnostic.severity == 1) findings << tr("Line %1: %2").arg(diagnostic.line + 1).arg(diagnostic.message);
+		const auto secrets = SecretScanner::scan(safe);
+		for (auto it = secrets.crbegin(); it != secrets.crend(); ++it) {
+			findings << tr("Line %1: %2").arg(it->line + 1).arg(it->name);
+			int offset=0;for(int line=0;line<it->line;++line){offset=safe.indexOf(QLatin1Char('\n'),offset)+1;}
+			safe.replace(offset+it->column,it->length,QString(it->length,QLatin1Char('*')));
+		}
+		QString diff=QStringLiteral("+++ b/")+QFileInfo(m_path).fileName()+QStringLiteral("\n@@ -0,0 +1,1 @@\n");
+		for (const auto &line : safe.split(QLatin1Char('\n'))) diff += QLatin1Char('+')+line+QLatin1Char('\n');
+		findings += CommitChecks::leftovers(diff);
+		if (!findings.isEmpty() && QMessageBox::warning(this,tr("Check Before Saving"),findings.mid(0,50).join(QLatin1Char('\n')),QMessageBox::Save|QMessageBox::Cancel,QMessageBox::Cancel) != QMessageBox::Save) return false;
 	}
 	m_saving = true;
 	QDir().mkpath(QFileInfo(m_path).absolutePath()); // the folder may have been deleted meanwhile

@@ -15,6 +15,8 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMessageBox>
+#include "ui/EmptyState.h"
+
 #include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -72,6 +74,7 @@ TranslationEditor::TranslationEditor(const QString &root, const QString &path, Q
 	m_status = new QLabel(this);
 	m_status->setWordWrap(true);
 	layout->addWidget(m_status);
+	new EmptyState(m_table, m_status, QStringLiteral("translate"));
 
 	connect(m_filter, &QLineEdit::textChanged, this, &TranslationEditor::applyFilter);
 	connect(m_onlyMissing, &QCheckBox::toggled, this, &TranslationEditor::applyFilter);

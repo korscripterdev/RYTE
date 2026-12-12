@@ -165,9 +165,15 @@ protected:
 		if (change == ItemPositionChange) {
 			// Snap to the grid while dragging; Alt drags freely.
 			QPointF p = value.toPointF();
+			QList<QLineF> guides;
 			if (!(QApplication::keyboardModifiers() & Qt::AltModifier)) {
 				p = QPointF(qRound(p.x() / kSnap) * kSnap, qRound(p.y() / kSnap) * kSnap);
+				// one element at a time lines up with the others' edges and centres (a group keeps its shape)
+				if (scene() && scene()->selectedItems().size() <= 1) {
+					p += UiDocument::smartSnap(QRectF(p, m_e.geometry.size()), m_owner->snapTargets(this), 6, &guides);
+				}
 			}
+			m_owner->showGuides(guides);
 			return p;
 		}
 		return QGraphicsObject::itemChange(change, value);

@@ -6,6 +6,7 @@
 #include "editor/CodeEditorTab.h"
 #include "editor/EditorTab.h"
 #include "editor/RegexTester.h"
+#include "data/SqlSandbox.h"
 #include "reverse/CompilerView.h"
 #include "core/Keybindings.h"
 #include "core/Settings.h"
@@ -122,6 +123,10 @@ void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
 	addCommand(view, QT_TR_NOOP("Shader: Open Live Preview"), QKeySequence(), [this] { openShaderPreview(); }, QStringLiteral("eye"));
 	addCommand(view, QT_TR_NOOP("C/C++: Show Assembly"), QKeySequence(), [this] { openCompilerView(0); }, QStringLiteral("cpu"));
 	addCommand(view, QT_TR_NOOP("C/C++: Show Memory Layout"), QKeySequence(), [this] { openCompilerView(1); }, QStringLiteral("cpu"));
+	addCommand(view, QT_TR_NOOP("SQL Sandbox"), QKeySequence(), [this] {
+		const auto *code = currentCodeTab();
+		addTab(new SqlSandbox(code ? code->editor()->textCursor().selectedText().replace(QChar::ParagraphSeparator, QLatin1Char('\n')) : QString(), m_activeGroup));
+	}, QStringLiteral("database"));
 	addCommand(view, QT_TR_NOOP("Regex Tester"), QKeySequence(), [this] {
 		auto *code = currentCodeTab();
 		const QString selected = code ? code->editor()->textCursor().selectedText() : QString();

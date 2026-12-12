@@ -9,6 +9,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QGraphicsLineItem>
 #include <QGraphicsScene>
 #include <QLineEdit>
 #include <QListWidget>
@@ -40,8 +41,33 @@ void UiDesigner::commitResize(const QString &id, const QSizeF &size)
 	}, Qt::QueuedConnection);
 }
 
+QList<QRectF> UiDesigner::snapTargets(const QGraphicsItem *moving) const
+{
+	QList<QRectF> out { QRectF(0, 0, m_doc.width, m_doc.height) };
+	for (QGraphicsItem *item : m_scene->items()) {
+		const int i = indexOf(item->data(0).toString());
+		if (item == moving || i < 0 || item->isSelected()) continue;
+		out << QRectF(item->pos(), m_doc.elements.at(i).geometry.size());
+	}
+	return out;
+}
+
+void UiDesigner::showGuides(const QList<QLineF> &lines)
+{
+	while (m_guides.size() > lines.size()) delete m_guides.takeLast();
+	for (int i = 0; i < lines.size(); ++i) {
+		if (i == m_guides.size()) {
+			auto *g = m_scene->addLine(QLineF(), QPen(QColor(0xff, 0x3d, 0x8b), 0)); // cosmetic pen: 1 px at any zoom
+			g->setZValue(1e6);
+			m_guides << g;
+		}
+		m_guides[i]->setLine(lines[i]);
+	}
+}
+
 void UiDesigner::commitMoves()
 {
+	showGuides({});
 	// Deferred: the items that reported the move are rebuilt by the change.
 	QMetaObject::invokeMethod(this, [this] {
 		QHash<QString, QPointF> moved;
@@ -107,6 +133,7 @@ void UiDesigner::rebuildScene()
 {
 	const QStringList keep = selectedIds();
 	m_updating = true;
+	m_guides.clear(); // the scene deletes them
 	m_scene->clear();
 	m_scene->addRect(0, 0, m_doc.width, m_doc.height, QPen(QColor(255, 255, 255, 40)), m_doc.background)->setZValue(-1);
 	const QString base = m_path.isEmpty() ? QString() : QFileInfo(m_path).absolutePath();

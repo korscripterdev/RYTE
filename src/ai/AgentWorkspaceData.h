@@ -19,6 +19,7 @@ struct Agent {
 	QString backend = QStringLiteral("claude");
 	QString model;
 	bool allowEdits = false;
+	bool allowRun = false; // also commands without asking, and RYTE's win_ tools to start and play the programs it builds
 	QJsonObject toJson() const;
 	static Agent fromJson(const QJsonObject &object);
 };
@@ -34,6 +35,8 @@ struct Entry {
 
 bool supported(const QString &backend);
 QStringList arguments(const Agent &agent);
+// For agents that may run apps: RYTE's MCP server (`mcp`, ryte-mcp) on the CLI's command line or, for Gemini, in a settings file.
+void addRyteTools(const Agent &agent, const QString &mcp, QStringList *arguments, QProcessEnvironment *environment);
 QStringList loginArguments(const QString &backend);
 QStringList statusArguments(const QString &backend);
 bool validModel(const QString &model);
@@ -75,6 +78,7 @@ public:
 		const QProcessEnvironment &environment, int timeoutMs = 600000);
 	void stop();
 signals:
+	void started(qint64 pid);
 	void delta(const QString &text);
 	void activity(const QString &text);
 	void finished(bool success, bool stopped, const QString &text, const QString &error);

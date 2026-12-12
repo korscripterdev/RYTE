@@ -367,7 +367,7 @@ void TestingPanel::discoverCTest()
 	}
 	auto *proc = new QProcess(this);
 	proc->setWorkingDirectory(folder);
-	proc->setProcessEnvironment(Env::environment());
+	proc->setProcessEnvironment(Env::programEnvironment());
 	connect(proc, &QProcess::finished, this, [this, proc, folder] {
 		proc->deleteLater();
 		static const QRegularExpression test(QStringLiteral("Test\\s+#\\d+:\\s+(\\S+)"));
@@ -640,7 +640,7 @@ void TestingPanel::startNext()
 	auto *proc = new QProcess(this);
 	m_process = proc;
 	proc->setWorkingDirectory(m_current.folder);
-	QProcessEnvironment env = Env::environment();
+	QProcessEnvironment env = Env::programEnvironment();
 	env.insert(QStringLiteral("CI"), QStringLiteral("1")); // no watch mode, no interactive prompts
 	env.insert(QStringLiteral("NO_COLOR"), QStringLiteral("1"));
 	if (m_current.framework == QLatin1String("pytest")) {

@@ -2,19 +2,34 @@
 // translations, scheduled jobs, dependencies and screen recording.
 #include "ui/MainWindow.h"
 
+#include "ui/ActivityBar.h"
+
 #include "codemap/CodeMapView.h"
+#include "plot/PlotView.h"
+#include "reload/HotReload.h"
+#include "python/PythonEnv.h"
+#include "trace/TraceView.h"
+#include "core/Settings.h"
 #include "cron/CronView.h"
 #include "editor/CodeEditorTab.h"
+#include "editor/CodeEditor.h"
 #include "http/ApiView.h"
 #include "loadtest/LoadTestView.h"
 #include "media/ScreenRecorder.h"
 #include "sbom/SbomView.h"
 #include "theme/ThemeManager.h"
 #include "ui/Backdrop.h"
+#include "ui/DropOverlay.h"
 #include "translate/TranslationEditor.h"
 #include "ui/Toast.h"
+#include "ui/MainWindowPanels.h"
+#include "terminal/TerminalPanel.h"
+#include "terminal/TerminalWidget.h"
 
 #include <QDateTime>
+#include <QProcess>
+#include <QDialog>
+#include <QVBoxLayout>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -22,6 +37,7 @@
 #include <QFileInfo>
 #include <QHBoxLayout>
 #include <QMenu>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTabWidget>
@@ -71,6 +87,52 @@ void MainWindow::addDevKitButtons(QHBoxLayout *layout)
 	}
 }
 
+void MainWindow::addCommandBundles()
+{
+	addCommandBundle(QStringLiteral("package"), tr("Developer Conveniences: ports, environment profiles, filtered logs, clipboard pins, commit checks"),
+		{ "Ports: Show Listening Ports and Processes", "Environment: Switch Profile…", "Open as Filtered Log",
+			"Pin a Clipboard Item…", "Unpin a Clipboard Item…", "API: Open API Workbench" },
+		"git.checkLeftovers", tr("Check Commits for Leftovers"));
+	addCommandBundle(QStringLiteral("zap"), tr("Lab: plot sandbox, time-travel debugging, 3D call graph, pair programming"),
+		{ "Plot: Open Plot Sandbox", "Time Travel: Record This Python File", "Time Travel: Open Trace…", "Code Map: Open Code Map",
+		  "Collaborate: Host a Session…", "Collaborate: Join a Session…",
+		  "Collaborate: Host WebRTC Pair Programming…", "Collaborate: Join WebRTC Pair Programming…",
+		  "Collaborate: Leave Session" });
+}
+
+void MainWindow::addCommandBundle(const QString &icon, const QString &tip, const QList<const char *> &ids,
+	const char *toggleKey, const QString &toggleText)
+{
+	QToolButton *b = m_activityBar->addBottomItem(icon, tip);
+	b->setPopupMode(QToolButton::InstantPopup);
+	b->setStyleSheet(QStringLiteral("QToolButton::menu-indicator { image: none; width: 0; }"));
+	auto *menu = new QMenu(b);
+	b->setMenu(menu);
+	connect(menu, &QMenu::aboutToShow, this, [this, menu, ids, toggleKey, toggleText] {
+		menu->clear();
+		const QColor color = RYTE_THEME.theme().color("icon");
+		for (const char *id : ids) {
+			for (QAction *a : std::as_const(m_commands)) {
+				if (a->property("commandId").toString() == QString::fromUtf8(id)) {
+					// A copy so the shared command keeps its own (iconless) look in the menus.
+					QAction *item = menu->addAction(a->text(), a, &QAction::trigger);
+					if (a->data().isValid()) {
+						item->setIcon(RYTE_THEME.icon(a->data().toString(), color));
+					}
+					break;
+				}
+			}
+		}
+		if (toggleKey) {
+			menu->addSeparator();
+			QAction *toggle = menu->addAction(toggleText);
+			toggle->setCheckable(true);
+			toggle->setChecked(Settings::boolValue(toggleKey));
+			connect(toggle, &QAction::toggled, this, [toggleKey](bool on) { Settings::setValue(QString::fromUtf8(toggleKey), on); });
+		}
+	});
+}
+
 void MainWindow::updateDevKitIcons()
 {
 	const auto &t = RYTE_THEME.theme();
@@ -82,8 +144,35 @@ void MainWindow::updateDevKitIcons()
 
 void MainWindow::addDevKitCommands(QMenu *tools)
 {
+	addCommand(tools, QT_TR_NOOP("Files: Recently Changed…"), QKeySequence(), [this]{recentlyChangedFiles();}, QStringLiteral("clock"));
+	addCommand(tools, QT_TR_NOOP("GPU: Capture Source Profile…"), QKeySequence(), [this]{captureGpuProfile();}, QStringLiteral("gauge"));
+	addCommand(tools, QT_TR_NOOP("GPU: Stop Capture"), QKeySequence(), [this]{if(m_gpuProcess)m_gpuProcess->kill();}, QStringLiteral("stop"));
+	addCommand(tools, QT_TR_NOOP("GPU: Clear Source Heatmap"), QKeySequence(), [this]{for(auto *tab:allTabs())if(auto *code=qobject_cast<CodeEditorTab*>(tab))code->editor()->removeExtensionDecorations(QStringLiteral("ryte.gpu#"));}, QStringLiteral("close"));
+	addCommand(tools, QT_TR_NOOP("GPU: Import Source Profile…"), QKeySequence(), [this]{importGpuProfile();}, QStringLiteral("gauge"));
+	addCommand(tools, QT_TR_NOOP("Native: Record Program…"), QKeySequence(), [this]{nativeRecord(QStringLiteral("record"));}, QStringLiteral("record"));
+	addCommand(tools, QT_TR_NOOP("Native: Import Recording Archive…"), QKeySequence(), [this]{nativeRecord(QStringLiteral("import"));}, QStringLiteral("folder-open"));
+	addCommand(tools, QT_TR_NOOP("Native: Replay Recording…"), QKeySequence(), [this]{nativeRecord(QStringLiteral("replay"));}, QStringLiteral("clock"));
+	addCommand(tools, QT_TR_NOOP("Native: Step Back Instruction"), QKeySequence(), [this]{nativeRecord(QStringLiteral("back"));}, QStringLiteral("arrow-left"));
+	addCommand(tools, QT_TR_NOOP("Native: Export Recording…"), QKeySequence(), [this]{nativeRecord(QStringLiteral("export"));}, QStringLiteral("save"));
+	addCommand(tools, QT_TR_NOOP("Native: Stop Hot Reload"), QKeySequence(), [this]{if(m_hotReload)m_hotReload->stop();if(m_dotnetWatchTerminal)m_dotnetWatchTerminal->stop();}, QStringLiteral("stop"));
+	addCommand(tools, QT_TR_NOOP("Native: Hot Swap Function…"), QKeySequence(), [this]{nativeHotSwap();}, QStringLiteral("zap"));
+
 	addCommand(tools, QT_TR_NOOP("API: Open API Workbench"), QKeySequence(), [this] { openApiWorkbench(); }, QStringLiteral("api"));
 	addCommand(tools, QT_TR_NOOP("Code Map: Open Code Map"), QKeySequence(), [this] { openCodeMap(); }, QStringLiteral("codemap"));
+	addCommand(tools, QT_TR_NOOP("Plot: Plot Selection"), QKeySequence(), [this] {
+		const auto *code=currentCodeTab(); if(!code)return;
+		const auto text=code->editor()->textCursor().selectedText().replace(QChar::ParagraphSeparator,QLatin1Char('\n'));if(text.isEmpty())return;
+		auto *dialog=new QDialog(this);dialog->setAttribute(Qt::WA_DeleteOnClose);dialog->setWindowTitle(tr("Plot: Plot Selection"));dialog->resize(850,600);auto *layout=new QVBoxLayout(dialog);auto *plot=new PlotView(dialog);plot->setFormulas(text);layout->addWidget(plot);dialog->show();
+	}, QStringLiteral("grid"));
+	addCommand(tools, QT_TR_NOOP("Plot: Open Plot Sandbox"), QKeySequence(), [this] { addTab(new PlotView(m_activeGroup), true); }, QStringLiteral("grid"));
+	addCommand(tools, QT_TR_NOOP("Time Travel: Record This Python File"), QKeySequence(), [this] { recordTrace(); }, QStringLiteral("record"));
+	addCommand(tools, QT_TR_NOOP("Time Travel: Open Trace…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Open Trace"), m_root, tr("Trace files (*.trace)"));
+		if (!path.isEmpty()) {
+			TraceView *view = traceView();
+			view->openTrace(path);
+		}
+	}, QStringLiteral("clock"));
 	addCommand(tools, QT_TR_NOOP("Load Test: Open Load Test"), QKeySequence(), [this] { openLoadTest(); }, QStringLiteral("gauge"));
 	addCommand(tools, QT_TR_NOOP("Translations: Open Translation Editor"), QKeySequence(), [this] { openTranslations(); }, QStringLiteral("translate"));
 	addCommand(tools, QT_TR_NOOP("Scheduled Jobs: Open Cron and Timers"), QKeySequence(), [this] { openScheduledJobs(); }, QStringLiteral("clock"));
@@ -119,6 +208,44 @@ void MainWindow::openCodeMap()
 	auto *view = new CodeMapView(m_root, m_activeGroup);
 	connect(view, &CodeMapView::openLocation, this, [this](const QString &file, int line) { openFile(QDir(m_root).filePath(file), line); });
 	addTab(view, true);
+}
+
+TraceView *MainWindow::traceView()
+{
+	// The trace opens below the code so the editor can follow the line while you step.
+	QPointer<QTabWidget> codeGroup = m_activeGroup;
+	auto *view = new TraceView(m_activeGroup);
+	addTab(view, true);
+	if (QTabWidget *below = splitGroup(groupOf(view), int(DropZone::Bottom)); below != groupOf(view)) {
+		moveTabToGroup(view, below);
+		below->setCurrentWidget(view);
+	}
+	connect(view, &TraceView::showLine, this, [this, view, codeGroup](const QString &path, int line) {
+		if (codeGroup && codeGroup != groupOf(view)) m_activeGroup = codeGroup;
+		openFile(path, line);
+		view->setFocus(Qt::OtherFocusReason); // arrow keys keep stepping
+	});
+	return view;
+}
+
+void MainWindow::recordTrace()
+{
+	CodeEditorTab *code = currentCodeTab();
+	if (!code || QFileInfo(code->filePath()).suffix().toLower() != QLatin1String("py")) {
+		notify(tr("Open the Python file to record first."), Toast::Warning);
+		return;
+	}
+	if (code->isModified() && !code->save()) {
+		return;
+	}
+	const QString python = PythonEnv::interpreter(m_root);
+	if (python.isEmpty()) {
+		notify(tr("No Python interpreter was found. Choose one with Python: Select Interpreter."), Toast::Warning);
+		return;
+	}
+	QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+	PythonEnv::activate(env, python);
+	traceView()->record(python, env, code->filePath());
 }
 
 void MainWindow::openLoadTest()
@@ -162,6 +289,7 @@ void MainWindow::openDependencies()
 		return;
 	}
 	auto *view = new SbomView(m_root, m_activeGroup);
+	connect(view, &SbomView::runUpdate, this, [this](const QString &command, const QString &folder) { showBottomTab(TerminalTab); m_terminal->runInNewTerminal(command, folder, tr("Update and Test")); });
 	connect(view, &SbomView::openLocation, this, [this](const QString &file, int line) { openFile(file, line); });
 	connect(view, &SbomView::openUrl, this, [](const QString &url) { QDesktopServices::openUrl(QUrl(url)); });
 	addTab(view, true);

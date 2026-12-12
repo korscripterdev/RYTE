@@ -169,6 +169,13 @@ void MainWindow::buildStatusExtras(QHBoxLayout *layout)
 	m_fileInfoStatus->hide();
 	layout->insertWidget(layout->indexOf(m_selectionStatus) + 1, m_fileInfoStatus);
 
+	m_envStatus = new QToolButton(m_statusBar);
+	m_envStatus->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	m_envStatus->setIconSize(QSize(14, 14));
+	m_envStatus->hide();
+	layout->insertWidget(layout->indexOf(m_backStatus) + 1, m_envStatus);
+	connect(m_envStatus, &QToolButton::clicked, this, &MainWindow::pickEnvProfile);
+
 	m_imeStatus = new QToolButton(m_statusBar);
 	m_imeStatus->hide();
 	layout->insertWidget(layout->indexOf(m_themeStatus), m_imeStatus);

@@ -4,6 +4,7 @@
 #include "media/codec/AudioDecoder.h"
 #include "media/codec/AudioEncoder.h"
 #include "media/codec/MediaProbe.h"
+#include "media/codec/FfmpegFallback.h"
 #include "media/codec/VideoFrameReader.h"
 #include "media/video/VideoAudioMix.h"
 #include "media/video/VideoCompositor.h"
@@ -386,6 +387,30 @@ private slots:
 		QVERIFY(!MediaCodec::decodeAudio(junk.fileName(), &none, &error));
 	}
 
+	void fallbackPreservesOutput()
+	{
+		using namespace MediaCodec;
+		if (FfmpegFallback::executable(QStringLiteral("ffmpeg")).isEmpty()) QSKIP("FFmpeg CLI fallback is not installed");
+		QTemporaryDir dir;
+		WriterSettings settings;
+		settings.path = dir.filePath(QStringLiteral("existing sound with spaces.wav"));
+		settings.container = QMediaFormat::Wave;
+		settings.audioCodec = QMediaFormat::AudioCodec::Wave;
+		const auto original = toWav(generate(Wave::Sine, 220, 0.5, 0.2, 48000, 2), 16);
+		QFile file(settings.path);
+		QVERIFY(file.open(QIODevice::WriteOnly)); QCOMPARE(file.write(original), original.size()); file.close();
+		bool sent = false;
+		auto source = [&](Buffer *chunk) { if (sent) return false; sent = true; *chunk = generate(Wave::Sine, 440, 0.5, 0.2, 48000, 2); return true; };
+		QString error;
+		QVERIFY(!FfmpegFallback::write(settings, {}, source, [](double) { return false; }, &error));
+		QVERIFY(!error.isEmpty());
+		QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(), original); file.close();
+		// An empty source is an encoder failure, not permission to replace a good file.
+		QVERIFY(!FfmpegFallback::write(settings, {}, [](Buffer *) { return false; }, {}, &error));
+		QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(), original); file.close();
+		QCOMPARE(QDir(dir.path()).entryList(QStringList{QStringLiteral(".ryte-media-*")}, QDir::Files | QDir::Hidden).size(), 0);
+	}
+
 	// A project with a colour card, a title and a sound, exported to MP4, GIF, PNG and sound only,
 	// then read back.
 	void videoRender()
@@ -446,6 +471,7 @@ private slots:
 			int pictures = 0;
 			for (int i = 0; i < 50; ++i) pictures += !reader.frameFor(i / 25.0).isNull();
 			QCOMPARE(pictures, 50);
+			QVERIFY(reader.frameFor(2.6).isNull()); // no stale picture beyond the end
 		} else {
 			qWarning("No MP4 encoder here: MP4 export not tested");
 		}

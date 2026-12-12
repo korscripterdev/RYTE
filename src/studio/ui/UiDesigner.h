@@ -8,6 +8,7 @@ class QComboBox;
 class QDoubleSpinBox;
 class QFormLayout;
 class QGraphicsScene;
+class QGraphicsItem;
 class QGraphicsView;
 class QLineEdit;
 class QListWidget;
@@ -48,6 +49,9 @@ public:
 	// After a drag: every moved item's new place, as one undo step (several can move together).
 	void commitMoves();
 	void commitResize(const QString &id, const QSizeF &size);
+	// Smart guides: where a dragged element may snap (other elements and the screen), and the lines shown.
+	QList<QRectF> snapTargets(const QGraphicsItem *moving) const;
+	void showGuides(const QList<QLineF> &lines);
 	// Running the design as an app (UiDesignerApp.cpp).
 	void runApp();
 	void windowSettings();
@@ -74,6 +78,8 @@ private:
 
 	QString m_path;
 	UiDocument::Document m_doc;
+	QJsonObject m_copiedStyle; // Copy Style
+	QList<class QGraphicsLineItem *> m_guides; // smart guides while dragging
 	QString m_selected;
 	int m_serial = 1;
 	bool m_updating = false;

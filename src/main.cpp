@@ -152,7 +152,7 @@ int main(int argc, char *argv[])
 	parser.addOption(registerTypes);
 	parser.addOption(unregisterTypes);
 	parser.addOption(newWindow);
-	const QCommandLineOption studioOption(QStringLiteral("studio"), QCoreApplication::translate("main", "Start in a Studio: code or designer"), QStringLiteral("studio"));
+	const QCommandLineOption studioOption(QStringLiteral("studio"), QCoreApplication::translate("main", "Start in a Studio: code, dev, designer or hack"), QStringLiteral("studio"));
 	parser.addOption(studioOption);
 	const QCommandLineOption installExtension(QStringLiteral("install-extension"),
 		QCoreApplication::translate("main", "Install an extension (.rytex / .vsix file or folder), then exit"), QStringLiteral("file"));
@@ -241,7 +241,7 @@ int main(int argc, char *argv[])
 	fileOpenFilter.window = &window;
 	app.installEventFilter(&fileOpenFilter);
 
-	if (const QString studio = parser.value(studioOption); studio == QLatin1String("dev") || studio == QLatin1String("designer") || studio == QLatin1String("code")) {
+	if (const QString studio = parser.value(studioOption); studio == QLatin1String("dev") || studio == QLatin1String("designer") || studio == QLatin1String("hack") || studio == QLatin1String("code")) {
 		window.switchStudio(studio);
 	}
 #ifdef Q_OS_MACOS

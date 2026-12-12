@@ -8,9 +8,9 @@
 
 #include <functional>
 
-// Writes sound and/or pictures into a media file (MP4, MP3, M4A, FLAC…) with Qt's media backend,
-// which ships with RYTE: no encoder has to be installed. The caller hands over pictures and sound
-// as they are made; nothing is kept whole in memory.
+// Writes sound and/or pictures into a media file (MP4, MP3, M4A, FLAC…). Uses Qt's FFmpeg
+// backend, or an installed FFmpeg CLI when that plugin is absent. The caller hands over
+// pictures and sound incrementally; the CLI path spools sound to a temporary file for A/V muxing.
 namespace MediaCodec {
 
 struct WriterSettings {

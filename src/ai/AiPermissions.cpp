@@ -20,6 +20,8 @@ QString settingKey(Kind kind)
 		return QStringLiteral("ai.permissions.runCommand");
 	case Kind::RunRemote:
 		return QStringLiteral("ai.permissions.ssh");
+	case Kind::Record:
+		return QStringLiteral("ai.permissions.record");
 	}
 	return QString();
 }
@@ -52,6 +54,17 @@ bool studioToolAllowed(StudioMode mode, const QString &tool)
 bool studioAsks(StudioMode mode)
 {
 	return mode == StudioMode::Ask;
+}
+
+QList<Kind> kinds()
+{
+	return { Kind::WriteFile, Kind::EditFile, Kind::DeleteFile, Kind::RunCommand, Kind::RunRemote, Kind::Record };
+}
+
+void setEveryMode(Mode m)
+{
+	for (Kind k : kinds()) setMode(k, m);
+	Settings::setValue(QStringLiteral("ai.permissions.studio"), m == Mode::Allow ? QStringLiteral("allow") : QStringLiteral("ask"));
 }
 
 Mode mode(Kind kind)
@@ -118,6 +131,8 @@ Decision decide(const Request &request, QString *reason)
 		return Decision::Ask;
 	};
 	switch (request.kind) {
+	case Kind::Record:
+		return ask(QT_TRANSLATE_NOOP("AiPermissions", "A recording shows whatever RYTE's window shows, which can include code or keys."));
 	case Kind::RunRemote: // the same judgement as local commands: read-only ones run, the rest ask
 	case Kind::RunCommand:
 		if (dangerousCommand(request.command)) {

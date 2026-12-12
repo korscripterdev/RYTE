@@ -7,6 +7,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QPainter>
+#include <QRadialGradient>
 #include <QPainterPath>
 #include <QSaveFile>
 #include <QStandardPaths>
@@ -72,6 +73,60 @@ QString GameRuntime::engineSource()
 	return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
 }
 
+QStringList GameRuntime::pluginFiles(const QString &folder)
+{
+	QStringList out;
+	if (folder.isEmpty()) return out;
+	for (const QFileInfo &fi : QDir(QDir(folder).filePath(QStringLiteral("plugins"))).entryInfoList({ QStringLiteral("*.js") }, QDir::Files, QDir::Name)) {
+		out << fi.absoluteFilePath();
+	}
+	return out;
+}
+
+QString GameRuntime::pluginSource(const QString &folder)
+{
+	QString out;
+	for (const QString &path : pluginFiles(folder)) {
+		QFile f(path);
+		if (!f.open(QIODevice::ReadOnly)) continue;
+		// Each plugin is compiled on its own (new Function), so a syntax error in one stops only that one.
+		const QByteArray code = QJsonDocument(QJsonArray { QString::fromUtf8(f.readAll()) }).toJson(QJsonDocument::Compact);
+		const QByteArray name = QJsonDocument(QJsonArray { QFileInfo(path).fileName() }).toJson(QJsonDocument::Compact);
+		out += QStringLiteral("\ntry { (new Function(%1))(); } catch (err) { if (typeof console !== 'undefined') console.error(%2 + ': ' + err.message); }\n")
+				   .arg(QString::fromUtf8(code.mid(1, code.size() - 2)), QString::fromUtf8(name.mid(1, name.size() - 2)));
+	}
+	return out;
+}
+
+QJsonArray GameRuntime::pluginDefinitions(const QString &folder, QString *error)
+{
+	QJsonArray defs;
+#ifdef RYTE_HAS_QML
+	QStringList problems;
+	for (const QString &path : pluginFiles(folder)) {
+		QFile f(path);
+		if (!f.open(QIODevice::ReadOnly)) continue;
+		QJSEngine js;
+		js.evaluate(QStringLiteral("var __defs = []; var RyteEngine = { defineBehavior: function (d) { __defs.push(d); }, evaluate: function () { return 0; } };"));
+		const QJSValue r = js.evaluate(QString::fromUtf8(f.readAll()), path);
+		if (r.isError()) {
+			problems << QStringLiteral("%1: %2").arg(QFileInfo(path).fileName(), r.toString());
+			continue;
+		}
+		// functions do not survive JSON; only the description is kept
+		const QJSValue list = js.evaluate(QStringLiteral("JSON.stringify(__defs.map(function (d) { return { type: String(d.type || ''), label: String(d.label || d.type || ''), fields: d.fields || [] }; }))"));
+		for (const QJsonValue &v : QJsonDocument::fromJson(list.toString().toUtf8()).array()) {
+			if (!v.toObject().value(QStringLiteral("type")).toString().isEmpty()) defs.append(v);
+		}
+	}
+	if (error) *error = problems.join(QLatin1Char('\n'));
+#else
+	Q_UNUSED(folder);
+	if (error) error->clear();
+#endif
+	return defs;
+}
+
 bool GameRuntime::load(const QByteArray &sceneJson, const QString &folder, QString *error)
 {
 	m_folder = folder;
@@ -96,6 +151,14 @@ bool GameRuntime::load(const QByteArray &sceneJson, const QString &folder, QStri
 	if (r.isError()) {
 		*error = r.toString();
 		return false;
+	}
+	const QString plugins = pluginSource(folder);
+	if (!plugins.isEmpty()) {
+		r = m_js->evaluate(plugins, QStringLiteral("plugins"));
+		if (r.isError()) {
+			*error = r.toString();
+			return false;
+		}
 	}
 	QJSEngine::setObjectOwnership(this, QJSEngine::CppOwnership);
 	m_js->globalObject().setProperty(QStringLiteral("__host"), m_js->newQObject(this));
@@ -341,6 +404,25 @@ QPointF GameRuntime::toGame(const QRectF &target, QSizeF game, QPointF widget)
 	return (widget - origin) / s;
 }
 
+QString GameRuntime::keyName(int key, const QString &text)
+{
+	switch (key) {
+	case Qt::Key_Left: return QStringLiteral("ArrowLeft");
+	case Qt::Key_Right: return QStringLiteral("ArrowRight");
+	case Qt::Key_Up: return QStringLiteral("ArrowUp");
+	case Qt::Key_Down: return QStringLiteral("ArrowDown");
+	case Qt::Key_Space: return QStringLiteral(" ");
+	case Qt::Key_Return:
+	case Qt::Key_Enter: return QStringLiteral("Enter");
+	case Qt::Key_Escape: return QStringLiteral("Escape");
+	case Qt::Key_Shift: return QStringLiteral("Shift");
+	case Qt::Key_Control: return QStringLiteral("Control");
+	case Qt::Key_Tab: return QStringLiteral("Tab");
+	case Qt::Key_Backspace: return QStringLiteral("Backspace");
+	default: return text.toLower();
+	}
+}
+
 void GameRuntime::paint(QPainter &p, const QRectF &target, const QJsonObject &list)
 {
 	const double W = qMax(1.0, list.value(QStringLiteral("width")).toDouble(960)), H = qMax(1.0, list.value(QStringLiteral("height")).toDouble(540));
@@ -412,6 +494,44 @@ void GameRuntime::paint(QPainter &p, const QRectF &target, const QJsonObject &li
 			p.drawText(r, a | Qt::AlignVCenter, it.value(QStringLiteral("text")).toString());
 		}
 		p.restore();
+	}
+	// Lighting: a dark layer with holes cut around each light, then a soft glow of the light's colour.
+	const QJsonObject lighting = list.value(QStringLiteral("lighting")).toObject();
+	if (!lighting.isEmpty()) {
+		const QSize size = view.size().toSize().expandedTo(QSize(1, 1));
+		QImage dark(size, QImage::Format_ARGB32_Premultiplied);
+		QColor shade = cssColor(lighting.value(QStringLiteral("color")).toString(), Qt::black);
+		shade.setAlphaF(qBound(0.0, lighting.value(QStringLiteral("darkness")).toDouble(0.8), 1.0));
+		dark.fill(shade);
+		QPainter d(&dark);
+		d.setRenderHint(QPainter::Antialiasing);
+		QList<std::tuple<QPointF, double, QColor>> glows;
+		for (const QJsonValue &v : lighting.value(QStringLiteral("lights")).toArray()) {
+			const QJsonObject l = v.toObject();
+			const double lx = l.value(QStringLiteral("x")).toDouble(), ly = l.value(QStringLiteral("y")).toDouble();
+			const bool screen = l.value(QStringLiteral("screen")).toBool();
+			const QPointF at = (screen ? QPointF(lx, ly) : QPointF((lx - cx) * zoom + W / 2, (ly - cy) * zoom + H / 2)) * s;
+			const double r = l.value(QStringLiteral("r")).toDouble(160) * s * (screen ? 1 : zoom);
+			const double strength = qBound(0.0, l.value(QStringLiteral("intensity")).toDouble(1), 1.0);
+			QRadialGradient g(at, r);
+			g.setColorAt(0, QColor(0, 0, 0, int(255 * strength)));
+			g.setColorAt(1, QColor(0, 0, 0, 0));
+			d.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+			d.fillRect(QRectF(at.x() - r, at.y() - r, r * 2, r * 2), g);
+			glows.append({ view.topLeft() + at, r, cssColor(l.value(QStringLiteral("color")).toString(), QColor(0xff, 0xd8, 0x90)) });
+		}
+		d.end();
+		p.drawImage(view.topLeft(), dark);
+		p.setCompositionMode(QPainter::CompositionMode_Plus);
+		for (const auto &[at, r, color] : glows) {
+			QRadialGradient g(at, r);
+			QColor c = color;
+			c.setAlpha(70);
+			g.setColorAt(0, c);
+			c.setAlpha(0);
+			g.setColorAt(1, c);
+			p.fillRect(QRectF(at.x() - r, at.y() - r, r * 2, r * 2), g);
+		}
 	}
 	p.restore();
 }

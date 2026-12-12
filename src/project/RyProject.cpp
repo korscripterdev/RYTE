@@ -13,7 +13,7 @@ namespace RyProject {
 namespace {
 
 const QStringList kPathKinds { QStringLiteral("sources"), QStringLiteral("scenes"), QStringLiteral("assets"), QStringLiteral("docs") };
-const QStringList kStudios { QStringLiteral("code"), QStringLiteral("dev"), QStringLiteral("designer") };
+const QStringList kStudios { QStringLiteral("code"), QStringLiteral("dev"), QStringLiteral("designer"), QStringLiteral("hack") };
 const QStringList kKnownKeys { QStringLiteral("formatVersion"), QStringLiteral("id"), QStringLiteral("name"), QStringLiteral("type"),
 	QStringLiteral("studios"), QStringLiteral("paths"), QStringLiteral("build"), QStringLiteral("plugins"), QStringLiteral("dependencies") };
 

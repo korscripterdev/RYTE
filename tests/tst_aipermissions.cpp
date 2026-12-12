@@ -1,6 +1,9 @@
 // What the AI chat may do without asking: Studio editor modes and the "auto" risk rules.
 #include "ai/AiPermissions.h"
 
+#include "core/Settings.h"
+
+#include <QStandardPaths>
 #include <QTest>
 
 using namespace AiPermissions;
@@ -10,6 +13,28 @@ class TestAiPermissions : public QObject
 	Q_OBJECT
 
 private slots:
+	void initTestCase()
+	{
+		QStandardPaths::setTestModeEnabled(true); // settings go to Qt's test folder, never the user's
+	}
+
+	void fullAccess()
+	{
+		QVERIFY(kinds().contains(Kind::Record));
+		setEveryMode(Mode::Allow);
+		for (Kind k : kinds()) QCOMPARE(mode(k), Mode::Allow);
+		QCOMPARE(studioMode(), StudioMode::Allow);
+		Request r;
+		r.kind = Kind::Record;
+		QCOMPARE(decide(r), Decision::Run);
+		setEveryMode(Mode::Ask);
+		for (Kind k : kinds()) QCOMPARE(mode(k), Mode::Ask);
+		QCOMPARE(studioMode(), StudioMode::Ask);
+		setMode(Kind::Record, Mode::Auto); // "let RYTE judge" still asks: a recording shows the screen
+		QCOMPARE(decide(r), Decision::Ask);
+		setMode(Kind::Record, Mode::Ask);
+	}
+
 	void studioModes()
 	{
 		QCOMPARE(studioModeFromName(QStringLiteral("readOnly")), StudioMode::ReadOnly);

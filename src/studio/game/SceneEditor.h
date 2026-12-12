@@ -10,6 +10,10 @@
 
 #include <functional>
 
+namespace SceneParts {
+struct Kind;
+}
+
 class GameRuntime;
 class QFormLayout;
 class QLabel;
@@ -38,6 +42,14 @@ public:
 	bool save() override;
 	bool saveAs(const QString &path) override;
 	void reload() override;
+	// The built-in behaviours plus those from the scene folder's plugins/*.js (read again each call).
+	QList<SceneParts::Kind> allBehaviours();
+	void newBehaviourPlugin();
+
+signals:
+	void openFileRequested(const QString &path);
+
+public:
 	static bool handles(const QString &path);
 	static bool createEmpty(const QString &path, QString *error);
 	static QJsonObject starterScene();
@@ -57,6 +69,7 @@ public:
 	void paintTile(QPointF world, bool start);
 	void endTileStroke();
 	GameRuntime *runtime();
+	void play();
 
 private:
 	void buildToolbar();
@@ -69,7 +82,6 @@ private:
 	void addEvent();
 	void addEventAction();
 	void importAsset(bool sound);
-	void play();
 	void stop();
 	void setPaused(bool paused);
 	bool stepFrame(); // true when a breakpoint stopped it
@@ -82,6 +94,19 @@ private:
 	void refreshTiles();
 	QChar tileChar(class QListWidgetItem *item, QJsonObject &tilemap);
 	void buildAnimatorTab(class QTabWidget *tabs);
+	void buildAssetsTab(class QTabWidget *tabs);
+	void buildLogicTab(class QTabWidget *tabs);
+	void setLogicGraph(const QJsonObject &graph);
+	void editLogicNode(const QString &id, const QString &newType);
+	class LogicCanvas *m_logic = nullptr;
+	void refreshAssets();
+	void buildTimelineTab(class QTabWidget *tabs);
+	void refreshTimeline();
+	void keyTimeline(bool remove);	   // key the selected object's values at the timeline's time, or delete keys there
+	void poseAt(double t);			   // put the selected object where its keyframes have it at t
+public:
+	void dropAsset(const QString &name, QPointF world); // a picture dragged from the Assets tab onto the scene
+private:
 	void refreshAnimator();
 	QJsonArray transitions() const; // the selected object's animator
 	void setTransitions(const QJsonArray &list);
@@ -119,6 +144,12 @@ private:
 	QChar m_tileChar;
 	QPoint m_lastCell { -1, -1 };
 	bool m_strokeEdited = false;
+	class QListWidget *m_assetList = nullptr;
+	class TimelineStrip *m_timeline = nullptr;
+	class QDoubleSpinBox *m_keyDuration;
+	class QCheckBox *m_keyLoop;
+	QLabel *m_keyHint;
+	double m_keyTime = 0;
 	class AnimatorDiagram *m_animDiagram;
 	class QTableWidget *m_transitions;
 	QLabel *m_animHint;

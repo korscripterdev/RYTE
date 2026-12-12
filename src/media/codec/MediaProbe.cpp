@@ -1,4 +1,5 @@
 #include "media/codec/MediaProbe.h"
+#include "media/codec/FfmpegFallback.h"
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
@@ -45,6 +46,8 @@ MediaInfo probe(const QString &path, QString *error, int timeoutMs)
 		if (error) *error = QCoreApplication::translate("MediaCodec", "The file does not exist");
 		return info;
 	}
+	if (FfmpegFallback::needed() && !FfmpegFallback::executable(QStringLiteral("ffprobe")).isEmpty())
+		return FfmpegFallback::probe(path, error, timeoutMs);
 	QMediaPlayer player;
 	QVideoSink sink; // without a video output the player does not report the video stream
 	player.setVideoSink(&sink);

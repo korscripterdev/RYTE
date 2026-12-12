@@ -1,5 +1,7 @@
 #include "git/GitService.h"
 
+#include "git/CommitChecks.h"
+
 #include "core/Settings.h"
 
 #include "core/Env.h"
@@ -301,18 +303,23 @@ void GitService::discard(const QStringList &paths)
 
 void GitService::commit(const QString &message, bool amend)
 {
-	if (!Settings::boolValue("security.secrets.checkCommits")) {
+	const bool secrets = Settings::boolValue("security.secrets.checkCommits");
+	const bool leftovers = Settings::boolValue("git.checkLeftovers");
+	if (!secrets && !leftovers) {
 		commitUnchecked(message, amend);
 		return;
 	}
 	// Look at what is about to be committed: only the added lines of the staged changes.
 	run({ QStringLiteral("diff"), QStringLiteral("--cached"), QStringLiteral("-U0"), QStringLiteral("--no-color"), QStringLiteral("--no-ext-diff") },
-		[this, message, amend](bool ok, const QString &diff) {
-			const QStringList findings = ok ? SecretScanner::scanDiff(diff, SecretScanner::ignoreGlobs(m_root)) : QStringList();
-			if (findings.isEmpty()) {
-				commitUnchecked(message, amend);
-			} else {
+		[this, message, amend, secrets, leftovers](bool ok, const QString &diff) {
+			const QStringList findings = ok && secrets ? SecretScanner::scanDiff(diff, SecretScanner::ignoreGlobs(m_root)) : QStringList();
+			const QStringList left = ok && leftovers ? CommitChecks::leftovers(diff) : QStringList();
+			if (!findings.isEmpty()) {
 				emit commitHasSecrets(message, amend, findings);
+			} else if (!left.isEmpty()) {
+				emit commitHasLeftovers(message, amend, left);
+			} else {
+				commitUnchecked(message, amend);
 			}
 		}, true);
 }

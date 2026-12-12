@@ -3,9 +3,11 @@
 
 #include "studio/ui/UiDocumentInternal.h"
 
+#include <QJsonArray>
 #include <QSet>
 
 #include <algorithm>
+#include <cmath>
 
 using namespace UiDocument::Internal;
 
@@ -285,3 +287,65 @@ QString groupIntoContainer(Document &doc, const QStringList &ids, const QString 
 }
 
 } // namespace UiDocument
+
+QPointF UiDocument::smartSnap(const QRectF &moving, const QList<QRectF> &others, double tolerance, QList<QLineF> *guides)
+{
+	guides->clear();
+	const double xs[3] = { moving.left(), moving.center().x(), moving.right() };
+	const double ys[3] = { moving.top(), moving.center().y(), moving.bottom() };
+	double bestX = tolerance + 1, bestY = tolerance + 1, dx = 0, dy = 0;
+	for (const QRectF &o : others) {
+		const double oxs[3] = { o.left(), o.center().x(), o.right() };
+		const double oys[3] = { o.top(), o.center().y(), o.bottom() };
+		for (double a : xs) {
+			for (double b : oxs) {
+				if (std::abs(b - a) < bestX) { bestX = std::abs(b - a); dx = b - a; }
+			}
+		}
+		for (double a : ys) {
+			for (double b : oys) {
+				if (std::abs(b - a) < bestY) { bestY = std::abs(b - a); dy = b - a; }
+			}
+		}
+	}
+	const QPointF shift(bestX <= tolerance ? dx : 0, bestY <= tolerance ? dy : 0);
+	const QRectF moved = moving.translated(shift);
+	// a line for every edge or centre that now meets, spanning both boxes
+	for (const QRectF &o : others) {
+		for (double a : { moved.left(), moved.center().x(), moved.right() }) {
+			for (double b : { o.left(), o.center().x(), o.right() }) {
+				if (bestX <= tolerance && std::abs(a - b) < 0.01) guides->append(QLineF(a, std::min(moved.top(), o.top()), a, std::max(moved.bottom(), o.bottom())));
+			}
+		}
+		for (double a : { moved.top(), moved.center().y(), moved.bottom() }) {
+			for (double b : { o.top(), o.center().y(), o.bottom() }) {
+				if (bestY <= tolerance && std::abs(a - b) < 0.01) guides->append(QLineF(std::min(moved.left(), o.left()), a, std::max(moved.right(), o.right()), a));
+			}
+		}
+	}
+	return shift;
+}
+
+QJsonObject UiDocument::elementStyle(const Element &e)
+{
+	static const char *keys[] = { "background", "gradientTo", "gradientAngle", "borderColor", "borderWidth", "radius", "color", "fontFamily", "fontSize", "fontWeight",
+		"align", "shadowBlur", "shadowY", "shadowColor", "opacity" };
+	const QJsonObject all = elementToJson(e);
+	QJsonObject style;
+	for (const char *k : keys) {
+		if (all.contains(QLatin1String(k))) style.insert(QLatin1String(k), all.value(QLatin1String(k)));
+	}
+	return style;
+}
+
+bool UiDocument::pasteStyle(Document &doc, const QStringList &ids, const QJsonObject &style, QString *error)
+{
+	QJsonArray updates;
+	for (const QString &id : ids) {
+		QJsonObject u = style;
+		u.insert(QStringLiteral("id"), id);
+		updates.append(u);
+	}
+	QStringList summary;
+	return applyChanges(doc, QJsonObject { { QStringLiteral("update"), updates } }, &summary, error);
+}

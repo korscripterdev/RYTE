@@ -108,6 +108,24 @@ QProcessEnvironment environment()
 	return g_env;
 }
 
+namespace {
+QMap<QString, QString> g_profile;
+}
+
+QProcessEnvironment programEnvironment()
+{
+	QMutexLocker lock(&g_envMutex);
+	QProcessEnvironment env = g_env;
+	for (auto it = g_profile.cbegin(); it != g_profile.cend(); ++it) env.insert(it.key(), it.value());
+	return env;
+}
+
+void setProfileVariables(const QMap<QString, QString> &variables)
+{
+	QMutexLocker lock(&g_envMutex);
+	g_profile = variables;
+}
+
 QStringList searchPaths()
 {
 	QMutexLocker lock(&g_envMutex);

@@ -3,6 +3,10 @@
 // their work is reviewed, merged or dropped from one list.
 #include "ui/MainWindow.h"
 
+#include "agent/AgentScreen.h"
+#include "agent/AgentDisplay.h"
+#include "agent/AgentScreenView.h"
+
 #include "ai/AiCli.h"
 #include "core/Settings.h"
 #include "editor/CodeEditor.h"
@@ -10,6 +14,7 @@
 #include "terminal/TerminalPanel.h"
 #include "terminal/TerminalWidget.h"
 #include "theme/ThemeManager.h"
+#include "ui/DropOverlay.h"
 #include "ui/MainWindowPanels.h"
 #include "ui/Toast.h"
 
@@ -20,15 +25,21 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
+#include <QFileSystemWatcher>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QInputDialog>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPointer>
 #include <QPushButton>
+#include <QTimer>
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -51,6 +62,42 @@ void MainWindow::setupAiCli(QMenu *menu)
 	addCommand(menu, QT_TR_NOOP("AI CLI: Start Agent…"), QKeySequence(), [this] { startAiCliAgent(); }, QStringLiteral("terminal"));
 	addCommand(menu, QT_TR_NOOP("AI CLI: Agents and Worktrees…"), QKeySequence(), [this] { showAiAgents(); }, QStringLiteral("branch"));
 	addCommand(menu, QT_TR_NOOP("AI CLI: Send Selection to Agent"), QKeySequence(), [this] { sendSelectionToAgent(); }, QStringLiteral("sparkle"));
+	addCommand(menu, QT_TR_NOOP("AI CLI: Give Agents RYTE's Tools (MCP)…"), QKeySequence(), [this] { shareToolsWithAgents(); }, QStringLiteral("zap"));
+	addCommand(menu, QT_TR_NOOP("AI: Watch the AI Screen"), QKeySequence(), [this] { showAgentScreen(); }, QStringLiteral("eye"));
+	// A session started by the chat or by ryte-mcp opens the AI Screen beside the code by itself
+	// (not inside the AI's own RYTE, which shares the folder).
+	if (!qEnvironmentVariableIsEmpty("RYTE_AGENT_DRIVER")) return;
+	AgentDisplay::serve(); // ryte-mcp's win_ calls land here
+	QDir().mkpath(AgentScreen::folder());
+	auto *watch = new QFileSystemWatcher({ AgentScreen::folder() }, this);
+	connect(watch, &QFileSystemWatcher::directoryChanged, this, [this] {
+		QFile f(AgentScreen::folder() + QStringLiteral("/session.json"));
+		if (!f.open(QIODevice::ReadOnly)) return;
+		const qint64 started = qint64(QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("started")).toDouble());
+		if (started > m_agentScreenSeen) {
+			m_agentScreenSeen = started;
+			QTimer::singleShot(0, this, &MainWindow::showAgentScreen); // not in the middle of whatever the watcher interrupted
+		}
+	});
+}
+
+void MainWindow::showAgentScreen()
+{
+	for (EditorTab *tab : allTabs()) {
+		if (qobject_cast<AgentScreenView *>(tab)) {
+			if (QTabWidget *g = groupOf(tab)) g->setCurrentWidget(tab);
+			return;
+		}
+	}
+	// beside the code, so the user keeps their place while watching
+	QPointer<QTabWidget> home = m_activeGroup;
+	auto *view = new AgentScreenView(m_activeGroup);
+	addTab(view, true);
+	if (QTabWidget *beside = splitGroup(groupOf(view), int(DropZone::Right)); beside != groupOf(view)) {
+		moveTabToGroup(view, beside);
+		beside->setCurrentWidget(view);
+	}
+	if (home && home->count() > 0 && m_groups.contains(home.data())) setActiveGroup(home); // a group left empty by the move is going away
 }
 
 void MainWindow::startAiCliAgent(const QString &cliId)
@@ -321,6 +368,36 @@ void MainWindow::showAiAgents()
 	QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
 	refresh();
 	dialog.exec();
+}
+
+// ryte-mcp serves AiRyteTools::definitions(), the same tools the AI chat has, to CLI agents.
+void MainWindow::shareToolsWithAgents()
+{
+	const QString server = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("ryte-mcp")
+#ifdef Q_OS_WIN
+		+ QStringLiteral(".exe")
+#endif
+	);
+	if (!QFileInfo::exists(server)) {
+		notify(tr("ryte-mcp is missing from this RYTE build."), Toast::Warning);
+		return;
+	}
+	const QString quoted = QLatin1Char('"') + QDir::toNativeSeparators(server) + QLatin1Char('"');
+	const QList<QPair<QString, QString>> agents {
+		{ QStringLiteral("Claude Code"), QStringLiteral("claude mcp add ryte -- %1").arg(quoted) },
+		{ QStringLiteral("Gemini CLI"), QStringLiteral("gemini mcp add ryte %1").arg(quoted) },
+		{ QStringLiteral("Codex"), QStringLiteral("codex mcp add ryte -- %1").arg(quoted) },
+	};
+	QStringList names;
+	for (const auto &a : agents) names << a.first;
+	bool ok = false;
+	const QString pick = QInputDialog::getItem(this, tr("Give Agents RYTE's Tools"),
+		tr("RYTE's text tools and executable reader become MCP tools of the agent (it reads files only inside the folder the agent runs in). Copy the setup command for:"),
+		names, 0, false, &ok);
+	if (!ok) return;
+	const QString command = agents.at(int(names.indexOf(pick))).second;
+	QApplication::clipboard()->setText(command);
+	notify(tr("Copied: %1 — run it once in a terminal.").arg(command), Toast::Info);
 }
 
 void MainWindow::sendSelectionToAgent()

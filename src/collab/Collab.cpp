@@ -1,4 +1,5 @@
 #include "collab/Collab.h"
+#include <QDateTime>
 
 #include <QDir>
 #include <QDirIterator>
@@ -226,11 +227,11 @@ CollabSession::Connection *CollabSession::connectionOf(const QString &peerId) co
 
 // ---- host ----------------------------------------------------------------------------------------
 
-bool CollabSession::host(const QString &root, quint16 port, const QString &name, QString *error)
+bool CollabSession::host(const QString &root, quint16 port, const QString &name, QString *error, bool loopbackOnly)
 {
 	leave();
 	m_server = new QTcpServer(this);
-	if (!m_server->listen(QHostAddress::Any, port)) {
+	if (!m_server->listen(loopbackOnly ? QHostAddress::LocalHost : QHostAddress::Any, port)) {
 		*error = m_server->errorString();
 		delete m_server;
 		m_server = nullptr;
@@ -377,6 +378,13 @@ void CollabSession::hostHandle(Connection &c, const QJsonObject &m)
 		emit joinRequested(c.peerId, peer.name, c.socket->peerAddress().toString());
 		return;
 	}
+	if(t==QLatin1String("view-control")) {
+		const qint64 now=QDateTime::currentMSecsSinceEpoch();if(now-c.controlWindow>1000){c.controlWindow=now;c.controlCount=0;}
+		const auto action=m.value("action").toObject();
+		if(action.value("action")==QLatin1String("request")){if(now-c.lastViewRequest<30000)return;c.lastViewRequest=now;}
+		if(++c.controlCount<=120 && QJsonDocument(action).toJson(QJsonDocument::Compact).size()<=4096) emit viewControl(c.peerId,action);
+		return;
+	}
 	const QString path = str(m, "path");
 	if (t == QLatin1String("open")) {
 		if (!safeRelativePath(path)) {
@@ -501,6 +509,7 @@ void CollabSession::join(const QString &address, quint16 port, const QString &co
 
 void CollabSession::guestHandle(const QJsonObject &m)
 {
+	if (type(m) == QLatin1String("view-frame")) { if (!m_myId.isEmpty()) emit viewFrame(m.value("frame").toObject()); return; }
 	const QString t = type(m);
 	const QString path = str(m, "path");
 	if (t == QLatin1String("denied")) {
@@ -709,6 +718,8 @@ void CollabSession::leave()
 {
 	for (Doc &d : m_docs) {
 		if (d.binding) {
+			if (d.binding->document()) QObject::disconnect(d.binding->document(), nullptr, this, nullptr);
+			d.binding->disconnect(this);
 			d.binding->deleteLater();
 		}
 	}
@@ -736,4 +747,15 @@ void CollabSession::leave()
 	m_buffer.clear();
 	m_myId.clear();
 	m_code.clear();
+	m_pendingCursor = {};
+}
+
+void CollabSession::publishView(const QJsonObject &frame)
+{
+	if(!m_server || QJsonDocument(frame).toJson(QJsonDocument::Compact).size()>1024*1024)return;
+	for(auto *connection:std::as_const(m_connections))if(connection->admitted && connection->socket->bytesToWrite()<512*1024)send(connection->socket,msg("view-frame",{{QStringLiteral("frame"),frame}}));
+}
+void CollabSession::requestViewControl(const QJsonObject &action)
+{
+	if(m_socket && !m_myId.isEmpty() && QJsonDocument(action).toJson(QJsonDocument::Compact).size()<=4096)send(m_socket,msg("view-control",{{QStringLiteral("action"),action}}));
 }

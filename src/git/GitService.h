@@ -106,6 +106,7 @@ signals:
 	void operationFinished(const QString &operation, bool ok, const QString &message);
 	void committed(const QString &subject);
 	void commitHasSecrets(const QString &message, bool amend, const QStringList &findings);
+	void commitHasLeftovers(const QString &message, bool amend, const QStringList &findings); // TODO, console.log … (git.checkLeftovers)
 	// A pull brought new commits: from and to are commit ids.
 	void pulled(const QString &from, const QString &to);
 	// Local changes would be overwritten by switching to branch.

@@ -5,6 +5,7 @@
 #include "terminal/TerminalPanel.h"
 #include "dbclient/DbView.h"
 #include "docker/DockerView.h"
+#include "ports/PortsView.h"
 #include "ui/MainWindowPanels.h"
 #include "ui/MainWindow.h"
 
@@ -21,6 +22,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QSettings>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -183,11 +185,6 @@ void MainWindow::showDevelopmentTools()
 	command(remote, "Remote: SSH, SFTP and FTP Hosts…");
 	command(remote, "Remote: Open Terminal in Remote Folder");
 	command(remote, "Remote: Sync Remote Folder Now");
-	auto *collab = group(QStringLiteral("live"), tr("Real-time Collaboration"));
-	command(collab, "Collaborate: Host a Session…");
-	command(collab, "Collaborate: Join a Session…");
-	command(collab, "Collaborate: Open a Shared File…");
-	command(collab, "Collaborate: Leave Session");
 	auto *emulator = group(QStringLiteral("cpu"), tr("Reversing Emulator"));
 	command(emulator, "Reverse: Open for Reversing…");
 	command(emulator, "Reverse: Emulate from Here");
@@ -236,14 +233,36 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 		});
 		addTab(view, true);
 	}, QStringLiteral("package"));
+	addCommand(tools, QT_TR_NOOP("Workspace: Run Command in Every Folder…"), QKeySequence(), [this] { workspaceTerminals(false); }, QStringLiteral("terminal"));
+	addCommand(tools, QT_TR_NOOP("Workspace: Stop Group Terminals"), QKeySequence(), [this] { workspaceTerminals(true); }, QStringLiteral("stop"));
+	addCommand(tools, QT_TR_NOOP("Terminal: Command Favourites…"), QKeySequence(), [this] { terminalFavourites(); }, QStringLiteral("terminal"));
+	addCommand(tools, QT_TR_NOOP("Environment: Switch Profile…"), QKeySequence(), [this] { pickEnvProfile(); }, QStringLiteral("settings"));
+	addCommand(tools, QT_TR_NOOP("Ports: Show Listening Ports and Processes"), QKeySequence(), [this] {
+		for (EditorTab *tab : allTabs()) {
+			if (qobject_cast<PortsView *>(tab)) {
+				groupOf(tab)->setCurrentWidget(tab);
+				return;
+			}
+		}
+		auto *view=new PortsView(m_activeGroup);
+		connect(view,&PortsView::changePort,this,&MainWindow::changeProjectPort);
+		addTab(view,true);
+	}, QStringLiteral("globe"));
 	addCommand(tools, QT_TR_NOOP("Dev Container: Reopen in Container"), QKeySequence(), [this] { reopenInContainer(false); }, QStringLiteral("package"));
 	addCommand(tools, QT_TR_NOOP("Dev Container: Rebuild Container"), QKeySequence(), [this] { reopenInContainer(true); }, QStringLiteral("refresh"));
 	addCommand(tools, QT_TR_NOOP("Dev Container: Reopen Locally"), QKeySequence(), [this] { reopenLocally(); }, QStringLiteral("folder"));
 	addCommand(tools, QT_TR_NOOP("Dev Container: Open Terminal in Container"), QKeySequence(), [this] { openContainerTerminal(); }, QStringLiteral("terminal"));
+#ifdef RYTE_HAS_WEBENGINE
+	addCommand(tools, QT_TR_NOOP("Collaborate: Host WebRTC Pair Programming…"), QKeySequence(), [this] { hostCollab(true); }, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Join WebRTC Pair Programming…"), QKeySequence(), [this] { showRtcCollab(false); }, QStringLiteral("live"));
+#endif
 	addCommand(tools, QT_TR_NOOP("Collaborate: Host a Session…"), QKeySequence(), [this] { hostCollab(); }, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Join a Session…"), QKeySequence(), [this] { joinCollab(); }, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Share Editor or Debugger…"), QKeySequence(), [this]{shareCollabView(false);}, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Stop Sharing View"), QKeySequence(), [this]{shareCollabView(true);}, QStringLiteral("stop"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Open Shared View"), QKeySequence(), [this]{openCollabView();}, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Open a Shared File…"), QKeySequence(), [this] { openCollabFile(); }, QStringLiteral("files"));
-	addCommand(tools, QT_TR_NOOP("Collaborate: Leave Session"), QKeySequence(), [this] { leaveCollab(); }, QStringLiteral("close"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Leave Session"), QKeySequence(QStringLiteral("Ctrl+Alt+Shift+E")), [this] { leaveCollab(); }, QStringLiteral("close"));
 	addDevKitCommands(tools);
 
 	// Text tools, grouped as TextTools::menus() says.
@@ -283,6 +302,8 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 	addCommand(editing, QT_TR_NOOP("Insert Documentation Comment"), QKeySequence(tr("Ctrl+Alt+D")), withEditor([](CodeEditor *e) { e->insertDocComment(); }));
 	addCommand(editing, QT_TR_NOOP("Pick Color…"), QKeySequence(), withEditor([](CodeEditor *e) { e->pickColorAtCursor(); }), QStringLiteral("palette"));
 	addCommand(editing, QT_TR_NOOP("Paste from Clipboard History…"), QKeySequence(tr("Ctrl+Alt+V")), [this] { pasteFromHistory(); });
+	addCommand(editing, QT_TR_NOOP("Pin a Clipboard Item…"), QKeySequence(), [this] { pinClipboardItem(false); }, QStringLiteral("pin"));
+	addCommand(editing, QT_TR_NOOP("Unpin a Clipboard Item…"), QKeySequence(), [this] { pinClipboardItem(true); }, QStringLiteral("pin"));
 	addCommand(editing, QT_TR_NOOP("Paste as JSON String"), QKeySequence(), withEditor([](CodeEditor *e) {
 		const QString text = QApplication::clipboard()->text();
 		QString json = QString::fromUtf8(QJsonDocument(QJsonArray { text }).toJson(QJsonDocument::Compact)).mid(1).chopped(1);
@@ -767,13 +788,23 @@ void MainWindow::pasteFromHistory()
 	if (!code) {
 		return;
 	}
-	if (m_clipboardHistory.isEmpty()) {
+	const QStringList pinned = QSettings().value(QStringLiteral("clipboard/pinned")).toStringList();
+	if (m_clipboardHistory.isEmpty() && pinned.isEmpty()) {
 		notify(tr("Nothing has been copied yet."));
 		return;
 	}
 	QList<PaletteItem> items;
 	QPointer<CodeEditorTab> target(code);
+	for (const QString &text : pinned) {
+		items << PaletteItem { text.simplified().left(90), tr("pinned"), QStringLiteral("pin"), [target, text] {
+			if (target) {
+				target->editor()->textCursor().insertText(text);
+				target->editor()->setFocus();
+			}
+		} };
+	}
 	for (const QString &text : std::as_const(m_clipboardHistory)) {
+		if (pinned.contains(text)) continue;
 		const int lines = int(text.count(QLatin1Char('\n'))) + 1;
 		QString detail = lines > 1 ? tr("%n lines", nullptr, lines) : QString();
 		if (const QString from = m_clipboardSources.value(text); !from.isEmpty()) {
@@ -787,6 +818,30 @@ void MainWindow::pasteFromHistory()
 		} };
 	}
 	m_palette->open(items, tr("Paste from clipboard history"));
+}
+
+void MainWindow::pinClipboardItem(bool unpin)
+{
+	const QStringList pinned = QSettings().value(QStringLiteral("clipboard/pinned")).toStringList();
+	const QStringList &source = unpin ? pinned : m_clipboardHistory;
+	if (source.isEmpty()) {
+		notify(unpin ? tr("Nothing is pinned.") : tr("Nothing has been copied yet."));
+		return;
+	}
+	QList<PaletteItem> items;
+	for (const QString &text : source) {
+		if (!unpin && pinned.contains(text)) continue;
+		const int lines = int(text.count(QLatin1Char('\n'))) + 1;
+		items << PaletteItem { text.simplified().left(90), lines > 1 ? tr("%n lines", nullptr, lines) : QString(), QStringLiteral("pin"), [this, text, unpin] {
+			QSettings s;
+			QStringList list = s.value(QStringLiteral("clipboard/pinned")).toStringList();
+			list.removeAll(text);
+			if (!unpin) list.prepend(text);
+			s.setValue(QStringLiteral("clipboard/pinned"), list);
+			notify(unpin ? tr("Unpinned.") : tr("Pinned: it stays at the top of Paste from Clipboard History."), Toast::Success);
+		} };
+	}
+	m_palette->open(items, unpin ? tr("Unpin which item?") : tr("Pin which copied item?"));
 }
 
 void MainWindow::insertSymbol()

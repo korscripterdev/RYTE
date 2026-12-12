@@ -54,16 +54,19 @@ int ActivityBar::addItem(const QString &icon, const QString &tooltip)
 	return index;
 }
 
-void ActivityBar::addBottomItem(const QString &icon, const QString &tooltip, std::function<void()> action)
+QToolButton *ActivityBar::addBottomItem(const QString &icon, const QString &tooltip, std::function<void()> action)
 {
 	auto *b = new QToolButton(this);
 	b->setAutoRaise(true);
 	b->setToolTip(tooltip);
 	b->setFixedSize(40, 40);
-	connect(b, &QToolButton::clicked, this, [action] { action(); });
+	if (action) {
+		connect(b, &QToolButton::clicked, this, [action] { action(); });
+	}
 	m_layout->addWidget(b);
 	m_icons << qMakePair(b, icon);
 	refreshIcons();
+	return b;
 }
 
 void ActivityBar::refreshIcons()

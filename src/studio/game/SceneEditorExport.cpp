@@ -1,11 +1,15 @@
-// Game scene editor › Export Center: HTML5 page, web app (PWA) folder, itch.io zip.
+// Game scene editor › Export Center: HTML5 page, web app (PWA) folder, itch.io zip, desktop program.
 #include "studio/game/SceneEditor.h"
 
 #include "office/common/EditorKit.h"
 #include "studio/game/GameExport.h"
 #include "studio/game/GameRuntime.h"
 
+#include <QApplication>
 #include <QButtonGroup>
+#include <QLibraryInfo>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -53,7 +57,8 @@ void SceneEditor::exportGame()
 	const QList<QPair<QString, QString>> targets {
 		{ tr("HTML5 page"), tr("One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.") },
 		{ tr("Web app (PWA)"), tr("A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.") },
-		{ tr("itch.io (zip)"), tr("A .zip with index.html at the top: upload it on itch.io as an HTML game.") } };
+		{ tr("itch.io (zip)"), tr("A .zip with index.html at the top: upload it on itch.io as an HTML game.") },
+		{ tr("Desktop program (this system)"), tr("A program that plays the game in its own window (F11 for full screen), with the Qt libraries copied in when macdeployqt or windeployqt is found.") } };
 	for (int i = 0; i < targets.size(); ++i) {
 		auto *radio = new QRadioButton(targets[i].first, &dialog);
 		radio->setChecked(i == 0);
@@ -80,6 +85,62 @@ void SceneEditor::exportGame()
 	QString error, where;
 	qint64 bytes = 0;
 	int count = 0;
+	if (target == 3) {
+		const QString parent = QFileDialog::getExistingDirectory(this, tr("Folder for the Desktop Program"), folder);
+		if (parent.isEmpty()) return;
+#ifdef Q_OS_MACOS
+		where = QDir(parent).filePath(base + QStringLiteral(".app"));
+		const QString player = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("ryte-player"));
+		const QString deployTool = QStringLiteral("macdeployqt");
+#elif defined(Q_OS_WIN)
+		where = QDir(parent).filePath(base);
+		const QString player = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("ryte-player.exe"));
+		const QString deployTool = QStringLiteral("windeployqt");
+#else
+		where = QDir(parent).filePath(base);
+		const QString player = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("ryte-player"));
+		const QString deployTool;
+#endif
+		if (QDir(where).exists() && !QDir(where).isEmpty()
+			&& QMessageBox::question(this, tr("Export Game"), tr("%1 already exists. Replace the exported files in it?").arg(QDir::toNativeSeparators(where))) != QMessageBox::Yes) {
+			return;
+		}
+		const QString exe = GameExport::desktop(m_scene, folder, player, where, &error);
+		if (exe.isEmpty()) {
+			EditorKit::showError(this, tr("Export Game"), error);
+			return;
+		}
+		// The Qt libraries, so it also runs where Qt isn't installed.
+		const QString tool = deployTool.isEmpty() ? QString()
+			: QStandardPaths::findExecutable(deployTool, { QLibraryInfo::path(QLibraryInfo::BinariesPath) }).isEmpty() ? QStandardPaths::findExecutable(deployTool)
+			: QStandardPaths::findExecutable(deployTool, { QLibraryInfo::path(QLibraryInfo::BinariesPath) });
+		QString note;
+		if (tool.isEmpty()) {
+			note = tr("The Qt libraries were not copied in (no macdeployqt or windeployqt found), so it runs only where Qt 6 is installed.");
+		} else {
+			QApplication::setOverrideCursor(Qt::WaitCursor);
+			QProcess deploy;
+			deploy.start(tool, { where.endsWith(QLatin1String(".app")) ? where : exe });
+			bool done = deploy.waitForFinished(5 * 60 * 1000) && deploy.exitStatus() == QProcess::NormalExit;
+#ifdef Q_OS_MACOS
+			// macdeployqt leaves copied libraries with broken signatures, and macOS won't start such an app:
+			// sign it again for this computer (ad hoc) and only call it done when the signature checks out.
+			QProcess sign;
+			sign.start(QStringLiteral("codesign"), { QStringLiteral("--force"), QStringLiteral("--deep"), QStringLiteral("-s"), QStringLiteral("-"), where });
+			sign.waitForFinished(2 * 60 * 1000);
+			QProcess verify;
+			verify.start(QStringLiteral("codesign"), { QStringLiteral("--verify"), QStringLiteral("--deep"), where });
+			done = done && verify.waitForFinished(2 * 60 * 1000) && verify.exitCode() == 0;
+#else
+			done = done && deploy.exitCode() == 0;
+#endif
+			QApplication::restoreOverrideCursor();
+			note = done ? tr("Qt libraries copied in with %1.").arg(QFileInfo(tool).fileName())
+						: tr("%1 failed, so the Qt libraries may be missing: %2").arg(QFileInfo(tool).fileName(), QString::fromLocal8Bit(deploy.readAllStandardError()).trimmed().left(300));
+		}
+		m_status->setText(tr("Exported the desktop program to %1. %2").arg(QDir::toNativeSeparators(where), note));
+		return;
+	}
 	if (target == 1) {
 		const QString parent = QFileDialog::getExistingDirectory(this, tr("Folder for the Web App"), folder);
 		if (parent.isEmpty()) return;

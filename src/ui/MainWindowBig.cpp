@@ -8,6 +8,7 @@
 #include "data/CsvTableView.h"
 #include "data/HexEditor.h"
 #include "data/JsonTreeView.h"
+#include "logview/LogView.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "editor/Languages.h"
@@ -112,6 +113,17 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 	}, QStringLiteral("eye"));
 	addCommand(menus.view, QT_TR_NOOP("Open as Table (CSV / TSV)"), QKeySequence(), [this] { openDataView(0); }, QStringLiteral("list-tree"));
 	addCommand(menus.view, QT_TR_NOOP("Open as Tree (JSON)"), QKeySequence(), [this] { openDataView(1); }, QStringLiteral("list-tree"));
+	addCommand(menus.view, QT_TR_NOOP("Open as Filtered Log"), QKeySequence(), [this] {
+		EditorTab *tab = currentTab();
+		const QString path = tab ? tab->filePath() : QString();
+		if (path.isEmpty() || !QFileInfo(path).isFile()) {
+			notify(tr("Open a log or text file first"), Toast::Warning);
+			return;
+		}
+		auto *view = new LogView(path, m_activeGroup);
+		connect(view, &LogView::openLocation, this, [this](const QString &file, int line) { openFile(file, line, 0); });
+		addTab(view, true);
+	}, QStringLiteral("search"));
 	addCommand(menus.file, QT_TR_NOOP("Open in Hex Editor"), QKeySequence(), [this] {
 		EditorTab *tab = currentTab();
 		if (tab && !tab->filePath().isEmpty()) {
@@ -330,41 +342,6 @@ void MainWindow::openDataView(int kind)
 	} else {
 		addTab(view);
 	}
-}
-
-void MainWindow::setupReverse()
-{
-	// Activity bar button: a small panel with the two ways into reversing.
-	auto *panel = new QWidget(m_sideStack);
-	auto *layout = new QVBoxLayout(panel);
-	layout->setContentsMargins(10, 8, 10, 8);
-	layout->setSpacing(8);
-	auto *title = new QLabel(tr("REVERSING"), panel);
-	title->setObjectName(QStringLiteral("PanelTitle"));
-	layout->addWidget(title);
-	const auto action = [&](const QString &text, const QString &hint, const std::function<void()> &run) {
-		auto *button = new QPushButton(RYTE_THEME.icon(QStringLiteral("cpu")), text, panel);
-		connect(button, &QPushButton::clicked, this, run);
-		layout->addWidget(button);
-		auto *label = new QLabel(hint, panel);
-		label->setObjectName(QStringLiteral("Muted"));
-		label->setWordWrap(true);
-		layout->addWidget(label);
-		layout->addSpacing(6);
-	};
-	action(tr("Open for Reversing…"), tr("Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C."), [this] {
-		EditorTab *tab = currentTab();
-		const QString path = tab ? tab->filePath() : QString();
-		openReverse(!path.isEmpty() && (BinaryFile::sniffFile(path) || isJavaBinary(path)) ? path : QString());
-	});
-	action(tr("Decompile JAR or Class…"), tr("Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java."), [this] {
-		EditorTab *tab = currentTab();
-		const QString path = tab ? tab->filePath() : QString();
-		decompileJava(isJavaBinary(path) ? path : QString());
-	});
-	layout->addStretch(1);
-	const int index = m_activityBar->addItem(QStringLiteral("cpu"), tr("Reversing"));
-	m_sideStack->insertWidget(index, panel);
 }
 
 bool MainWindow::isJavaBinary(const QString &path)

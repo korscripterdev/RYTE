@@ -395,6 +395,7 @@ HexEditor::HexEditor(const QString &path, QWidget *parent)
 	: EditorTab(parent)
 	, m_path(path)
 {
+	setProperty("ryteStudio", QStringLiteral("hack")); // opens in Hackable Studio
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(8, 6, 8, 4);
 	layout->setSpacing(6);

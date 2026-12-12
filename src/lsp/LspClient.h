@@ -150,6 +150,7 @@ public:
 	void shutdown();
 
 	static QString toUri(const QString &path);
+	void setWorkspaceFolders(const QStringList &folders);
 	static QString toPath(const QString &uri);
 
 	void openDocument(const QString &path, const QString &languageId, const QString &text);
@@ -230,6 +231,7 @@ private:
 	QString m_program;
 	QStringList m_arguments;
 	QString m_rootPath;
+	QStringList m_workspaceFolders;
 	QProcess m_process;
 	ExecTarget::Target m_target;
 	QByteArray m_buffer;

@@ -16,6 +16,13 @@
 #include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QKeySequence>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLocalServer>
+#include <QLocalSocket>
+#include <QPointer>
+#include <QSaveFile>
 #include <QMouseEvent>
 #include <QSettings>
 #include <QStandardPaths>
@@ -31,6 +38,8 @@
 #include <QWidget>
 
 #include <cstdio>
+#include <functional>
+#include <memory>
 
 #ifdef Q_OS_MACOS
 #include <sys/sysctl.h>
@@ -70,7 +79,7 @@ namespace TestDriver {
 
 bool enabledEarly()
 {
-	if (qEnvironmentVariableIsEmpty("RYTE_TEST_SCRIPT")) {
+	if (qEnvironmentVariableIsEmpty("RYTE_TEST_SCRIPT") && qEnvironmentVariableIsEmpty("RYTE_AGENT_DRIVER")) {
 		return false;
 	}
 	QStandardPaths::setTestModeEnabled(true);
@@ -150,7 +159,22 @@ void typeText(const QString &text)
 	}
 }
 
-void run(QWidget *window, QStringList lines)
+// The window plus its visible popups (suggestions, menus, tooltips, dialogs).
+QPixmap grabAll(QWidget *window)
+{
+	QPixmap shot = window->grab();
+	QPainter painter(&shot);
+	for (QWidget *w : QApplication::topLevelWidgets()) {
+		if (w != window && w->isVisible() && w->isWindow() && w->width() > 4) {
+			painter.drawPixmap(w->mapToGlobal(QPoint()) - window->mapToGlobal(QPoint()), w->grab());
+		}
+	}
+	painter.end();
+	return shot;
+}
+
+// `done` runs when the lines are used up (the agent driver answers then); without it RYTE quits.
+void run(QWidget *window, QStringList lines, std::function<void()> done = {})
 {
 	while (!lines.isEmpty()) {
 		QString line = lines.takeFirst().trimmed();
@@ -174,7 +198,7 @@ void run(QWidget *window, QStringList lines)
 			continue;
 		}
 		if (cmd == QLatin1String("wait")) {
-			QTimer::singleShot(arg.toInt(), window, [window, lines] { run(window, lines); });
+			QTimer::singleShot(arg.toInt(), window, [window, lines, done] { run(window, lines, done); });
 			return;
 		}
 		if (cmd == QLatin1String("focus")) {
@@ -288,16 +312,7 @@ void run(QWidget *window, QStringList lines)
 				QApplication::sendEvent(target, &event);
 			}
 		} else if (cmd == QLatin1String("snap")) {
-			// The window plus its visible popups (suggestions, menus, tooltips).
-			QPixmap shot = window->grab();
-			QPainter painter(&shot);
-			for (QWidget *w : QApplication::topLevelWidgets()) {
-				if (w != window && w->isVisible() && w->isWindow() && w->width() > 4) {
-					painter.drawPixmap(w->mapToGlobal(QPoint()) - window->mapToGlobal(QPoint()), w->grab());
-				}
-			}
-			painter.end();
-			shot.save(arg);
+			grabAll(window).save(arg);
 		} else if (cmd == QLatin1String("text")) {
 			// Prints the focused text editor's contents and caret.
 			if (auto *edit = qobject_cast<QPlainTextEdit *>(focusTarget())) {
@@ -414,13 +429,80 @@ void run(QWidget *window, QStringList lines)
 			return;
 		}
 	}
-	QApplication::exit(0);
+	if (done) {
+		done();
+	} else {
+		QApplication::exit(0);
+	}
+}
+
+// RYTE_AGENT_DRIVER: a local socket where an AI agent sends one script line at a time. Each line is
+// answered with one JSON line once it has run (or after 2 s, when it opened a dialog that waits),
+// and the window is saved as RYTE_AGENT_FRAMES/frame.jpg for the agent and the watching user.
+void serveAgent(QWidget *window)
+{
+	auto *server = new QLocalServer(window);
+	const QString name = qEnvironmentVariable("RYTE_AGENT_DRIVER");
+	QLocalServer::removeServer(name);
+	if (!server->listen(name)) {
+		fprintf(stderr, "[agent] cannot listen on %s: %s\n", qPrintable(name), qPrintable(server->errorString()));
+		QApplication::exit(1);
+		return;
+	}
+	QObject::connect(server, &QLocalServer::newConnection, window, [server, window] {
+		QLocalSocket *socket = server->nextPendingConnection();
+		QObject::connect(socket, &QLocalSocket::disconnected, window, [] { QApplication::exit(0); }); // the agent is gone
+		QObject::connect(socket, &QLocalSocket::readyRead, window, [socket, window] {
+			while (socket->canReadLine()) {
+				const QString line = QString::fromUtf8(socket->readLine()).trimmed();
+				auto replied = std::make_shared<bool>(false);
+				const QPointer<QLocalSocket> to(socket);
+				const auto answer = [to, window, replied] {
+					if (*replied) return;
+					*replied = true;
+					// a moment for repaints and animations, then the picture
+					QTimer::singleShot(250, window, [to, window] {
+						const QString frames = qEnvironmentVariable("RYTE_AGENT_FRAMES");
+						QJsonObject reply { { QStringLiteral("ok"), true } };
+						if (!frames.isEmpty()) {
+							const QString path = frames + QStringLiteral("/frame.jpg");
+							const QImage image = grabAll(window).toImage();
+							QSaveFile f(path); // never a half-written picture for the viewer
+							if (f.open(QIODevice::WriteOnly) && image.save(&f, "JPG", 82) && f.commit()) {
+								reply.insert(QStringLiteral("frame"), path);
+								reply.insert(QStringLiteral("width"), image.width());
+								reply.insert(QStringLiteral("height"), image.height());
+							}
+						}
+						QStringList windows;
+						for (QWidget *top : QApplication::topLevelWidgets()) {
+							if (top != window && top->isVisible() && top->isWindow() && top->width() > 4) {
+								windows << QStringLiteral("%1 \"%2\"%3").arg(QString::fromLatin1(top->metaObject()->className()), top->windowTitle(), top->isModal() ? QStringLiteral(" (modal)") : QString());
+							}
+						}
+						reply.insert(QStringLiteral("windows"), QJsonArray::fromStringList(windows));
+						if (to) {
+							to->write(QJsonDocument(reply).toJson(QJsonDocument::Compact) + '\n');
+							to->flush();
+						}
+					});
+				};
+				QTimer::singleShot(2000, window, answer); // a modal dialog keeps run() from returning
+				QTimer::singleShot(0, window, [window, line, answer] { run(window, { line }, answer); });
+			}
+		});
+	});
 }
 
 } // namespace
 
 void start(QWidget *window)
 {
+	if (!qEnvironmentVariableIsEmpty("RYTE_AGENT_DRIVER")) {
+		g_window = window;
+		serveAgent(window);
+		return;
+	}
 	QFile f(qEnvironmentVariable("RYTE_TEST_SCRIPT"));
 	if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) {
 		return;

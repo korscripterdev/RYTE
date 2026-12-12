@@ -42,6 +42,42 @@ private:
 	}
 
 private slots:
+	void toolPictures()
+	{
+		QTemporaryDir dir;
+		const QString jpg = dir.filePath(QStringLiteral("shot.jpg"));
+		QFile f(jpg);
+		QVERIFY(f.open(QIODevice::WriteOnly));
+		f.write("JPEGDATA");
+		f.close();
+		QList<Message> messages = conversation();
+		messages[2].imagePath = jpg; // the first result carries a picture
+		Message more { QStringLiteral("user"), QStringLiteral("and now?") };
+		messages << more;
+		QCOMPARE(messageFromJson(messageToJson(messages[2])).imagePath, jpg);
+
+		// Anthropic: the picture is part of that tool_result
+		const QJsonArray a = requestBody(make(Kind::Anthropic), messages, {}, {}).value("messages").toArray();
+		const QJsonArray results = a[2].toObject().value("content").toArray();
+		const QJsonArray content = results[0].toObject().value("content").toArray();
+		QCOMPARE(content.size(), 2);
+		QCOMPARE(content[1].toObject().value("source").toObject().value("media_type").toString(), QString("image/jpeg"));
+		QCOMPARE(content[1].toObject().value("source").toObject().value("data").toString(), QString::fromLatin1(QByteArray("JPEGDATA").toBase64()));
+		QCOMPARE(results[1].toObject().value("content").toString(), QString("B")); // no picture: plain text
+
+		// OpenAI: both tool messages first, then one user message with the picture, then the next turn
+		const QJsonArray o = requestBody(make(Kind::OpenAI), messages, {}, {}).value("messages").toArray();
+		QCOMPARE(o[2].toObject().value("role").toString(), QString("tool"));
+		QCOMPARE(o[3].toObject().value("role").toString(), QString("tool"));
+		QCOMPARE(o[4].toObject().value("role").toString(), QString("user"));
+		QVERIFY(o[4].toObject().value("content").toArray()[1].toObject().value("image_url").toObject().value("url").toString().startsWith("data:image/jpeg;base64,"));
+		QCOMPARE(o[5].toObject().value("content").toString(), QString("and now?"));
+
+		// a picture whose file is gone is left out
+		QFile::remove(jpg);
+		QCOMPARE(requestBody(make(Kind::OpenAI), messages, {}, {}).value("messages").toArray().size(), 5);
+	}
+
 
 	void aiCliCatalog()
 	{

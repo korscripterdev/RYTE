@@ -8,6 +8,8 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QMessageBox>
+#include "ui/EmptyState.h"
+
 #include <QPushButton>
 #include <QSet>
 #include <QTabWidget>
@@ -103,6 +105,7 @@ DockerView::DockerView(const QString &root, QWidget *parent)
 	m_status->setWordWrap(true);
 	m_status->setTextInteractionFlags(Qt::TextSelectableByMouse);
 	layout->addWidget(m_status);
+	new EmptyState(m_containers, m_status, QStringLiteral("package"));
 
 	m_timer->setInterval(3000);
 	connect(m_timer, &QTimer::timeout, this, &DockerView::refresh);

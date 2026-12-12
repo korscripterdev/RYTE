@@ -18,7 +18,7 @@ public:
 	explicit ActivityBar(QWidget *parent = nullptr);
 
 	int addItem(const QString &icon, const QString &tooltip);
-	void addBottomItem(const QString &icon, const QString &tooltip, std::function<void()> action);
+	class QToolButton *addBottomItem(const QString &icon, const QString &tooltip, std::function<void()> action = {});
 	void setCurrent(int index, bool animate = true);
 	// Items contributed by extensions come and go.
 	void setItemVisible(int index, bool visible);

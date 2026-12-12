@@ -43,6 +43,8 @@ QByteArray osvQuery(const QList<Package> &packages, QList<int> *indexes);
 void readOsv(QList<Package> &packages, const QList<int> &indexes, const QByteArray &answer);
 
 bool outdated(const Package &p);
+QList<Package> fromCsproj(const QString &xml);
+QStringList updateCommand(const Package &package);
 // CycloneDX 1.5 JSON.
 QByteArray cycloneDx(const QList<Package> &packages, const QString &projectName);
 

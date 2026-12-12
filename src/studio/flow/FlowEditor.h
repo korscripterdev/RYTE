@@ -42,6 +42,7 @@ public:
 	QString errorNode() const;
 
 	bool exportPython();
+	void run(bool stepOnly);
 
 private:
 	void change(const std::function<void(Flow::Graph &)> &edit); // one undo step
@@ -51,7 +52,6 @@ private:
 	void showRun();
 	void addNode(const QString &type);
 	void deleteSelected();
-	void run(bool stepOnly);
 	void stop();
 
 	QString m_path;

@@ -2,6 +2,7 @@
 
 #include <QHash>
 #include <QImage>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
 #include <QString>
@@ -23,6 +24,11 @@ public:
 	~GameRuntime() override;
 	static bool available(); // built with Qt QML (the JavaScript engine)
 	static QString engineSource();
+	// Behaviour plugins: every .js in <folder>/plugins, joined; each runs in its own try block.
+	static QString pluginSource(const QString &folder);
+	static QStringList pluginFiles(const QString &folder);
+	// What the plugins define (type, label, fields), for the editor; errors name the file.
+	static QJsonArray pluginDefinitions(const QString &folder, QString *error);
 
 	// `folder` resolves the scene's asset paths and other scenes for "change scene".
 	bool load(const QByteArray &sceneJson, const QString &folder, QString *error);
@@ -41,6 +47,8 @@ public:
 	QImage image(const QString &name); // a scene asset, cached
 	// Viewport mapping for clicks: widget position → game screen position.
 	static QPointF toGame(const QRectF &target, QSizeF game, QPointF widget);
+	// The engine's name for a key (ArrowLeft, " ", a …), as a browser gives it.
+	static QString keyName(int key, const QString &text);
 
 	// The host side, called from JavaScript.
 	Q_INVOKABLE void log(const QString &level, const QString &message);

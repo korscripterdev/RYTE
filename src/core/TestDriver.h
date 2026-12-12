@@ -29,6 +29,8 @@ class QWidget;
 //   fail message         stop with exit code 1 (a line that must not be reached)
 //   close                close the window like the user (saves the session), then quit
 //   quit
+// With RYTE_AGENT_DRIVER=<socket> instead, an AI agent sends these lines one at a time over a local
+// socket (AgentScreen) and each answer comes with a picture of the window.
 // ${NAME} in a line is the environment variable NAME. RYTE_LANGUAGE=en fixes the UI language for a run.
 namespace TestDriver {
 

@@ -20,7 +20,7 @@ DapClient::~DapClient()
 void DapClient::startProcess(const QString &program, const QStringList &arguments, const QString &workingDirectory)
 {
 	m_process = new QProcess(this);
-	m_process->setProcessEnvironment(Env::environment());
+	m_process->setProcessEnvironment(Env::programEnvironment());
 	m_process->setWorkingDirectory(workingDirectory);
 	connect(m_process, &QProcess::readyReadStandardOutput, this, [this] { onData(m_process->readAllStandardOutput()); });
 	connect(m_process, &QProcess::readyReadStandardError, this, [this] {

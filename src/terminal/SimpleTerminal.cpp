@@ -273,7 +273,7 @@ void SimpleTerminal::runCommand(const QString &command, const QString &cwd)
 	m_format = QTextCharFormat();
 	m_format.setForeground(t.color("editorText"));
 	m_process = new QProcess(this);
-	QProcessEnvironment env = Env::environment();
+	QProcessEnvironment env = Env::programEnvironment();
 	if (Settings::boolValue("terminal.integrated.forceColor")) {
 		env.insert(QStringLiteral("FORCE_COLOR"), QStringLiteral("1"));
 		env.insert(QStringLiteral("CLICOLOR_FORCE"), QStringLiteral("1"));

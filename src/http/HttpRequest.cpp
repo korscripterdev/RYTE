@@ -1,5 +1,7 @@
 #include "http/HttpRequest.h"
 
+#include "core/EnvProfiles.h"
+
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -28,6 +30,15 @@ bool isComment(const QString &line)
 
 QString dotenvValue(const QString &dir, const QString &name)
 {
+	// The environment profile chosen for this folder or one above it (.env.dev, .env.prod …) wins.
+	for (QDir d(dir);;) {
+		if (const QString profile = EnvProfiles::active(d.path()); !profile.isEmpty()) {
+			const QMap<QString, QString> vars = EnvProfiles::variables(d.path(), profile);
+			if (vars.contains(name)) return vars.value(name);
+			break;
+		}
+		if (!d.cdUp()) break;
+	}
 	QFile f(QDir(dir).filePath(QStringLiteral(".env")));
 	if (!f.open(QIODevice::ReadOnly)) {
 		return QString();

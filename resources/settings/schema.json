@@ -884,6 +884,14 @@
 					"description": "Backspace in leading whitespace removes a whole indentation level."
 				},
 				{
+					"key": "editor.checkBeforeSave",
+					"type": "bool",
+					"default": false,
+					"title": "Check Before Saving",
+					"description": "Before saving, review TODO notes, debug output and possible secrets.",
+					"perLanguage": true
+				},
+				{
 					"key": "editor.formatOnSave",
 					"type": "bool",
 					"default": false,
@@ -1594,6 +1602,23 @@
 						{
 							"value": "auto",
 							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
+					"key": "ai.permissions.record",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Record RYTE's Window",
+					"description": "Whether the AI chat asks before recording RYTE's window to a GIF or MP4 (up to 2 minutes). Only RYTE's own window is recorded, never other apps, but it can show code or keys that are on screen.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
 						},
 						{
 							"value": "allow",
@@ -4296,6 +4321,13 @@
 							"label": "Pull and push"
 						}
 					]
+				},
+				{
+					"key": "git.checkLeftovers",
+					"type": "bool",
+					"default": true,
+					"title": "Check Commits for Leftovers",
+					"description": "Before committing, look in the staged lines for TODO / FIXME notes and debug output (console.log, debugger, print(, dbg!, var_dump, breakpoint()) and ask before committing them."
 				},
 				{
 					"key": "git.pullRebase",

@@ -62,6 +62,8 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	QToolButton *remove = button(tr("Delete"), tr("Delete the selected element (Delete)"));
 	QToolButton *front = button(tr("To Front"), tr("Bring to front"));
 	QToolButton *back = button(tr("To Back"), tr("Send to back"));
+	QToolButton *copyStyle = button(tr("Copy Style"), tr("Remember the selected element's colours, border, corners, font and shadow"));
+	QToolButton *pasteStyle = button(tr("Paste Style"), tr("Give the selected elements the copied style (one undo step)"));
 	bar->addStretch(1);
 	layout->addLayout(bar);
 	bar = new QHBoxLayout; // second row: history, screen and output
@@ -442,6 +444,28 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 		}
 		m_updating = false;
 		showProperties();
+	});
+	connect(copyStyle, &QToolButton::clicked, this, [this] {
+		const int i = indexOf(m_selected);
+		if (i < 0) {
+			QMessageBox::information(this, tr("UI Designer"), tr("Select an element first"));
+			return;
+		}
+		m_copiedStyle = UiDocument::elementStyle(m_doc.elements.at(i));
+	});
+	connect(pasteStyle, &QToolButton::clicked, this, [this] {
+		const QStringList ids = selectedIds();
+		if (m_copiedStyle.isEmpty() || ids.isEmpty()) {
+			QMessageBox::information(this, tr("UI Designer"), tr("Copy a style first, then select the elements to give it to."));
+			return;
+		}
+		UiDocument::Document after = m_doc;
+		QString error;
+		if (!UiDocument::pasteStyle(after, ids, m_copiedStyle, &error)) {
+			QMessageBox::warning(this, tr("UI Designer"), error);
+			return;
+		}
+		change([&](UiDocument::Document &d) { d = after; });
 	});
 	connect(duplicate, &QToolButton::clicked, this, [this] {
 		const int i = indexOf(m_selected);

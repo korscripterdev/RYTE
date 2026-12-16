@@ -3194,6 +3194,10 @@ RMS: %2 dBFS
         <translation>Быстрое исправление…	Ctrl+.</translation>
     </message>
     <message>
+        <source>Debate with AI</source>
+        <translation>Обсудить с ИИ</translation>
+    </message>
+    <message>
         <source>Cut</source>
         <translation>Вырезать</translation>
     </message>
@@ -3907,6 +3911,212 @@ RMS: %2 dBFS
     </message>
 </context>
 <context>
+    <name>CollabCliAgent</name>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>Предыдущий запрос CLI ещё останавливается. Повторите попытку чуть позже.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>Выберите установленную CLI и допустимый идентификатор модели.</translation>
+    </message>
+    <message>
+        <source>Could not create the CLI debate workspace.</source>
+        <translation>Не удалось создать рабочую папку обсуждения CLI.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabDebateDialog</name>
+    <message>
+        <source>AI Debate</source>
+        <translation>ИИ-дебаты</translation>
+    </message>
+    <message>
+        <source>Each participant uses their own signed-in CLI account. Joining starts your selected CLI locally; login credentials are never shared.</source>
+        <translation>Каждый участник использует свою учётную запись, в которую выполнен вход в CLI. При присоединении выбранная CLI запускается локально; данные входа не передаются.</translation>
+    </message>
+    <message>
+        <source>My CLI agent</source>
+        <translation>Мой CLI-агент</translation>
+    </message>
+    <message>
+        <source>Use CLI default, or type a model ID</source>
+        <translation>По умолчанию CLI или введите ID модели</translation>
+    </message>
+    <message>
+        <source>CLI default model</source>
+        <translation>Модель CLI по умолчанию</translation>
+    </message>
+    <message>
+        <source>Connect Account</source>
+        <translation>Подключить учётную запись</translation>
+    </message>
+    <message>
+        <source>Topic for the agents to debate</source>
+        <translation>Тема обсуждения для агентов</translation>
+    </message>
+    <message>
+        <source>My agent&apos;s stance or role (optional, e.g. performance, security)</source>
+        <translation>Позиция или роль моего агента (необязательно, напр. производительность, безопасность)</translation>
+    </message>
+    <message>
+        <source>Include current file (up to 6000 characters)</source>
+        <translation>Включить текущий файл (до 6000 символов)</translation>
+    </message>
+    <message>
+        <source>Rounds</source>
+        <translation>Раунды</translation>
+    </message>
+    <message>
+        <source>Shared context</source>
+        <translation>Общий контекст</translation>
+    </message>
+    <message>
+        <source>Start Debate</source>
+        <translation>Начать дебаты</translation>
+    </message>
+    <message>
+        <source>Join with My AI</source>
+        <translation>Присоединиться со своим ИИ</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Экспорт…</translation>
+    </message>
+    <message>
+        <source>Apply to Code</source>
+        <translation>Применить к коду</translation>
+    </message>
+    <message>
+        <source>Connect 2–6 participants and enter a topic.</source>
+        <translation>Подключите от 2 до 6 участников и введите тему.</translation>
+    </message>
+    <message>
+        <source>Connect %1</source>
+        <translation>Подключить %1</translation>
+    </message>
+    <message>
+        <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+        <translation>%1 не установлен. Установите официальный CLI, затем подключите учётную запись.</translation>
+    </message>
+    <message>
+        <source>Complete the provider&apos;s official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+        <translation>Завершите официальный вход ниже. Для выбора учётной записи может открыться браузер. RYTE не собирает пароли и токены сеанса.</translation>
+    </message>
+    <message>
+        <source>Official Documentation</source>
+        <translation>Официальная документация</translation>
+    </message>
+    <message>
+        <source>Install Official CLI</source>
+        <translation>Установить официальный CLI</translation>
+    </message>
+    <message>
+        <source>Installing %1. Close this window when finished, then connect again.</source>
+        <translation>Установка %1. После завершения закройте окно и подключитесь снова.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Sign-in finished. Start a new debate to use this account.</source>
+        <translation>Вход завершён. Начните новое обсуждение с этой учётной записью.</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>Функции ИИ отключены в настройках.</translation>
+    </message>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>Предыдущий запрос CLI ещё останавливается. Повторите попытку чуть позже.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>Выберите установленную CLI и допустимый идентификатор модели.</translation>
+    </message>
+    <message>
+        <source>The selected CLI is no longer installed.</source>
+        <translation>Выбранный CLI больше не установлен.</translation>
+    </message>
+    <message>
+        <source>A participant’s AI request failed. Check its local CLI connection.</source>
+        <translation>Запрос ИИ участника завершился ошибкой. Проверьте его локальное подключение CLI.</translation>
+    </message>
+    <message>
+        <source>Export Debate</source>
+        <translation>Экспорт дебатов</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown (*.md)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>Сохранено в %1</translation>
+    </message>
+    <message>
+        <source>Could not save the file.</source>
+        <translation>Не удалось сохранить файл.</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Отказаться</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Ожидание</translation>
+    </message>
+    <message>
+        <source>Wait for a partner to join, then start the debate.</source>
+        <translation>Дождитесь, пока присоединится партнёр, затем начните дебаты.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to invite your AI.</source>
+        <translation>Ожидание приглашения вашего ИИ от хоста.</translation>
+    </message>
+    <message>
+        <source>Waiting for approval (%1/%2).</source>
+        <translation>Ожидание согласия (%1/%2).</translation>
+    </message>
+    <message>
+        <source>%1’s AI is responding…</source>
+        <translation>ИИ участника %1 отвечает…</translation>
+    </message>
+    <message>
+        <source>Debate complete.</source>
+        <translation>Обсуждение завершено.</translation>
+    </message>
+    <message>
+        <source>A participant declined the debate.</source>
+        <translation>Участник отказался от обсуждения.</translation>
+    </message>
+    <message>
+        <source>A participant left the session.</source>
+        <translation>Участник вышел из сеанса.</translation>
+    </message>
+    <message>
+        <source>Debate timed out.</source>
+        <translation>Истекло время ожидания обсуждения.</translation>
+    </message>
+    <message>
+        <source>Debate disconnected.</source>
+        <translation>Соединение обсуждения разорвано.</translation>
+    </message>
+    <message>
+        <source>Response or history exceeded the debate size limit.</source>
+        <translation>Ответ или история превысили ограничение размера обсуждения.</translation>
+    </message>
+    <message>
+        <source>Debate stopped.</source>
+        <translation>Обсуждение остановлено.</translation>
+    </message>
+</context>
+<context>
     <name>CollabSession</name>
     <message>
         <source>Guest</source>
@@ -3927,6 +4137,117 @@ RMS: %2 dBFS
     <message>
         <source>The host didn&apos;t let you in.</source>
         <translation>Ведущий вас не впустил.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabSettingsDialog</name>
+    <message>
+        <source>Collaboration Settings</source>
+        <translation>Настройки совместной работы</translation>
+    </message>
+    <message>
+        <source>General Code</source>
+        <translation>Обычный код</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>Хост</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Соединение</translation>
+    </message>
+    <message>
+        <source>Local Network (TCP)</source>
+        <translation>Локальная сеть (TCP)</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>Выбрать папку…</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>Папка проекта</translation>
+    </message>
+    <message>
+        <source>Project Type</source>
+        <translation>Тип проекта</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Роль</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Подключение</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>Ваше имя</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Код</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Порт</translation>
+    </message>
+    <message>
+        <source>Hosts share the selected folder. Engine projects synchronize saved files; reserve scenes and binary assets before editing. TCP is unencrypted; use WebRTC or a VPN outside a trusted network.</source>
+        <translation>Ведущий открывает доступ к выбранной папке. Проекты движков синхронизируют сохранённые файлы; резервируйте сцены и бинарные ресурсы перед редактированием. TCP не шифруется; вне доверенной сети используйте WebRTC или VPN.</translation>
+    </message>
+    <message>
+        <source>Copy Invitation</source>
+        <translation>Копировать приглашение</translation>
+    </message>
+    <message>
+        <source>Leave Session</source>
+        <translation>Выйти из сеанса</translation>
+    </message>
+    <message>
+        <source>Project Sync</source>
+        <translation>Синхронизация проекта</translation>
+    </message>
+    <message>
+        <source>AI Debate</source>
+        <translation>ИИ-дебаты</translation>
+    </message>
+    <message>
+        <source>Connect a session to use this tab.</source>
+        <translation>Подключитесь к сеансу, чтобы использовать эту вкладку.</translation>
+    </message>
+    <message>
+        <source>Start Hosting</source>
+        <translation>Начать</translation>
+    </message>
+    <message>
+        <source>Address: %1
+Port: %2
+Code: %3</source>
+        <translation>Адрес: %1
+Порт: %2
+Код: %3</translation>
+    </message>
+    <message>
+        <source>Awaiting host approval</source>
+        <translation>Ожидание разрешения ведущего</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Подключено</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Подключение…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Готово</translation>
     </message>
 </context>
 <context>
@@ -7876,6 +8197,54 @@ Macros: %8</source>
         </translation>
     </message>
     <message>
+        <source>Batch Rename</source>
+        <translation>Пакетное переименование</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>не изменилось</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Найти:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Заменить на:</translation>
+    </message>
+    <message>
+        <source>New extension:</source>
+        <translation>Новое расширение:</translation>
+    </message>
+    <message>
+        <source>Preview (old → new):</source>
+        <translation>Предпросмотр (старое → новое):</translation>
+    </message>
+    <message>
+        <source>The new name cannot contain a path separator.</source>
+        <translation>Новое имя не может содержать разделитель пути.</translation>
+    </message>
+    <message>
+        <source>Cannot rename: %1 already exists.</source>
+        <translation>Не удаётся переименовать: %1 уже существует.</translation>
+    </message>
+    <message>
+        <source>Nothing to rename.</source>
+        <translation>Нечего переименовывать.</translation>
+    </message>
+    <message>
+        <source>Could not rename: %1</source>
+        <translation>Не удалось переименовать: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>Переименовано элементов: %n</numerusform>
+            <numerusform>Переименовано элементов: %n</numerusform>
+            <numerusform>Переименовано элементов: %n</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Folders first, by name</source>
         <translation>Сначала папки, по имени</translation>
     </message>
@@ -8010,6 +8379,14 @@ Macros: %8</source>
     <message>
         <source>Encoding to UTF-8</source>
         <translation>Кодировку в UTF-8</translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>Пакетно переименовать %n элемент(ов)…</numerusform>
+            <numerusform>Пакетно переименовать %n элемент(ов)…</numerusform>
+            <numerusform>Пакетно переименовать %n элемент(ов)…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Add to .gitignore</source>
@@ -12372,16 +12749,8 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>Лаунчер RYTE: настройки, темы, команды, открытые редакторы, веб (Ctrl+Alt+Shift+T)</translation>
     </message>
     <message>
-        <source>Open the folder to share first.</source>
-        <translation>Сначала откройте папку, которой хотите поделиться.</translation>
-    </message>
-    <message>
         <source>A co-editing session is already running. Leave it first.</source>
         <translation>Сеанс совместного редактирования уже идёт. Сначала выйдите из него.</translation>
-    </message>
-    <message>
-        <source>Host a Co-editing Session</source>
-        <translation>Создать сеанс совместного редактирования</translation>
     </message>
     <message>
         <source>Your name</source>
@@ -12390,18 +12759,6 @@ It stays on this computer, readable only by your account; older parts are archiv
     <message>
         <source>Port</source>
         <translation>Порт</translation>
-    </message>
-    <message>
-        <source>Others on your network join with this computer&apos;s address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
-        <translation>Участники вашей сети подключаются по адресу этого компьютера и коду сеанса, а вы впускаете каждого. Они могут открывать и редактировать любые файлы в %1 и видят ваш курсор. Соединение не шифруется: через интернет используйте SSH-туннель или VPN.</translation>
-    </message>
-    <message>
-        <source>Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts.</source>
-        <translation>Поделитесь папкой через зашифрованное соединение WebRTC. Обменяйтесь приглашением и ответом; доступ одобряется до редактирования.</translation>
-    </message>
-    <message>
-        <source>Start Hosting</source>
-        <translation>Начать</translation>
     </message>
     <message>
         <source>Could not start hosting: %1</source>
@@ -12424,52 +12781,28 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>%1 выходит из сеанса</translation>
     </message>
     <message>
-        <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
-        <translation>Присоединяйтесь к моему сеансу RYTE: адрес %1:%2, код %3</translation>
-    </message>
-    <message>
-        <source>Co-editing Session Started</source>
-        <translation>Сеанс совместного редактирования начат</translation>
-    </message>
-    <message>
-        <source>Address: %1
-Port: %2
-Code: %3</source>
-        <translation>Адрес: %1
-Порт: %2
-Код: %3</translation>
-    </message>
-    <message>
-        <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
-        <translation>Отправьте адрес и код тем, с кем хотите редактировать (Совместная работа: Присоединиться к сеансу…).</translation>
-    </message>
-    <message>
-        <source>Copy Invitation</source>
-        <translation>Копировать приглашение</translation>
-    </message>
-    <message>
         <source>Leave Session</source>
         <translation>Выйти из сеанса</translation>
-    </message>
-    <message>
-        <source>Join a Co-editing Session</source>
-        <translation>Присоединиться к сеансу совместного редактирования</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>Адрес</translation>
     </message>
     <message>
         <source>Code</source>
         <translation>Код</translation>
     </message>
     <message>
-        <source>Join</source>
-        <translation>Соединение</translation>
+        <source>Choose a project folder and enter your name.</source>
+        <translation>Выберите папку проекта и введите имя.</translation>
     </message>
     <message>
-        <source>The address needs a port, like 192.168.0.12:%1</source>
-        <translation>Укажите порт, например 192.168.0.12:%1</translation>
+        <source>The folder does not match the selected project type.</source>
+        <translation>Папка не соответствует выбранному типу проекта.</translation>
+    </message>
+    <message>
+        <source>Enter a valid host address, port and session code.</source>
+        <translation>Введите допустимые адрес ведущего, порт и код сеанса.</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>Не удалось подключить проект: %1</translation>
     </message>
     <message>
         <source>Could not join: %1</source>
@@ -12482,6 +12815,10 @@ Code: %3</source>
             <numerusform>Вы в сеансе. У ведущего открыто %n файла; другие открывает «Совместная работа: Открыть общий файл…».</numerusform>
             <numerusform>Вы в сеансе. У ведущего открыто %n файлов; другие открывает «Совместная работа: Открыть общий файл…».</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Синхронизация Unity: %1</translation>
     </message>
     <message>
         <source>Open a Shared File</source>
@@ -12606,6 +12943,10 @@ Code: %3</source>
     <message>
         <source>Debugger</source>
         <translation>Отладчик</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>Функции ИИ отключены в настройках.</translation>
     </message>
     <message>
         <source>Allow %1 to control this shared view and debugger? Stop sharing to revoke access.</source>
@@ -13038,6 +13379,10 @@ Code: %3</source>
     <message>
         <source>Select All Occurrences</source>
         <translation>Выделить все вхождения</translation>
+    </message>
+    <message>
+        <source>Align Cursors</source>
+        <translation>Выровнять курсоры</translation>
     </message>
     <message>
         <source>Fold</source>
@@ -13526,6 +13871,10 @@ Code: %3</source>
     <message>
         <source>Developer Tools Guide</source>
         <translation>Руководство по инструментам разработчика</translation>
+    </message>
+    <message>
+        <source>Help: Keyboard Shortcuts &amp; Conflicts</source>
+        <translation>Справка: Сочетания клавиш и конфликты</translation>
     </message>
     <message>
         <source>Shell Command: Install &apos;ryte&apos; Command in PATH</source>
@@ -15236,10 +15585,6 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>Выбрать кодировку</translation>
     </message>
     <message>
-        <source>Show changed files</source>
-        <translation>Показать изменённые файлы</translation>
-    </message>
-    <message>
         <source>Auto-closing brackets and quotes: on (click to turn off)</source>
         <translation>Автозакрытие скобок и кавычек: включено (щёлкните, чтобы выключить)</translation>
     </message>
@@ -16364,6 +16709,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>Совместная работа: Открыть общий вид</translation>
     </message>
     <message>
+        <source>Collaborate: Unity Project…</source>
+        <translation>Совместная работа: Проект Unity…</translation>
+    </message>
+    <message>
+        <source>Collaborate: AI Debate…</source>
+        <translation>Совместная работа: ИИ-дебаты…</translation>
+    </message>
+    <message>
         <source>Collaborate: Open a Shared File…</source>
         <translation>Совместная работа: Открыть общий файл…</translation>
     </message>
@@ -17174,6 +17527,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
     <message>
         <source>VS Code Shortcuts</source>
         <translation>Сочетания клавиш VS Code</translation>
+    </message>
+    <message>
+        <source># Keyboard shortcuts</source>
+        <translation># Сочетания клавиш</translation>
+    </message>
+    <message>
+        <source>Conflicts (%1)</source>
+        <translation>Конфликты (%1)</translation>
+    </message>
+    <message>
+        <source>These shortcuts trigger more than one command:</source>
+        <translation>Эти сочетания вызывают несколько команд:</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>Сочетание</translation>
+    </message>
+    <message>
+        <source>No shortcut conflicts.</source>
+        <translation>Конфликтов сочетаний нет.</translation>
+    </message>
+    <message>
+        <source>All shortcuts (%1)</source>
+        <translation>Все сочетания (%1)</translation>
     </message>
     <message>
         <source>settings.json is not valid JSON at line %1: %2. RYTE ignores the file until it is fixed.</source>
@@ -18788,6 +19165,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>Реверс: декомпилировать JAR или класс…</translation>
     </message>
     <message>
+        <source>Reverse: Memory Scanner</source>
+        <translation>Реверс: сканер памяти</translation>
+    </message>
+    <message>
         <source>Reverse: Emulate from Here</source>
         <translation>Реверс: Эмулировать отсюда</translation>
     </message>
@@ -19704,6 +20085,10 @@ Max: %4</source>
         </translation>
     </message>
     <message>
+        <source>Switch branch — right-click for changed files</source>
+        <translation>Сменить ветку — правый клик для изменённых файлов</translation>
+    </message>
+    <message>
         <source>Go to the next problem</source>
         <translation>Перейти к следующей проблеме</translation>
     </message>
@@ -20574,6 +20959,22 @@ Max: %4</source>
     <message>
         <source>Open a flow first</source>
         <translation>Сначала откройте поток</translation>
+    </message>
+    <message>
+        <source>Dev Studio: New Shader</source>
+        <translation>Dev Studio: новый шейдер</translation>
+    </message>
+    <message>
+        <source>Dev Studio: Open Shader…</source>
+        <translation>Dev Studio: открыть шейдер…</translation>
+    </message>
+    <message>
+        <source>Open Shader</source>
+        <translation>Открыть шейдер</translation>
+    </message>
+    <message>
+        <source>RYTE shader (*.ryshader)</source>
+        <translation>Шейдер RYTE (*.ryshader)</translation>
     </message>
     <message>
         <source>Dev Studio: New Game Scene…</source>
@@ -21782,6 +22183,117 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
     <message>
         <source>Full Screen</source>
         <translation>Полноэкранный режим</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryScanner</name>
+    <message>
+        <source>value</source>
+        <translation>значение</translation>
+    </message>
+    <message>
+        <source>start address (hex)</source>
+        <translation>начальный адрес (hex)</translation>
+    </message>
+    <message>
+        <source>bytes</source>
+        <translation>байты</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>равно</translation>
+    </message>
+    <message>
+        <source>increased</source>
+        <translation>увеличилось</translation>
+    </message>
+    <message>
+        <source>decreased</source>
+        <translation>уменьшилось</translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation>изменён</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>не изменилось</translation>
+    </message>
+    <message>
+        <source>First Scan</source>
+        <translation>Первый поиск</translation>
+    </message>
+    <message>
+        <source>Next Scan</source>
+        <translation>Следующий поиск</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Сбросить</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Значение</translation>
+    </message>
+    <message>
+        <source>Freeze</source>
+        <translation>Заморозить</translation>
+    </message>
+    <message>
+        <source>Pause the program in the debugger, then scan.</source>
+        <translation>Приостановите программу в отладчике, затем выполните поиск.</translation>
+    </message>
+    <message>
+        <source>No paused debug session — run a program with the debugger and stop it first.</source>
+        <translation>Нет приостановленной сессии отладки — сначала запустите программу в отладчике и остановите её.</translation>
+    </message>
+    <message>
+        <source>Enter a start address in hex, e.g. 0x7ffeefbff000.</source>
+        <translation>Введите начальный адрес в hex, напр. 0x7ffeefbff000.</translation>
+    </message>
+    <message>
+        <source>Enter a byte count between 1 and 1048576.</source>
+        <translation>Введите число байтов от 1 до 1048576.</translation>
+    </message>
+    <message>
+        <source>Enter a valid value for the selected type.</source>
+        <translation>Введите допустимое значение выбранного типа.</translation>
+    </message>
+    <message>
+        <source>Reading memory…</source>
+        <translation>Чтение памяти…</translation>
+    </message>
+    <message>
+        <source>Could not read that memory.</source>
+        <translation>Не удалось прочитать эту память.</translation>
+    </message>
+    <message>
+        <source>No paused debug session.</source>
+        <translation>Нет приостановленной сессии отладки.</translation>
+    </message>
+    <message>
+        <source>%1 result(s)%2</source>
+        <translation>%1 результат(ов)%2</translation>
+    </message>
+    <message>
+        <source> (showing first %1)</source>
+        <translation> (показаны первые %1)</translation>
+    </message>
+    <message>
+        <source>Set value</source>
+        <translation>Задать значение</translation>
+    </message>
+    <message>
+        <source>Write failed.</source>
+        <translation>Ошибка записи.</translation>
+    </message>
+    <message>
+        <source>Memory Scanner</source>
+        <translation>Сканер памяти</translation>
     </message>
 </context>
 <context>
@@ -34539,6 +35051,73 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>ShaderEditor</name>
+    <message>
+        <source>OpenGL is unavailable on this system.</source>
+        <translation>OpenGL недоступен в этой системе.</translation>
+    </message>
+    <message>
+        <source>Shader Graph</source>
+        <translation>Граф шейдера</translation>
+    </message>
+    <message>
+        <source>Drag between ports to connect. Drag an input into empty space to disconnect. Delete removes selected nodes.</source>
+        <translation>Перетащите между портами для соединения. Перетащите вход в пустое место для отключения. Delete удаляет выбранные узлы.</translation>
+    </message>
+    <message>
+        <source>Copy GLSL</source>
+        <translation>Копировать GLSL</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Экспорт…</translation>
+    </message>
+    <message>
+        <source>Export shader</source>
+        <translation>Экспорт шейдера</translation>
+    </message>
+    <message>
+        <source>GLSL fragment shader (*.frag *.glsl)</source>
+        <translation>Фрагментный шейдер GLSL (*.frag *.glsl)</translation>
+    </message>
+    <message>
+        <source>Could not save shader: %1</source>
+        <translation>Не удалось сохранить шейдер: %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>Шейдер</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Значение</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Цвет</translation>
+    </message>
+    <message>
+        <source>Invalid shader file.</source>
+        <translation>Некорректный файл шейдера.</translation>
+    </message>
+    <message>
+        <source>Could not load shader: %1</source>
+        <translation>Не удалось загрузить шейдер: %1</translation>
+    </message>
+</context>
+<context>
     <name>ShaderPreview</name>
     <message>
         <source>Shader %1</source>
@@ -36422,6 +37001,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <message>
         <source>Place sprites, add behaviours, press Play</source>
         <translation>Расставьте спрайты, добавьте поведения и нажмите «Играть»</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>Шейдер</translation>
+    </message>
+    <message>
+        <source>Wire nodes into a live shader preview</source>
+        <translation>Соедините узлы — живой предпросмотр шейдера</translation>
     </message>
     <message>
         <source>Open Project Folder…</source>
@@ -38555,6 +39142,181 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <message>
         <source>%1 (missing)</source>
         <translation>%1 (нет)</translation>
+    </message>
+</context>
+<context>
+    <name>UnityCollabDialog</name>
+    <message>
+        <source>Unity Collaboration</source>
+        <translation>Совместная разработка Unity</translation>
+    </message>
+    <message>
+        <source>Unreal Collaboration</source>
+        <translation>Совместная работа с Unreal</translation>
+    </message>
+    <message>
+        <source>Godot Collaboration</source>
+        <translation>Совместная работа в Godot</translation>
+    </message>
+    <message>
+        <source>Use the same Unity Editor version on both computers. Share Assets, Packages and ProjectSettings, including .meta files; generated folders stay local. Close Unity during the initial sync. Scenes use file reservations, not live object editing.</source>
+        <translation>Используйте одинаковую версию Unity Editor. Передаются Assets, Packages, ProjectSettings и .meta; генерируемые папки остаются локальными. Закройте Unity на время первой синхронизации. Сцены используют резервирование файлов, а не одновременное управление объектами.</translation>
+    </message>
+    <message>
+        <source>Use the same Unreal Engine association on both computers. Share the .uproject file, Config, Content, Source, Plugins, Build and Shaders. Generated caches stay local. Close Unreal during initial sync; reserve maps and binary assets before editing.</source>
+        <translation>Используйте одинаковую привязку Unreal Engine на обоих компьютерах. Передаются .uproject, Config, Content, Source, Plugins, Build и Shaders. Созданные кэши остаются локальными. Закройте Unreal при первой синхронизации; резервируйте карты и бинарные ресурсы перед редактированием.</translation>
+    </message>
+    <message>
+        <source>Use the same Godot version on both computers. Shares project.godot, scenes, scripts and resources with their .import sidecars; the .godot cache stays local. Scenes use file reservations, not live object editing.</source>
+        <translation>Используйте одинаковую версию Godot на обоих компьютерах. Общий доступ к project.godot, сценам, скриптам и ресурсам с их файлами .import; кэш .godot остаётся локальным. Сцены используют резервирование файлов, а не живое редактирование объектов.</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>Выбрать папку…</translation>
+    </message>
+    <message>
+        <source>Connect Project</source>
+        <translation>Подключить проект</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>Папка проекта</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>Не удалось подключить проект: %1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Файл</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>Резервирование</translation>
+    </message>
+    <message>
+        <source>Synchronize</source>
+        <translation>Синхронизировать</translation>
+    </message>
+    <message>
+        <source>Publish Selected</source>
+        <translation>Опубликовать выбранное</translation>
+    </message>
+    <message>
+        <source>Use Host Copy</source>
+        <translation>Использовать копию хоста</translation>
+    </message>
+    <message>
+        <source>Keep Local Copy</source>
+        <translation>Сохранить локальную копию</translation>
+    </message>
+    <message>
+        <source>Reserve</source>
+        <translation>Зарезервировать</translation>
+    </message>
+    <message>
+        <source>Release Reservation</source>
+        <translation>Снять резервирование</translation>
+    </message>
+    <message>
+        <source>Open Local Folder</source>
+        <translation>Открыть локальную папку</translation>
+    </message>
+    <message>
+        <source>Stop Sync</source>
+        <translation>Остановить синхронизацию</translation>
+    </message>
+    <message>
+        <source>Shared by host</source>
+        <translation>Предоставлено хостом</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>Конфликт</translation>
+    </message>
+    <message>
+        <source>In sync</source>
+        <translation>Синхронизировано</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Изменённые</translation>
+    </message>
+    <message>
+        <source>Connect a Unity project to this collaboration session. Guests choose an empty folder or an existing copy.</source>
+        <translation>Подключите проект Unity к сеансу. Гости выбирают пустую папку или существующую копию.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unity project…</source>
+        <translation>Синхронизация проекта Unity…</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to connect a Unity project.</source>
+        <translation>Ожидание подключения проекта Unity хостом.</translation>
+    </message>
+    <message>
+        <source>Click Synchronize to download the host project into this folder.</source>
+        <translation>Нажмите Синхронизировать, чтобы загрузить проект хоста в эту папку.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unity Editor version.</source>
+        <translation>На обоих компьютерах должна быть одинаковая версия Unity Editor.</translation>
+    </message>
+    <message>
+        <source>Unity %1 · Ready. Host saves are shared; guests publish selected changes.</source>
+        <translation>Unity %1 · Готово. Хост передаёт сохранённые изменения; гости публикуют выбранные изменения.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. C# files can use live co-editing.</source>
+        <translation>Перед публикацией зарезервируйте ресурс. Файлы C# поддерживают совместное редактирование в реальном времени.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset, then choose which copy to keep. Recovery copies stay in .ryte-unity/recovery.</source>
+        <translation>Локальные изменения конфликтуют с изменениями хоста. Зарезервируйте ресурс и выберите нужную копию. Резервные копии находятся в .ryte-unity/recovery.</translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Синхронизация Unity: %1</translation>
+    </message>
+    <message>
+        <source>Connect an Unreal project or an empty destination folder.</source>
+        <translation>Подключите проект Unreal или пустую целевую папку.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unreal project…</source>
+        <translation>Синхронизация проекта Unreal…</translation>
+    </message>
+    <message>
+        <source>Unreal %1 · Ready. Publish selected changes after saving.</source>
+        <translation>Unreal %1 · Готово. После сохранения опубликуйте выбранные изменения.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unreal Engine association.</source>
+        <translation>На обоих компьютерах должна совпадать привязка Unreal Engine.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host project.</source>
+        <translation>Ожидание проекта ведущего.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. Source files support live co-editing.</source>
+        <translation>Зарезервируйте ресурс перед публикацией. Исходные файлы поддерживают совместное редактирование в реальном времени.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset and choose which copy to keep. Recovery: .ryte-unreal/recovery.</source>
+        <translation>Локальные изменения конфликтуют с изменениями ведущего. Зарезервируйте ресурс и выберите копию для сохранения. Восстановление: .ryte-unreal/recovery.</translation>
+    </message>
+    <message>
+        <source>Project sync: %1</source>
+        <translation>Синхронизация проекта: %1</translation>
+    </message>
+    <message>
+        <source>Project types differ. Leave and select the same engine as the host.</source>
+        <translation>Типы проектов различаются. Выйдите и выберите тот же движок, что и ведущий.</translation>
     </message>
 </context>
 <context>

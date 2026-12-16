@@ -125,6 +125,7 @@ private:
 	void showQuickLook(const QString &path);
 	void hideQuickLook();
 	void convertFiles(const QStringList &paths, const QString &lineEnding, const QString &encoding);
+	void batchRename(const QStringList &paths);
 	void setExpandedRecursively(Root *root, const QModelIndex &index, bool expand);
 	void expandAll(Root *root, const QModelIndex &index); // every folder below, except explorer.expandAllExclude
 	void showSortMenu();

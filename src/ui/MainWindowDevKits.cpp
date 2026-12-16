@@ -97,7 +97,7 @@ void MainWindow::addCommandBundles()
 		{ "Plot: Open Plot Sandbox", "Time Travel: Record This Python File", "Time Travel: Open Trace…", "Code Map: Open Code Map",
 		  "Collaborate: Host a Session…", "Collaborate: Join a Session…",
 		  "Collaborate: Host WebRTC Pair Programming…", "Collaborate: Join WebRTC Pair Programming…",
-		  "Collaborate: Leave Session" });
+		  "Collaborate: AI Debate…", "Collaborate: Unity Project…", "Collaborate: Leave Session" });
 }
 
 void MainWindow::addCommandBundle(const QString &icon, const QString &tip, const QList<const char *> &ids,

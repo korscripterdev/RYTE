@@ -25,6 +25,10 @@ struct Cli
 const QList<Cli> &all();
 const Cli *find(const QString &id);
 QString executable(const Cli &cli); // empty when not installed
+// Explicit PATH for toolchain callers. Shared bounded cache; PATH changes,
+// deletion and expiry invalidate it. Failed lookups live for at most one second.
+QString executable(const Cli &cli, const QStringList &paths);
+void invalidateExecutables(); // after an install or an explicit connection refresh
 // The headless command line for `prompt`, or empty.
 QStringList headlessCommand(const Cli &cli, const QString &prompt);
 // A shell-safe command line for the terminal (POSIX or Windows quoting).

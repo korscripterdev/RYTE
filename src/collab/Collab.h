@@ -70,6 +70,11 @@ public:
 	void publishView(const QJsonObject &frame);
 	void requestViewControl(const QJsonObject &action);
 	QList<CollabPeer> peers() const { return m_peers.values(); }
+	QList<CollabPeer> admittedPeers() const;
+	// Authenticated collaboration transport only. Payloads contain public debate data,
+	// never a provider configuration or credentials. Guests can only send to the host.
+	bool sendDebateMessage(const QJsonObject &message, const QString &recipient = {});
+	bool sendUnityMessage(const QJsonObject &message, const QString &recipient = {});
 
 	// Host: listen on every interface; guests may open files under root.
 	bool host(const QString &root, quint16 port, const QString &name, QString *error, bool loopbackOnly = false);
@@ -90,6 +95,7 @@ public:
 	// Both: where my cursor is (sent a moment later, at most every 100 ms).
 	void setCursor(const QString &relativePath, int position, int anchor);
 	void leave();
+	void setDocumentFilter(std::function<bool(const QString &)> filter);
 
 	static QString makeCode();
 	static bool safeRelativePath(const QString &path); // no "..", not absolute
@@ -108,6 +114,9 @@ signals:
 	void failed(const QString &error);
 	void viewFrame(const QJsonObject &frame);
 	void viewControl(const QString &peerId, const QJsonObject &action);
+	void debateMessage(const QString &sender, const QJsonObject &message);
+	void sessionClosed();
+	void unityMessage(const QString &sender, const QJsonObject &message);
 
 private:
 	struct Doc {
@@ -125,6 +134,10 @@ private:
 		qint64 controlWindow = 0;
 		qint64 lastViewRequest = 0;
 		int controlCount = 0;
+		qint64 debateWindow = 0;
+		int debateCount = 0;
+		qint64 unityWindow = 0;
+		int unityCount = 0;
 		QSet<QString> openDocs;
 	};
 
@@ -153,4 +166,5 @@ private:
 	QJsonObject m_pendingCursor;
 	bool m_cursorTimerOn = false;
 	int m_nextColor = 0;
+	std::function<bool(const QString &)> m_documentFilter;
 };

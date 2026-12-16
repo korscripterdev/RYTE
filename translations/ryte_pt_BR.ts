@@ -3172,6 +3172,10 @@ Duração: %6</translation>
         <translation>Correção rápida…	Ctrl+.</translation>
     </message>
     <message>
+        <source>Debate with AI</source>
+        <translation>Debater com IA</translation>
+    </message>
+    <message>
         <source>Cut</source>
         <translation>Recortar</translation>
     </message>
@@ -3875,6 +3879,212 @@ Duração: %6</translation>
     </message>
 </context>
 <context>
+    <name>CollabCliAgent</name>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>A solicitação CLI anterior ainda está sendo interrompida. Tente novamente em instantes.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>Escolha uma CLI instalada e um ID de modelo válido.</translation>
+    </message>
+    <message>
+        <source>Could not create the CLI debate workspace.</source>
+        <translation>Não foi possível criar a pasta de trabalho do debate CLI.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabDebateDialog</name>
+    <message>
+        <source>AI Debate</source>
+        <translation>Debate de IA</translation>
+    </message>
+    <message>
+        <source>Each participant uses their own signed-in CLI account. Joining starts your selected CLI locally; login credentials are never shared.</source>
+        <translation>Cada participante usa sua própria conta conectada na CLI. Ao participar, a CLI escolhida é iniciada localmente; as credenciais nunca são compartilhadas.</translation>
+    </message>
+    <message>
+        <source>My CLI agent</source>
+        <translation>Meu agente CLI</translation>
+    </message>
+    <message>
+        <source>Use CLI default, or type a model ID</source>
+        <translation>Usar o padrão da CLI ou digitar um ID de modelo</translation>
+    </message>
+    <message>
+        <source>CLI default model</source>
+        <translation>Modelo padrão da CLI</translation>
+    </message>
+    <message>
+        <source>Connect Account</source>
+        <translation>Conectar conta</translation>
+    </message>
+    <message>
+        <source>Topic for the agents to debate</source>
+        <translation>Tema para os agentes debaterem</translation>
+    </message>
+    <message>
+        <source>My agent&apos;s stance or role (optional, e.g. performance, security)</source>
+        <translation>Posição ou papel do meu agente (opcional, ex.: desempenho, segurança)</translation>
+    </message>
+    <message>
+        <source>Include current file (up to 6000 characters)</source>
+        <translation>Incluir arquivo atual (até 6000 caracteres)</translation>
+    </message>
+    <message>
+        <source>Rounds</source>
+        <translation>Rodadas</translation>
+    </message>
+    <message>
+        <source>Shared context</source>
+        <translation>Contexto compartilhado</translation>
+    </message>
+    <message>
+        <source>Start Debate</source>
+        <translation>Iniciar debate</translation>
+    </message>
+    <message>
+        <source>Join with My AI</source>
+        <translation>Participar com minha IA</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exportar…</translation>
+    </message>
+    <message>
+        <source>Apply to Code</source>
+        <translation>Aplicar ao código</translation>
+    </message>
+    <message>
+        <source>Connect 2–6 participants and enter a topic.</source>
+        <translation>Conecte de 2 a 6 participantes e digite um tema.</translation>
+    </message>
+    <message>
+        <source>Connect %1</source>
+        <translation>Conectar %1</translation>
+    </message>
+    <message>
+        <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+        <translation>%1 não está instalado. Instale a CLI oficial e conecte sua conta.</translation>
+    </message>
+    <message>
+        <source>Complete the provider&apos;s official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+        <translation>Conclua o login oficial abaixo. Um navegador pode abrir para escolher sua conta. O RYTE não coleta senhas nem tokens de sessão.</translation>
+    </message>
+    <message>
+        <source>Official Documentation</source>
+        <translation>Documentação oficial</translation>
+    </message>
+    <message>
+        <source>Install Official CLI</source>
+        <translation>Instalar CLI oficial</translation>
+    </message>
+    <message>
+        <source>Installing %1. Close this window when finished, then connect again.</source>
+        <translation>Instalando %1. Feche esta janela ao terminar e conecte novamente.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Sign-in finished. Start a new debate to use this account.</source>
+        <translation>Login concluído. Inicie um novo debate com esta conta.</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>Os recursos de IA estão desativados nas configurações.</translation>
+    </message>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>A solicitação CLI anterior ainda está sendo interrompida. Tente novamente em instantes.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>Escolha uma CLI instalada e um ID de modelo válido.</translation>
+    </message>
+    <message>
+        <source>The selected CLI is no longer installed.</source>
+        <translation>A CLI selecionada não está mais instalada.</translation>
+    </message>
+    <message>
+        <source>A participant’s AI request failed. Check its local CLI connection.</source>
+        <translation>A solicitação de IA de um participante falhou. Verifique a conexão CLI local dele.</translation>
+    </message>
+    <message>
+        <source>Export Debate</source>
+        <translation>Exportar debate</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown (*.md)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>Salvo em %1</translation>
+    </message>
+    <message>
+        <source>Could not save the file.</source>
+        <translation>Não foi possível salvar o arquivo.</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Aguardando</translation>
+    </message>
+    <message>
+        <source>Wait for a partner to join, then start the debate.</source>
+        <translation>Espere um parceiro entrar e depois inicie o debate.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to invite your AI.</source>
+        <translation>Aguardando o anfitrião convidar sua IA.</translation>
+    </message>
+    <message>
+        <source>Waiting for approval (%1/%2).</source>
+        <translation>Aguardando aprovação (%1/%2).</translation>
+    </message>
+    <message>
+        <source>%1’s AI is responding…</source>
+        <translation>A IA de %1 está respondendo…</translation>
+    </message>
+    <message>
+        <source>Debate complete.</source>
+        <translation>Debate concluído.</translation>
+    </message>
+    <message>
+        <source>A participant declined the debate.</source>
+        <translation>Um participante recusou o debate.</translation>
+    </message>
+    <message>
+        <source>A participant left the session.</source>
+        <translation>Um participante saiu da sessão.</translation>
+    </message>
+    <message>
+        <source>Debate timed out.</source>
+        <translation>O tempo limite do debate foi excedido.</translation>
+    </message>
+    <message>
+        <source>Debate disconnected.</source>
+        <translation>O debate foi desconectado.</translation>
+    </message>
+    <message>
+        <source>Response or history exceeded the debate size limit.</source>
+        <translation>A resposta ou o histórico excedeu o limite de tamanho do debate.</translation>
+    </message>
+    <message>
+        <source>Debate stopped.</source>
+        <translation>Debate interrompido.</translation>
+    </message>
+</context>
+<context>
     <name>CollabSession</name>
     <message>
         <source>Guest</source>
@@ -3895,6 +4105,117 @@ Duração: %6</translation>
     <message>
         <source>The host didn&apos;t let you in.</source>
         <translation>O anfitrião não permitiu sua entrada.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabSettingsDialog</name>
+    <message>
+        <source>Collaboration Settings</source>
+        <translation>Configurações de colaboração</translation>
+    </message>
+    <message>
+        <source>General Code</source>
+        <translation>Código geral</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>Host</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Junção</translation>
+    </message>
+    <message>
+        <source>Local Network (TCP)</source>
+        <translation>Rede local (TCP)</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>Escolher pasta…</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>Pasta do projeto</translation>
+    </message>
+    <message>
+        <source>Project Type</source>
+        <translation>Tipo de projeto</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Função</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Conexão</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>Seu nome</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Endereço</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Código</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Porta</translation>
+    </message>
+    <message>
+        <source>Hosts share the selected folder. Engine projects synchronize saved files; reserve scenes and binary assets before editing. TCP is unencrypted; use WebRTC or a VPN outside a trusted network.</source>
+        <translation>O anfitrião compartilha a pasta escolhida. Projetos de motor sincronizam arquivos salvos; reserve cenas e recursos binários antes de editar. TCP não é criptografado; use WebRTC ou VPN fora de uma rede confiável.</translation>
+    </message>
+    <message>
+        <source>Copy Invitation</source>
+        <translation>Copiar convite</translation>
+    </message>
+    <message>
+        <source>Leave Session</source>
+        <translation>Sair da sessão</translation>
+    </message>
+    <message>
+        <source>Project Sync</source>
+        <translation>Sincronização do projeto</translation>
+    </message>
+    <message>
+        <source>AI Debate</source>
+        <translation>Debate de IA</translation>
+    </message>
+    <message>
+        <source>Connect a session to use this tab.</source>
+        <translation>Conecte uma sessão para usar esta aba.</translation>
+    </message>
+    <message>
+        <source>Start Hosting</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <source>Address: %1
+Port: %2
+Code: %3</source>
+        <translation>Endereço: %1
+Porta: %2
+Código: %3</translation>
+    </message>
+    <message>
+        <source>Awaiting host approval</source>
+        <translation>Aguardando aprovação do anfitrião</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Conectando…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Pronto</translation>
     </message>
 </context>
 <context>
@@ -7806,6 +8127,53 @@ Macros: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Batch Rename</source>
+        <translation>Renomear em lote</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>sem mudança</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Localizar:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Substituir por:</translation>
+    </message>
+    <message>
+        <source>New extension:</source>
+        <translation>Nova extensão:</translation>
+    </message>
+    <message>
+        <source>Preview (old → new):</source>
+        <translation>Prévia (antigo → novo):</translation>
+    </message>
+    <message>
+        <source>The new name cannot contain a path separator.</source>
+        <translation>O novo nome não pode conter um separador de caminho.</translation>
+    </message>
+    <message>
+        <source>Cannot rename: %1 already exists.</source>
+        <translation>Não é possível renomear: %1 já existe.</translation>
+    </message>
+    <message>
+        <source>Nothing to rename.</source>
+        <translation>Nada para renomear.</translation>
+    </message>
+    <message>
+        <source>Could not rename: %1</source>
+        <translation>Não foi possível renomear: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>%n item(ns) renomeado(s)</numerusform>
+            <numerusform>%n item(ns) renomeado(s)</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Folders first, by name</source>
         <translation>Pastas primeiro, por nome</translation>
     </message>
@@ -7938,6 +8306,13 @@ Macros: %8</translation>
     <message>
         <source>Encoding to UTF-8</source>
         <translation>Codificação para UTF-8</translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>Renomear %n item(ns) em lote…</numerusform>
+            <numerusform>Renomear %n item(ns) em lote…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Add to .gitignore</source>
@@ -12264,16 +12639,8 @@ Ele fica neste computador, legível só pela sua conta; as partes antigas são a
         <translation>Iniciador do RYTE: configurações, temas, comandos, editores abertos, a web (Ctrl+Alt+Shift+T)</translation>
     </message>
     <message>
-        <source>Open the folder to share first.</source>
-        <translation>Abra primeiro a pasta a compartilhar.</translation>
-    </message>
-    <message>
         <source>A co-editing session is already running. Leave it first.</source>
         <translation>Já há uma sessão de coedição em andamento. Saia dela primeiro.</translation>
-    </message>
-    <message>
-        <source>Host a Co-editing Session</source>
-        <translation>Hospedar uma sessão de coedição</translation>
     </message>
     <message>
         <source>Your name</source>
@@ -12282,18 +12649,6 @@ Ele fica neste computador, legível só pela sua conta; as partes antigas são a
     <message>
         <source>Port</source>
         <translation>Porta</translation>
-    </message>
-    <message>
-        <source>Others on your network join with this computer&apos;s address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
-        <translation>Outras pessoas da sua rede entram com o endereço deste computador e o código da sessão, e você permite cada uma. Elas podem abrir e editar qualquer arquivo em %1 e ver seu cursor. A conexão não é criptografada: pela internet, use um túnel SSH ou uma VPN.</translation>
-    </message>
-    <message>
-        <source>Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts.</source>
-        <translation>Compartilhe esta pasta por uma conexão WebRTC criptografada. Troque convite e resposta; você aprova o acesso antes da edição.</translation>
-    </message>
-    <message>
-        <source>Start Hosting</source>
-        <translation>Iniciar</translation>
     </message>
     <message>
         <source>Could not start hosting: %1</source>
@@ -12316,52 +12671,28 @@ Ele fica neste computador, legível só pela sua conta; as partes antigas são a
         <translation>%1 saiu</translation>
     </message>
     <message>
-        <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
-        <translation>Entre na minha sessão de coedição do RYTE: endereço %1:%2, código %3</translation>
-    </message>
-    <message>
-        <source>Co-editing Session Started</source>
-        <translation>Sessão de coedição iniciada</translation>
-    </message>
-    <message>
-        <source>Address: %1
-Port: %2
-Code: %3</source>
-        <translation>Endereço: %1
-Porta: %2
-Código: %3</translation>
-    </message>
-    <message>
-        <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
-        <translation>Envie o endereço e o código para quem vai editar com você (Colaborar: Entrar em uma sessão…).</translation>
-    </message>
-    <message>
-        <source>Copy Invitation</source>
-        <translation>Copiar convite</translation>
-    </message>
-    <message>
         <source>Leave Session</source>
         <translation>Sair da sessão</translation>
-    </message>
-    <message>
-        <source>Join a Co-editing Session</source>
-        <translation>Entrar em uma sessão de coedição</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>Endereço</translation>
     </message>
     <message>
         <source>Code</source>
         <translation>Código</translation>
     </message>
     <message>
-        <source>Join</source>
-        <translation>Junção</translation>
+        <source>Choose a project folder and enter your name.</source>
+        <translation>Escolha uma pasta do projeto e informe seu nome.</translation>
     </message>
     <message>
-        <source>The address needs a port, like 192.168.0.12:%1</source>
-        <translation>O endereço precisa de uma porta, como 192.168.0.12:%1</translation>
+        <source>The folder does not match the selected project type.</source>
+        <translation>A pasta não corresponde ao tipo de projeto selecionado.</translation>
+    </message>
+    <message>
+        <source>Enter a valid host address, port and session code.</source>
+        <translation>Informe um endereço, porta e código de sessão válidos.</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>Não foi possível conectar o projeto: %1</translation>
     </message>
     <message>
         <source>Could not join: %1</source>
@@ -12373,6 +12704,10 @@ Código: %3</translation>
             <numerusform>Você entrou. %n arquivo aberto no anfitrião; Colaborar: Abrir um arquivo compartilhado… abre outros.</numerusform>
             <numerusform>Você entrou. %n arquivos abertos no anfitrião; Colaborar: Abrir um arquivo compartilhado… abre outros.</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Sincronização Unity: %1</translation>
     </message>
     <message>
         <source>Open a Shared File</source>
@@ -12497,6 +12832,10 @@ Código: %3</translation>
     <message>
         <source>Debugger</source>
         <translation>Depurador</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>Os recursos de IA estão desativados nas configurações.</translation>
     </message>
     <message>
         <source>Allow %1 to control this shared view and debugger? Stop sharing to revoke access.</source>
@@ -12929,6 +13268,10 @@ Código: %3</translation>
     <message>
         <source>Select All Occurrences</source>
         <translation>Selecionar todas as ocorrências</translation>
+    </message>
+    <message>
+        <source>Align Cursors</source>
+        <translation>Alinhar cursores</translation>
     </message>
     <message>
         <source>Fold</source>
@@ -13417,6 +13760,10 @@ Código: %3</translation>
     <message>
         <source>Developer Tools Guide</source>
         <translation>Guia de ferramentas de desenvolvimento</translation>
+    </message>
+    <message>
+        <source>Help: Keyboard Shortcuts &amp; Conflicts</source>
+        <translation>Ajuda: Atalhos de teclado e conflitos</translation>
     </message>
     <message>
         <source>Shell Command: Install &apos;ryte&apos; Command in PATH</source>
@@ -15113,10 +15460,6 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <translation>Selecionar codificação</translation>
     </message>
     <message>
-        <source>Show changed files</source>
-        <translation>Mostrar arquivos alterados</translation>
-    </message>
-    <message>
         <source>Auto-closing brackets and quotes: on (click to turn off)</source>
         <translation>Fechamento automático de parênteses e aspas: ligado (clique para desligar)</translation>
     </message>
@@ -16235,6 +16578,14 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <translation>Colaborar: Abrir visualização compartilhada</translation>
     </message>
     <message>
+        <source>Collaborate: Unity Project…</source>
+        <translation>Colaborar: Projeto Unity…</translation>
+    </message>
+    <message>
+        <source>Collaborate: AI Debate…</source>
+        <translation>Colaborar: Debate de IA…</translation>
+    </message>
+    <message>
         <source>Collaborate: Open a Shared File…</source>
         <translation>Colaborar: Abrir um arquivo compartilhado…</translation>
     </message>
@@ -17041,6 +17392,30 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
     <message>
         <source>VS Code Shortcuts</source>
         <translation>Atalhos do VS Code</translation>
+    </message>
+    <message>
+        <source># Keyboard shortcuts</source>
+        <translation># Atalhos de teclado</translation>
+    </message>
+    <message>
+        <source>Conflicts (%1)</source>
+        <translation>Conflitos (%1)</translation>
+    </message>
+    <message>
+        <source>These shortcuts trigger more than one command:</source>
+        <translation>Estes atalhos acionam mais de um comando:</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>Atalho</translation>
+    </message>
+    <message>
+        <source>No shortcut conflicts.</source>
+        <translation>Nenhum conflito de atalho.</translation>
+    </message>
+    <message>
+        <source>All shortcuts (%1)</source>
+        <translation>Todos os atalhos (%1)</translation>
     </message>
     <message>
         <source>settings.json is not valid JSON at line %1: %2. RYTE ignores the file until it is fixed.</source>
@@ -18638,6 +19013,10 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <translation>Engenharia reversa: descompilar JAR ou classe…</translation>
     </message>
     <message>
+        <source>Reverse: Memory Scanner</source>
+        <translation>Engenharia reversa: Scanner de memória</translation>
+    </message>
+    <message>
         <source>Reverse: Emulate from Here</source>
         <translation>Reversa: Emular a partir daqui</translation>
     </message>
@@ -19547,6 +19926,10 @@ Máx.: %4</translation>
         </translation>
     </message>
     <message>
+        <source>Switch branch — right-click for changed files</source>
+        <translation>Trocar de branch — clique direito para arquivos alterados</translation>
+    </message>
+    <message>
         <source>Go to the next problem</source>
         <translation>Ir para o próximo problema</translation>
     </message>
@@ -20400,6 +20783,22 @@ Máx.: %4</translation>
     <message>
         <source>Open a flow first</source>
         <translation>Abra um fluxo primeiro</translation>
+    </message>
+    <message>
+        <source>Dev Studio: New Shader</source>
+        <translation>Dev Studio: Novo shader</translation>
+    </message>
+    <message>
+        <source>Dev Studio: Open Shader…</source>
+        <translation>Dev Studio: abrir shader…</translation>
+    </message>
+    <message>
+        <source>Open Shader</source>
+        <translation>Abrir shader</translation>
+    </message>
+    <message>
+        <source>RYTE shader (*.ryshader)</source>
+        <translation>Shader do RYTE (*.ryshader)</translation>
     </message>
     <message>
         <source>Dev Studio: New Game Scene…</source>
@@ -21605,6 +22004,117 @@ Se o servidor pedir senha, entre uma vez em Remoto: Hosts SSH, SFTP e FTP… ›
     <message>
         <source>Full Screen</source>
         <translation>Tela cheia</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryScanner</name>
+    <message>
+        <source>value</source>
+        <translation>valor</translation>
+    </message>
+    <message>
+        <source>start address (hex)</source>
+        <translation>endereço inicial (hex)</translation>
+    </message>
+    <message>
+        <source>bytes</source>
+        <translation>bytes</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>igual a</translation>
+    </message>
+    <message>
+        <source>increased</source>
+        <translation>aumentou</translation>
+    </message>
+    <message>
+        <source>decreased</source>
+        <translation>diminuiu</translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation>alterado</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>sem mudança</translation>
+    </message>
+    <message>
+        <source>First Scan</source>
+        <translation>Primeiro escaneamento</translation>
+    </message>
+    <message>
+        <source>Next Scan</source>
+        <translation>Próximo escaneamento</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Redefinir</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Endereço</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Freeze</source>
+        <translation>Congelar</translation>
+    </message>
+    <message>
+        <source>Pause the program in the debugger, then scan.</source>
+        <translation>Pause o programa no depurador e então escaneie.</translation>
+    </message>
+    <message>
+        <source>No paused debug session — run a program with the debugger and stop it first.</source>
+        <translation>Nenhuma sessão de depuração pausada — execute um programa com o depurador e pare-o primeiro.</translation>
+    </message>
+    <message>
+        <source>Enter a start address in hex, e.g. 0x7ffeefbff000.</source>
+        <translation>Informe um endereço inicial em hexadecimal, p. ex. 0x7ffeefbff000.</translation>
+    </message>
+    <message>
+        <source>Enter a byte count between 1 and 1048576.</source>
+        <translation>Digite uma quantidade de bytes entre 1 e 1048576.</translation>
+    </message>
+    <message>
+        <source>Enter a valid value for the selected type.</source>
+        <translation>Digite um valor válido para o tipo selecionado.</translation>
+    </message>
+    <message>
+        <source>Reading memory…</source>
+        <translation>Lendo memória…</translation>
+    </message>
+    <message>
+        <source>Could not read that memory.</source>
+        <translation>Não foi possível ler essa memória.</translation>
+    </message>
+    <message>
+        <source>No paused debug session.</source>
+        <translation>Nenhuma sessão de depuração pausada.</translation>
+    </message>
+    <message>
+        <source>%1 result(s)%2</source>
+        <translation>%1 resultado(s)%2</translation>
+    </message>
+    <message>
+        <source> (showing first %1)</source>
+        <translation> (mostrando os primeiros %1)</translation>
+    </message>
+    <message>
+        <source>Set value</source>
+        <translation>Definir valor</translation>
+    </message>
+    <message>
+        <source>Write failed.</source>
+        <translation>Falha ao escrever.</translation>
+    </message>
+    <message>
+        <source>Memory Scanner</source>
+        <translation>Scanner de memória</translation>
     </message>
 </context>
 <context>
@@ -34319,6 +34829,73 @@ Adicionar coloca novos; Jogar experimenta.</translation>
     </message>
 </context>
 <context>
+    <name>ShaderEditor</name>
+    <message>
+        <source>OpenGL is unavailable on this system.</source>
+        <translation>O OpenGL não está disponível neste sistema.</translation>
+    </message>
+    <message>
+        <source>Shader Graph</source>
+        <translation>Grafo de shader</translation>
+    </message>
+    <message>
+        <source>Drag between ports to connect. Drag an input into empty space to disconnect. Delete removes selected nodes.</source>
+        <translation>Arraste entre portas para conectar. Arraste uma entrada para o espaço vazio para desconectar. Delete remove os nós selecionados.</translation>
+    </message>
+    <message>
+        <source>Copy GLSL</source>
+        <translation>Copiar GLSL</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exportar…</translation>
+    </message>
+    <message>
+        <source>Export shader</source>
+        <translation>Exportar shader</translation>
+    </message>
+    <message>
+        <source>GLSL fragment shader (*.frag *.glsl)</source>
+        <translation>Fragment shader GLSL (*.frag *.glsl)</translation>
+    </message>
+    <message>
+        <source>Could not save shader: %1</source>
+        <translation>Não foi possível salvar o shader: %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Refazer</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>Shader</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Cor</translation>
+    </message>
+    <message>
+        <source>Invalid shader file.</source>
+        <translation>Arquivo de shader inválido.</translation>
+    </message>
+    <message>
+        <source>Could not load shader: %1</source>
+        <translation>Não foi possível carregar o shader: %1</translation>
+    </message>
+</context>
+<context>
     <name>ShaderPreview</name>
     <message>
         <source>Shader %1</source>
@@ -36196,6 +36773,14 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
     <message>
         <source>Place sprites, add behaviours, press Play</source>
         <translation>Posicione sprites, adicione comportamentos e aperte Jogar</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>Shader</translation>
+    </message>
+    <message>
+        <source>Wire nodes into a live shader preview</source>
+        <translation>Conecte nós e visualize o shader ao vivo</translation>
     </message>
     <message>
         <source>Open Project Folder…</source>
@@ -38315,6 +38900,181 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
     <message>
         <source>%1 (missing)</source>
         <translation>%1 (ausente)</translation>
+    </message>
+</context>
+<context>
+    <name>UnityCollabDialog</name>
+    <message>
+        <source>Unity Collaboration</source>
+        <translation>Colaboração Unity</translation>
+    </message>
+    <message>
+        <source>Unreal Collaboration</source>
+        <translation>Colaboração com Unreal</translation>
+    </message>
+    <message>
+        <source>Godot Collaboration</source>
+        <translation>Colaboração no Godot</translation>
+    </message>
+    <message>
+        <source>Use the same Unity Editor version on both computers. Share Assets, Packages and ProjectSettings, including .meta files; generated folders stay local. Close Unity during the initial sync. Scenes use file reservations, not live object editing.</source>
+        <translation>Use a mesma versão do Unity Editor nos dois computadores. Compartilhe Assets, Packages, ProjectSettings e arquivos .meta; pastas geradas ficam locais. Feche o Unity na sincronização inicial. Cenas usam reservas de arquivos, não edição simultânea de objetos.</translation>
+    </message>
+    <message>
+        <source>Use the same Unreal Engine association on both computers. Share the .uproject file, Config, Content, Source, Plugins, Build and Shaders. Generated caches stay local. Close Unreal during initial sync; reserve maps and binary assets before editing.</source>
+        <translation>Use a mesma associação do Unreal Engine nos dois computadores. São compartilhados .uproject, Config, Content, Source, Plugins, Build e Shaders. Os caches gerados ficam locais. Feche o Unreal na sincronização inicial; reserve mapas e recursos binários antes de editar.</translation>
+    </message>
+    <message>
+        <source>Use the same Godot version on both computers. Shares project.godot, scenes, scripts and resources with their .import sidecars; the .godot cache stays local. Scenes use file reservations, not live object editing.</source>
+        <translation>Use a mesma versão do Godot nos dois computadores. Compartilha project.godot, cenas, scripts e recursos com seus arquivos .import; o cache .godot permanece local. As cenas usam reservas de arquivo, não edição de objetos ao vivo.</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>Escolher pasta…</translation>
+    </message>
+    <message>
+        <source>Connect Project</source>
+        <translation>Conectar projeto</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>Pasta do projeto</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>Não foi possível conectar o projeto: %1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>Reserva</translation>
+    </message>
+    <message>
+        <source>Synchronize</source>
+        <translation>Sincronizar</translation>
+    </message>
+    <message>
+        <source>Publish Selected</source>
+        <translation>Publicar seleção</translation>
+    </message>
+    <message>
+        <source>Use Host Copy</source>
+        <translation>Usar cópia do anfitrião</translation>
+    </message>
+    <message>
+        <source>Keep Local Copy</source>
+        <translation>Manter cópia local</translation>
+    </message>
+    <message>
+        <source>Reserve</source>
+        <translation>Reservar</translation>
+    </message>
+    <message>
+        <source>Release Reservation</source>
+        <translation>Liberar reserva</translation>
+    </message>
+    <message>
+        <source>Open Local Folder</source>
+        <translation>Abrir pasta local</translation>
+    </message>
+    <message>
+        <source>Stop Sync</source>
+        <translation>Parar sincronização</translation>
+    </message>
+    <message>
+        <source>Shared by host</source>
+        <translation>Compartilhado pelo anfitrião</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>Conflito</translation>
+    </message>
+    <message>
+        <source>In sync</source>
+        <translation>Sincronizado</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Alteradas</translation>
+    </message>
+    <message>
+        <source>Connect a Unity project to this collaboration session. Guests choose an empty folder or an existing copy.</source>
+        <translation>Conecte um projeto Unity a esta sessão. Convidados escolhem uma pasta vazia ou uma cópia existente.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unity project…</source>
+        <translation>Sincronizando projeto Unity…</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to connect a Unity project.</source>
+        <translation>Aguardando o anfitrião conectar um projeto Unity.</translation>
+    </message>
+    <message>
+        <source>Click Synchronize to download the host project into this folder.</source>
+        <translation>Clique em Sincronizar para baixar o projeto do anfitrião nesta pasta.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unity Editor version.</source>
+        <translation>Os dois computadores devem usar a mesma versão do Unity Editor.</translation>
+    </message>
+    <message>
+        <source>Unity %1 · Ready. Host saves are shared; guests publish selected changes.</source>
+        <translation>Unity %1 · Pronto. O anfitrião compartilha o que salva; convidados publicam as alterações selecionadas.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. C# files can use live co-editing.</source>
+        <translation>Reserve este recurso antes de publicar. Arquivos C# permitem edição colaborativa em tempo real.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset, then choose which copy to keep. Recovery copies stay in .ryte-unity/recovery.</source>
+        <translation>As alterações locais e do anfitrião se sobrepõem. Reserve o recurso e escolha a cópia a manter. As cópias de recuperação ficam em .ryte-unity/recovery.</translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Sincronização Unity: %1</translation>
+    </message>
+    <message>
+        <source>Connect an Unreal project or an empty destination folder.</source>
+        <translation>Conecte um projeto Unreal ou uma pasta de destino vazia.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unreal project…</source>
+        <translation>Sincronizando projeto Unreal…</translation>
+    </message>
+    <message>
+        <source>Unreal %1 · Ready. Publish selected changes after saving.</source>
+        <translation>Unreal %1 · Pronto. Publique as alterações selecionadas após salvar.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unreal Engine association.</source>
+        <translation>Os dois computadores devem usar a mesma associação do Unreal Engine.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host project.</source>
+        <translation>Aguardando o projeto do anfitrião.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. Source files support live co-editing.</source>
+        <translation>Reserve este recurso antes de publicar. Arquivos-fonte permitem coedição em tempo real.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset and choose which copy to keep. Recovery: .ryte-unreal/recovery.</source>
+        <translation>As alterações locais e do anfitrião se sobrepõem. Reserve o recurso e escolha a cópia a manter. Recuperação: .ryte-unreal/recovery.</translation>
+    </message>
+    <message>
+        <source>Project sync: %1</source>
+        <translation>Sincronização do projeto: %1</translation>
+    </message>
+    <message>
+        <source>Project types differ. Leave and select the same engine as the host.</source>
+        <translation>Os tipos de projeto diferem. Saia e escolha o mesmo motor do anfitrião.</translation>
     </message>
 </context>
 <context>

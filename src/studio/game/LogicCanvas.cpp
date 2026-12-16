@@ -24,7 +24,7 @@ void LogicCanvas::setGraph(const QJsonObject &graph)
 	for(int i=0;i<nodes.size();++i) {
 		const auto n=nodes[i].toObject(); const QString id=n.value("id").toString(),type=n.value("type").toString();
 		const QPointF pos(n.value("x").toDouble(30+(i%3)*230),n.value("y").toDouble(30+(i/3)*125)); positions[id]=pos;
-		auto *box=scene()->addRect(QRectF(0,0,190,85),QPen(theme.color("border")),theme.color("inputBackground"));
+		auto *box=scene()->addRect(QRectF(0,0,190,85),QPen(theme.color("border")),theme.color("surfaceAlt"));
 		box->setPos(pos); box->setData(0,id); box->setFlag(QGraphicsItem::ItemIsSelectable); box->setFlag(QGraphicsItem::ItemIsMovable);
 		QString label=type==QLatin1String("event")?n.value("when").toString():type==QLatin1String("condition")?n.value("if").toString():n.value("do").toObject().value("action").toString();
 		if(type==QLatin1String("event"))label=SceneParts::triggerText(label);

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.28.0
+	VERSION 0.29.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -24,7 +24,7 @@ option(RYTE_JAVA_DECOMPILERS "Download CFR (MIT) and Vineflower (Apache 2.0) for
 option(RYTE_DECOMPILER "Fetch Ghidra's decompiler (Apache 2.0, via ghidra-native) and build ryte-decompile for F5" ON)
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
-find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml LinguistTools)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml OpenGLWidgets LinguistTools)
 # JavaScript for Dev Studio games and apps (QJSEngine). Part of every Qt install with Qt Quick.
 find_package(Qt6 6.7 QUIET COMPONENTS Qml)
 # Audio/video editors use Qt Multimedia. Deploy Qt's FFmpeg plugin when available;
@@ -201,7 +201,7 @@ target_compile_definitions(ryte PRIVATE
 	QT_NO_KEYWORDS_DEPRECATED)
 
 target_link_libraries(ryte PRIVATE
-	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent Qt6::Xml
+	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent Qt6::Xml Qt6::OpenGLWidgets
 	ryte_ksyntaxhighlighting ryte_completion)
 if(TARGET Qt6::Qml)
 	target_link_libraries(ryte PRIVATE Qt6::Qml)
@@ -757,6 +757,7 @@ endif()
 # Screen Recording and Accessibility permission (the AI plays programs, AgentDisplay) across rebuilds.
 if(APPLE)
 	add_custom_command(TARGET ryte POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_BUNDLE_DIR:ryte> -P ${CMAKE_CURRENT_SOURCE_DIR}/scripts/sign-macos-helpers.cmake
 		COMMAND codesign --force --sign - --identifier io.github.korscripterdev.ryte "-r=designated => identifier \"io.github.korscripterdev.ryte\"" $<TARGET_BUNDLE_DIR:ryte>
 		VERBATIM)
 endif()

@@ -678,6 +678,54 @@ void MainWindow::showVsCodeKeyDifferences()
 	addTab(tab);
 }
 
+void MainWindow::showShortcutCheatSheet()
+{
+	QMap<QString, QStringList> byKey;    // application shortcut -> commands sharing it (for conflicts)
+	QMap<QString, QString> cheatSheet;   // command name -> shortcut(s), sorted by name
+	for (QAction *a : std::as_const(m_commands)) {
+		if (a->property("commandId").toString().isEmpty())
+			continue;
+		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const QList<QKeySequence> appKeys = Keybindings::effectiveKeys(a);
+		for (const QKeySequence &k : appKeys)
+			byKey[Keybindings::displayText(k)] << name;
+		QList<QKeySequence> all = appKeys;
+		all += a->property("editorKeys").value<QList<QKeySequence>>();
+		if (all.isEmpty())
+			continue;
+		QStringList shown;
+		for (const QKeySequence &k : all)
+			shown << Keybindings::displayText(k);
+		cheatSheet.insert(name, shown.join(QStringLiteral(", ")));
+	}
+
+	QString text = tr("# Keyboard shortcuts") + QStringLiteral("\n\n");
+	int conflicts = 0;
+	QString conflictRows;
+	for (auto it = byKey.cbegin(); it != byKey.cend(); ++it) {
+		if (it.value().size() < 2)
+			continue;
+		++conflicts;
+		conflictRows += QStringLiteral("| `%1` | %2 |\n").arg(it.key(), it.value().join(QStringLiteral(", ")));
+	}
+	if (conflicts > 0) {
+		text += QStringLiteral("## ⚠ %1\n\n").arg(tr("Conflicts (%1)").arg(conflicts));
+		text += tr("These shortcuts trigger more than one command:") + QStringLiteral("\n\n");
+		text += QStringLiteral("| %1 | %2 |\n| --- | --- |\n").arg(tr("Shortcut"), tr("Commands")) + conflictRows + QStringLiteral("\n");
+	} else {
+		text += QStringLiteral("## ✓ %1\n\n").arg(tr("No shortcut conflicts."));
+	}
+
+	text += QStringLiteral("## %1\n\n").arg(tr("All shortcuts (%1)").arg(cheatSheet.size()));
+	text += QStringLiteral("| %1 | %2 |\n| --- | --- |\n").arg(tr("Command"), tr("Shortcut"));
+	for (auto it = cheatSheet.cbegin(); it != cheatSheet.cend(); ++it)
+		text += QStringLiteral("| %1 | `%2` |\n").arg(it.key(), it.value());
+
+	auto *tab = new CodeEditorTab(tr("Keyboard Shortcuts"), text, QStringLiteral("markdown"), m_activeGroup);
+	wireCodeTab(tab);
+	addTab(tab);
+}
+
 // ---------------------------------------------------------------------------
 // Check Settings, reset, backups
 // ---------------------------------------------------------------------------

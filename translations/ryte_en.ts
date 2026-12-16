@@ -22,23 +22,23 @@
     <name>AgentScreenView</name>
     <message numerus="yes">
         <source>The AI is testing %1 · %n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>The AI is testing %1 · %n step</numerusform>
+            <numerusform>The AI is testing %1 · %n steps</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>The AI is using its own RYTE · %n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>The AI is using its own RYTE · %n step</numerusform>
+            <numerusform>The AI is using its own RYTE · %n steps</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>The AI is using its own RYTE in %1 · %n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>The AI is using its own RYTE in %1 · %n step</numerusform>
+            <numerusform>The AI is using its own RYTE in %1 · %n steps</numerusform>
         </translation>
     </message>
 </context>
@@ -563,6 +563,13 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>Renamed %n item(s)</numerusform>
+            <numerusform>Renamed %n item(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Move %n item(s) to the trash?</source>
         <translation>
             <numerusform>Move %n item to the trash?</numerusform>
@@ -574,6 +581,13 @@
         <translation>
             <numerusform>Convert %n File</numerusform>
             <numerusform>Convert %n Files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>Batch Rename %n Item(s)…</numerusform>
+            <numerusform>Batch Rename %n Item(s)…</numerusform>
         </translation>
     </message>
     <message numerus="yes">

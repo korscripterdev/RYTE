@@ -3150,6 +3150,10 @@ DC 오프셋: %4 %
         <translation>빠른 수정…	Ctrl+.</translation>
     </message>
     <message>
+        <source>Debate with AI</source>
+        <translation>AI로 토론하기</translation>
+    </message>
+    <message>
         <source>Cut</source>
         <translation>잘라내기</translation>
     </message>
@@ -3843,6 +3847,212 @@ DC 오프셋: %4 %
     </message>
 </context>
 <context>
+    <name>CollabCliAgent</name>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>이전 CLI 요청을 종료하는 중입니다. 잠시 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>설치된 CLI와 올바른 모델 ID를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Could not create the CLI debate workspace.</source>
+        <translation>CLI 토론용 임시 작업 폴더를 만들지 못했습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabDebateDialog</name>
+    <message>
+        <source>AI Debate</source>
+        <translation>AI 토론</translation>
+    </message>
+    <message>
+        <source>Each participant uses their own signed-in CLI account. Joining starts your selected CLI locally; login credentials are never shared.</source>
+        <translation>각 참여자가 자신의 CLI에 로그인된 계정을 사용합니다. 참가하면 선택한 CLI를 내 컴퓨터에서 실행하며 로그인 정보는 공유하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>My CLI agent</source>
+        <translation>내 CLI 에이전트</translation>
+    </message>
+    <message>
+        <source>Use CLI default, or type a model ID</source>
+        <translation>기본 모델을 사용하거나 모델 ID 입력</translation>
+    </message>
+    <message>
+        <source>CLI default model</source>
+        <translation>CLI 기본 모델</translation>
+    </message>
+    <message>
+        <source>Connect Account</source>
+        <translation>계정 연결</translation>
+    </message>
+    <message>
+        <source>Topic for the agents to debate</source>
+        <translation>에이전트가 토론할 주제</translation>
+    </message>
+    <message>
+        <source>My agent&apos;s stance or role (optional, e.g. performance, security)</source>
+        <translation>내 에이전트의 입장이나 역할 (선택, 예: 성능, 보안)</translation>
+    </message>
+    <message>
+        <source>Include current file (up to 6000 characters)</source>
+        <translation>현재 파일 포함 (최대 6000자)</translation>
+    </message>
+    <message>
+        <source>Rounds</source>
+        <translation>라운드</translation>
+    </message>
+    <message>
+        <source>Shared context</source>
+        <translation>공유할 내용</translation>
+    </message>
+    <message>
+        <source>Start Debate</source>
+        <translation>토론 시작</translation>
+    </message>
+    <message>
+        <source>Join with My AI</source>
+        <translation>내 AI로 참가</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>중지</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>내보내기…</translation>
+    </message>
+    <message>
+        <source>Apply to Code</source>
+        <translation>코드에 반영</translation>
+    </message>
+    <message>
+        <source>Connect 2–6 participants and enter a topic.</source>
+        <translation>참여자 2–6명을 연결하고 주제를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Connect %1</source>
+        <translation>%1 계정 연결</translation>
+    </message>
+    <message>
+        <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+        <translation>%1이(가) 설치되어 있지 않습니다. 공식 CLI를 설치한 뒤 계정을 연결하세요.</translation>
+    </message>
+    <message>
+        <source>Complete the provider&apos;s official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+        <translation>아래 공식 로그인 절차를 진행하세요. 계정 선택을 위한 브라우저가 열릴 수 있습니다. RYTE는 비밀번호나 세션 토큰을 수집하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Official Documentation</source>
+        <translation>공식 문서</translation>
+    </message>
+    <message>
+        <source>Install Official CLI</source>
+        <translation>공식 CLI 설치</translation>
+    </message>
+    <message>
+        <source>Installing %1. Close this window when finished, then connect again.</source>
+        <translation>%1 설치 중입니다. 완료되면 이 창을 닫고 계정 연결을 다시 누르세요.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>완료</translation>
+    </message>
+    <message>
+        <source>Sign-in finished. Start a new debate to use this account.</source>
+        <translation>로그인을 마쳤습니다. 이 계정으로 새 토론을 시작하세요.</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>설정에서 AI 기능이 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>이전 CLI 요청을 종료하는 중입니다. 잠시 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>설치된 CLI와 올바른 모델 ID를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>The selected CLI is no longer installed.</source>
+        <translation>선택한 CLI를 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A participant’s AI request failed. Check its local CLI connection.</source>
+        <translation>참여자의 AI 요청이 실패했습니다. 해당 컴퓨터의 CLI 연결을 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Export Debate</source>
+        <translation>토론 내보내기</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown (*.md)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>%1에 저장했습니다</translation>
+    </message>
+    <message>
+        <source>Could not save the file.</source>
+        <translation>파일을 저장하지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>거절</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>대기 중</translation>
+    </message>
+    <message>
+        <source>Wait for a partner to join, then start the debate.</source>
+        <translation>상대가 참여할 때까지 기다린 후 토론을 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to invite your AI.</source>
+        <translation>호스트가 내 AI를 초대하기를 기다리는 중입니다.</translation>
+    </message>
+    <message>
+        <source>Waiting for approval (%1/%2).</source>
+        <translation>참가 승인 대기 중 (%1/%2).</translation>
+    </message>
+    <message>
+        <source>%1’s AI is responding…</source>
+        <translation>%1의 AI가 응답 중…</translation>
+    </message>
+    <message>
+        <source>Debate complete.</source>
+        <translation>토론이 완료되었습니다.</translation>
+    </message>
+    <message>
+        <source>A participant declined the debate.</source>
+        <translation>참여자가 토론 참가를 거절했습니다.</translation>
+    </message>
+    <message>
+        <source>A participant left the session.</source>
+        <translation>참여자가 세션을 나갔습니다.</translation>
+    </message>
+    <message>
+        <source>Debate timed out.</source>
+        <translation>토론 대기 시간이 초과되었습니다.</translation>
+    </message>
+    <message>
+        <source>Debate disconnected.</source>
+        <translation>토론 연결이 끊겼습니다.</translation>
+    </message>
+    <message>
+        <source>Response or history exceeded the debate size limit.</source>
+        <translation>응답이나 대화 기록이 토론 크기 제한을 초과했습니다.</translation>
+    </message>
+    <message>
+        <source>Debate stopped.</source>
+        <translation>토론을 중지했습니다.</translation>
+    </message>
+</context>
+<context>
     <name>CollabSession</name>
     <message>
         <source>Guest</source>
@@ -3863,6 +4073,117 @@ DC 오프셋: %4 %
     <message>
         <source>The host didn&apos;t let you in.</source>
         <translation>호스트가 참여를 거절했습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>CollabSettingsDialog</name>
+    <message>
+        <source>Collaboration Settings</source>
+        <translation>공동작업 설정</translation>
+    </message>
+    <message>
+        <source>General Code</source>
+        <translation>일반 코드</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>호스트</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>조인</translation>
+    </message>
+    <message>
+        <source>Local Network (TCP)</source>
+        <translation>로컬 네트워크 (TCP)</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>폴더 선택…</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>프로젝트 폴더</translation>
+    </message>
+    <message>
+        <source>Project Type</source>
+        <translation>프로젝트 종류</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>역할</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>내 이름</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>코드</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>포트</translation>
+    </message>
+    <message>
+        <source>Hosts share the selected folder. Engine projects synchronize saved files; reserve scenes and binary assets before editing. TCP is unencrypted; use WebRTC or a VPN outside a trusted network.</source>
+        <translation>호스트는 선택한 폴더를 공유합니다. 엔진 프로젝트는 저장된 파일을 동기화합니다. 씬과 바이너리 에셋은 편집 전에 예약하세요. TCP는 암호화되지 않으므로 신뢰할 수 없는 네트워크에서는 WebRTC나 VPN을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Copy Invitation</source>
+        <translation>초대 문구 복사</translation>
+    </message>
+    <message>
+        <source>Leave Session</source>
+        <translation>세션 나가기</translation>
+    </message>
+    <message>
+        <source>Project Sync</source>
+        <translation>프로젝트 동기화</translation>
+    </message>
+    <message>
+        <source>AI Debate</source>
+        <translation>AI 토론</translation>
+    </message>
+    <message>
+        <source>Connect a session to use this tab.</source>
+        <translation>세션에 연결하면 이 탭을 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Start Hosting</source>
+        <translation>세션 열기</translation>
+    </message>
+    <message>
+        <source>Address: %1
+Port: %2
+Code: %3</source>
+        <translation>주소: %1
+포트: %2
+코드: %3</translation>
+    </message>
+    <message>
+        <source>Awaiting host approval</source>
+        <translation>호스트 승인 대기 중</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>연결됨</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>연결하는 중…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>준비</translation>
     </message>
 </context>
 <context>
@@ -7736,6 +8057,52 @@ Macros: %8</source>
         </translation>
     </message>
     <message>
+        <source>Batch Rename</source>
+        <translation>일괄 이름 변경</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>안 변함</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>찾기:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>바꿀 내용:</translation>
+    </message>
+    <message>
+        <source>New extension:</source>
+        <translation>새 확장자:</translation>
+    </message>
+    <message>
+        <source>Preview (old → new):</source>
+        <translation>미리보기 (이전 → 새 이름):</translation>
+    </message>
+    <message>
+        <source>The new name cannot contain a path separator.</source>
+        <translation>새 이름에는 경로 구분자를 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Cannot rename: %1 already exists.</source>
+        <translation>이름을 바꿀 수 없음: %1 이(가) 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Nothing to rename.</source>
+        <translation>이름을 바꿀 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Could not rename: %1</source>
+        <translation>이름을 바꾸지 못함: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>%n개 항목 이름 변경됨</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Folders first, by name</source>
         <translation>폴더 먼저, 이름순</translation>
     </message>
@@ -7866,6 +8233,12 @@ Macros: %8</source>
     <message>
         <source>Encoding to UTF-8</source>
         <translation>인코딩을 UTF-8로</translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>%n개 항목 일괄 이름 변경…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Add to .gitignore</source>
@@ -12152,16 +12525,8 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>RYTE 런처: 설정, 테마, 명령, 열린 편집기, 웹 (Ctrl+Alt+Shift+T)</translation>
     </message>
     <message>
-        <source>Open the folder to share first.</source>
-        <translation>공유할 폴더를 먼저 여세요.</translation>
-    </message>
-    <message>
         <source>A co-editing session is already running. Leave it first.</source>
         <translation>공동 편집 세션이 이미 실행 중입니다. 먼저 나가세요.</translation>
-    </message>
-    <message>
-        <source>Host a Co-editing Session</source>
-        <translation>공동 편집 세션 열기</translation>
     </message>
     <message>
         <source>Your name</source>
@@ -12170,18 +12535,6 @@ It stays on this computer, readable only by your account; older parts are archiv
     <message>
         <source>Port</source>
         <translation>포트</translation>
-    </message>
-    <message>
-        <source>Others on your network join with this computer&apos;s address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
-        <translation>같은 네트워크의 사람들이 이 컴퓨터의 주소와 세션 코드로 참여하고, 한 명씩 들여보낼지 정합니다. 참여한 사람은 %1 안의 모든 파일을 열고 편집할 수 있고 내 커서도 봅니다. 연결은 암호화되지 않으니 인터넷을 거칠 때는 SSH 터널이나 VPN을 쓰세요.</translation>
-    </message>
-    <message>
-        <source>Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts.</source>
-        <translation>암호화된 WebRTC 연결로 이 폴더를 공유합니다. 상대와 초대·응답을 주고받고 편집 전에 접근을 승인합니다.</translation>
-    </message>
-    <message>
-        <source>Start Hosting</source>
-        <translation>세션 열기</translation>
     </message>
     <message>
         <source>Could not start hosting: %1</source>
@@ -12204,52 +12557,28 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>%1 님이 나갔습니다</translation>
     </message>
     <message>
-        <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
-        <translation>RYTE 공동 편집 세션에 참여하세요: 주소 %1:%2, 코드 %3</translation>
-    </message>
-    <message>
-        <source>Co-editing Session Started</source>
-        <translation>공동 편집 세션 시작됨</translation>
-    </message>
-    <message>
-        <source>Address: %1
-Port: %2
-Code: %3</source>
-        <translation>주소: %1
-포트: %2
-코드: %3</translation>
-    </message>
-    <message>
-        <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
-        <translation>함께 편집할 사람에게 주소와 코드를 보내세요 (공동 편집: 세션 참여…).</translation>
-    </message>
-    <message>
-        <source>Copy Invitation</source>
-        <translation>초대 문구 복사</translation>
-    </message>
-    <message>
         <source>Leave Session</source>
         <translation>세션 나가기</translation>
-    </message>
-    <message>
-        <source>Join a Co-editing Session</source>
-        <translation>공동 편집 세션 참여</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>주소</translation>
     </message>
     <message>
         <source>Code</source>
         <translation>코드</translation>
     </message>
     <message>
-        <source>Join</source>
-        <translation>조인</translation>
+        <source>Choose a project folder and enter your name.</source>
+        <translation>프로젝트 폴더를 선택하고 이름을 입력하세요.</translation>
     </message>
     <message>
-        <source>The address needs a port, like 192.168.0.12:%1</source>
-        <translation>주소에 포트가 필요합니다. 예: 192.168.0.12:%1</translation>
+        <source>The folder does not match the selected project type.</source>
+        <translation>선택한 프로젝트 종류와 폴더가 맞지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Enter a valid host address, port and session code.</source>
+        <translation>올바른 호스트 주소, 포트와 세션 코드를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>프로젝트를 연결하지 못했습니다: %1</translation>
     </message>
     <message>
         <source>Could not join: %1</source>
@@ -12260,6 +12589,10 @@ Code: %3</source>
         <translation>
             <numerusform>참여했습니다. 호스트에서 파일 %n개가 열려 있습니다. 다른 파일은 공동 편집: 공유 파일 열기…로 엽니다.</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity 동기화: %1</translation>
     </message>
     <message>
         <source>Open a Shared File</source>
@@ -12384,6 +12717,10 @@ Code: %3</source>
     <message>
         <source>Debugger</source>
         <translation>디버거</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>설정에서 AI 기능이 꺼져 있습니다.</translation>
     </message>
     <message>
         <source>Allow %1 to control this shared view and debugger? Stop sharing to revoke access.</source>
@@ -12816,6 +13153,10 @@ Code: %3</source>
     <message>
         <source>Select All Occurrences</source>
         <translation>모든 항목 선택</translation>
+    </message>
+    <message>
+        <source>Align Cursors</source>
+        <translation>커서 정렬</translation>
     </message>
     <message>
         <source>Fold</source>
@@ -13300,6 +13641,10 @@ Code: %3</source>
     <message>
         <source>Java: Show Dependency Tree</source>
         <translation>Java: 의존성 트리 보기</translation>
+    </message>
+    <message>
+        <source>Help: Keyboard Shortcuts &amp; Conflicts</source>
+        <translation>도움말: 키보드 단축키 및 충돌</translation>
     </message>
     <message>
         <source>Shell Command: Install &apos;ryte&apos; Command in PATH</source>
@@ -14978,10 +15323,6 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>인코딩 선택</translation>
     </message>
     <message>
-        <source>Show changed files</source>
-        <translation>변경된 파일 보기</translation>
-    </message>
-    <message>
         <source>Auto-closing brackets and quotes: on (click to turn off)</source>
         <translation>괄호·따옴표 자동 닫기: 켜짐(누르면 꺼짐)</translation>
     </message>
@@ -16070,6 +16411,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>공동 편집: 공유 화면 열기</translation>
     </message>
     <message>
+        <source>Collaborate: Unity Project…</source>
+        <translation>공동작업: Unity 프로젝트…</translation>
+    </message>
+    <message>
+        <source>Collaborate: AI Debate…</source>
+        <translation>공동작업: AI 토론…</translation>
+    </message>
+    <message>
         <source>Collaborate: Open a Shared File…</source>
         <translation>공동 편집: 공유 파일 열기…</translation>
     </message>
@@ -16872,6 +17221,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
     <message>
         <source>VS Code Shortcuts</source>
         <translation>VS Code 단축키</translation>
+    </message>
+    <message>
+        <source># Keyboard shortcuts</source>
+        <translation># 키보드 단축키</translation>
+    </message>
+    <message>
+        <source>Conflicts (%1)</source>
+        <translation>충돌 (%1)</translation>
+    </message>
+    <message>
+        <source>These shortcuts trigger more than one command:</source>
+        <translation>다음 단축키는 둘 이상의 명령을 실행합니다:</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>단축키</translation>
+    </message>
+    <message>
+        <source>No shortcut conflicts.</source>
+        <translation>단축키 충돌 없음.</translation>
+    </message>
+    <message>
+        <source>All shortcuts (%1)</source>
+        <translation>전체 단축키 (%1)</translation>
     </message>
     <message>
         <source>settings.json is not valid JSON at line %1: %2. RYTE ignores the file until it is fixed.</source>
@@ -18452,6 +18825,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>리버싱: JAR 또는 클래스 디컴파일…</translation>
     </message>
     <message>
+        <source>Reverse: Memory Scanner</source>
+        <translation>리버싱: 메모리 스캐너</translation>
+    </message>
+    <message>
         <source>Reverse: Emulate from Here</source>
         <translation>리버스: 여기서부터 에뮬레이션</translation>
     </message>
@@ -19354,6 +19731,10 @@ Max: %4</source>
         </translation>
     </message>
     <message>
+        <source>Switch branch — right-click for changed files</source>
+        <translation>브랜치 전환 — 오른쪽 클릭 시 변경 파일</translation>
+    </message>
+    <message>
         <source>Go to the next problem</source>
         <translation>다음 문제로 이동</translation>
     </message>
@@ -20190,6 +20571,22 @@ Max: %4</source>
     <message>
         <source>Open a flow first</source>
         <translation>먼저 흐름을 여세요</translation>
+    </message>
+    <message>
+        <source>Dev Studio: New Shader</source>
+        <translation>Dev Studio: 새 셰이더</translation>
+    </message>
+    <message>
+        <source>Dev Studio: Open Shader…</source>
+        <translation>Dev Studio: 셰이더 열기…</translation>
+    </message>
+    <message>
+        <source>Open Shader</source>
+        <translation>셰이더 열기</translation>
+    </message>
+    <message>
+        <source>RYTE shader (*.ryshader)</source>
+        <translation>RYTE 셰이더 (*.ryshader)</translation>
     </message>
     <message>
         <source>Dev Studio: New Game Scene…</source>
@@ -21428,6 +21825,117 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
     <message>
         <source>Full Screen</source>
         <translation>전체 화면</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryScanner</name>
+    <message>
+        <source>value</source>
+        <translation>값</translation>
+    </message>
+    <message>
+        <source>start address (hex)</source>
+        <translation>시작 주소(16진)</translation>
+    </message>
+    <message>
+        <source>bytes</source>
+        <translation>바이트</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>같음</translation>
+    </message>
+    <message>
+        <source>increased</source>
+        <translation>증가</translation>
+    </message>
+    <message>
+        <source>decreased</source>
+        <translation>감소</translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation>변경됨</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>안 변함</translation>
+    </message>
+    <message>
+        <source>First Scan</source>
+        <translation>첫 스캔</translation>
+    </message>
+    <message>
+        <source>Next Scan</source>
+        <translation>다음 스캔</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>초기화</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>값</translation>
+    </message>
+    <message>
+        <source>Freeze</source>
+        <translation>고정</translation>
+    </message>
+    <message>
+        <source>Pause the program in the debugger, then scan.</source>
+        <translation>디버거에서 프로그램을 멈춘 뒤 스캔하세요.</translation>
+    </message>
+    <message>
+        <source>No paused debug session — run a program with the debugger and stop it first.</source>
+        <translation>멈춘 디버그 세션이 없습니다 — 먼저 디버거로 프로그램을 실행하고 멈추세요.</translation>
+    </message>
+    <message>
+        <source>Enter a start address in hex, e.g. 0x7ffeefbff000.</source>
+        <translation>시작 주소를 16진수로 입력하세요. 예: 0x7ffeefbff000.</translation>
+    </message>
+    <message>
+        <source>Enter a byte count between 1 and 1048576.</source>
+        <translation>바이트 수를 1에서 1048576 사이로 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Enter a valid value for the selected type.</source>
+        <translation>선택한 타입에 맞는 올바른 값을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Reading memory…</source>
+        <translation>메모리 읽는 중…</translation>
+    </message>
+    <message>
+        <source>Could not read that memory.</source>
+        <translation>그 메모리를 읽지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>No paused debug session.</source>
+        <translation>멈춘 디버그 세션이 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 result(s)%2</source>
+        <translation>결과 %1개%2</translation>
+    </message>
+    <message>
+        <source> (showing first %1)</source>
+        <translation> (처음 %1개 표시)</translation>
+    </message>
+    <message>
+        <source>Set value</source>
+        <translation>값 설정</translation>
+    </message>
+    <message>
+        <source>Write failed.</source>
+        <translation>쓰기 실패.</translation>
+    </message>
+    <message>
+        <source>Memory Scanner</source>
+        <translation>메모리 스캐너</translation>
     </message>
 </context>
 <context>
@@ -34099,6 +34607,73 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>ShaderEditor</name>
+    <message>
+        <source>OpenGL is unavailable on this system.</source>
+        <translation>이 시스템에서 OpenGL을 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Shader Graph</source>
+        <translation>셰이더 그래프</translation>
+    </message>
+    <message>
+        <source>Drag between ports to connect. Drag an input into empty space to disconnect. Delete removes selected nodes.</source>
+        <translation>포트 사이를 드래그해 연결하세요. 입력 포트를 빈 공간으로 드래그하면 연결이 해제됩니다. Delete로 선택한 노드를 삭제합니다.</translation>
+    </message>
+    <message>
+        <source>Copy GLSL</source>
+        <translation>GLSL 복사</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>내보내기…</translation>
+    </message>
+    <message>
+        <source>Export shader</source>
+        <translation>셰이더 내보내기</translation>
+    </message>
+    <message>
+        <source>GLSL fragment shader (*.frag *.glsl)</source>
+        <translation>GLSL 프래그먼트 셰이더 (*.frag *.glsl)</translation>
+    </message>
+    <message>
+        <source>Could not save shader: %1</source>
+        <translation>셰이더를 저장하지 못했습니다: %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>실행 취소</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>다시 실행</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>셰이더</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>값</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>색</translation>
+    </message>
+    <message>
+        <source>Invalid shader file.</source>
+        <translation>올바른 셰이더 파일이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Could not load shader: %1</source>
+        <translation>셰이더를 불러오지 못했습니다: %1</translation>
+    </message>
+</context>
+<context>
     <name>ShaderPreview</name>
     <message>
         <source>Shader %1</source>
@@ -35970,6 +36545,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <message>
         <source>Place sprites, add behaviours, press Play</source>
         <translation>스프라이트를 놓고 비헤이비어를 붙인 뒤 플레이를 누르세요</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>셰이더</translation>
+    </message>
+    <message>
+        <source>Wire nodes into a live shader preview</source>
+        <translation>노드를 연결해 셰이더를 실시간 미리보기</translation>
     </message>
     <message>
         <source>Open Project Folder…</source>
@@ -38075,6 +38658,181 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <message>
         <source>%1 (missing)</source>
         <translation>%1 (없음)</translation>
+    </message>
+</context>
+<context>
+    <name>UnityCollabDialog</name>
+    <message>
+        <source>Unity Collaboration</source>
+        <translation>Unity 공동개발</translation>
+    </message>
+    <message>
+        <source>Unreal Collaboration</source>
+        <translation>Unreal 공동작업</translation>
+    </message>
+    <message>
+        <source>Godot Collaboration</source>
+        <translation>Godot 공동작업</translation>
+    </message>
+    <message>
+        <source>Use the same Unity Editor version on both computers. Share Assets, Packages and ProjectSettings, including .meta files; generated folders stay local. Close Unity during the initial sync. Scenes use file reservations, not live object editing.</source>
+        <translation>두 컴퓨터의 Unity 에디터 버전을 맞추세요. Assets·Packages·ProjectSettings와 .meta 파일을 공유하고 생성 폴더는 각 PC에 둡니다. 최초 동기화 중에는 Unity를 닫아 두세요. 씬은 파일 편집 예약을 사용하며 오브젝트 동시 조작은 지원하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Use the same Unreal Engine association on both computers. Share the .uproject file, Config, Content, Source, Plugins, Build and Shaders. Generated caches stay local. Close Unreal during initial sync; reserve maps and binary assets before editing.</source>
+        <translation>두 컴퓨터에서 같은 Unreal Engine 연결 버전을 사용하세요. .uproject 파일과 Config, Content, Source, Plugins, Build, Shaders를 공유합니다. 생성된 캐시는 로컬에 남습니다. 초기 동기화 중에는 Unreal을 닫고, 맵과 바이너리 에셋은 편집 전에 예약하세요.</translation>
+    </message>
+    <message>
+        <source>Use the same Godot version on both computers. Shares project.godot, scenes, scripts and resources with their .import sidecars; the .godot cache stays local. Scenes use file reservations, not live object editing.</source>
+        <translation>두 컴퓨터에서 같은 Godot 버전을 사용하세요. project.godot, 씬, 스크립트, 리소스를 .import 사이드카와 함께 공유하며 .godot 캐시는 로컬에 유지됩니다. 씬은 실시간 객체 편집이 아니라 파일 예약을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>폴더 선택…</translation>
+    </message>
+    <message>
+        <source>Connect Project</source>
+        <translation>프로젝트 연결</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>프로젝트 폴더</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>프로젝트를 연결하지 못했습니다: %1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>상태</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>편집 예약</translation>
+    </message>
+    <message>
+        <source>Synchronize</source>
+        <translation>동기화</translation>
+    </message>
+    <message>
+        <source>Publish Selected</source>
+        <translation>선택한 변경 올리기</translation>
+    </message>
+    <message>
+        <source>Use Host Copy</source>
+        <translation>호스트 사본 사용</translation>
+    </message>
+    <message>
+        <source>Keep Local Copy</source>
+        <translation>내 사본 유지</translation>
+    </message>
+    <message>
+        <source>Reserve</source>
+        <translation>편집 예약하기</translation>
+    </message>
+    <message>
+        <source>Release Reservation</source>
+        <translation>편집 예약 해제</translation>
+    </message>
+    <message>
+        <source>Open Local Folder</source>
+        <translation>로컬 폴더 열기</translation>
+    </message>
+    <message>
+        <source>Stop Sync</source>
+        <translation>동기화 중지</translation>
+    </message>
+    <message>
+        <source>Shared by host</source>
+        <translation>호스트가 공유 중</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>충돌</translation>
+    </message>
+    <message>
+        <source>In sync</source>
+        <translation>동기화됨</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>바뀐 함수</translation>
+    </message>
+    <message>
+        <source>Connect a Unity project to this collaboration session. Guests choose an empty folder or an existing copy.</source>
+        <translation>이 공동작업 세션에 Unity 프로젝트를 연결하세요. 참여자는 빈 폴더나 기존 사본을 선택합니다.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unity project…</source>
+        <translation>Unity 프로젝트 동기화 중…</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to connect a Unity project.</source>
+        <translation>호스트가 Unity 프로젝트를 연결하기를 기다리고 있습니다.</translation>
+    </message>
+    <message>
+        <source>Click Synchronize to download the host project into this folder.</source>
+        <translation>동기화를 눌러 호스트 프로젝트를 이 폴더로 내려받으세요.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unity Editor version.</source>
+        <translation>두 컴퓨터의 Unity 에디터 버전이 같아야 합니다.</translation>
+    </message>
+    <message>
+        <source>Unity %1 · Ready. Host saves are shared; guests publish selected changes.</source>
+        <translation>Unity %1 · 준비됨. 호스트는 저장한 내용을 공유하고 참여자는 선택한 변경을 올립니다.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. C# files can use live co-editing.</source>
+        <translation>이 에셋을 먼저 편집 예약한 뒤 변경을 올리세요. C# 파일은 실시간 공동 편집을 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset, then choose which copy to keep. Recovery copies stay in .ryte-unity/recovery.</source>
+        <translation>내 변경과 호스트 변경이 겹칩니다. 에셋을 편집 예약한 뒤 유지할 사본을 선택하세요. 복구 사본은 .ryte-unity/recovery에 보관됩니다.</translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity 동기화: %1</translation>
+    </message>
+    <message>
+        <source>Connect an Unreal project or an empty destination folder.</source>
+        <translation>Unreal 프로젝트 또는 비어 있는 대상 폴더를 연결하세요.</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unreal project…</source>
+        <translation>Unreal 프로젝트 동기화 중…</translation>
+    </message>
+    <message>
+        <source>Unreal %1 · Ready. Publish selected changes after saving.</source>
+        <translation>Unreal %1 · 준비됨. 저장 후 선택한 변경 사항을 게시하세요.</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unreal Engine association.</source>
+        <translation>두 컴퓨터의 Unreal Engine 연결 버전이 같아야 합니다.</translation>
+    </message>
+    <message>
+        <source>Waiting for the host project.</source>
+        <translation>호스트 프로젝트 대기 중입니다.</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. Source files support live co-editing.</source>
+        <translation>게시하기 전에 에셋을 예약하세요. 소스 파일은 실시간 공동 편집을 지원합니다.</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset and choose which copy to keep. Recovery: .ryte-unreal/recovery.</source>
+        <translation>로컬과 호스트의 변경 사항이 겹칩니다. 에셋을 예약하고 유지할 사본을 선택하세요. 복구: .ryte-unreal/recovery.</translation>
+    </message>
+    <message>
+        <source>Project sync: %1</source>
+        <translation>프로젝트 동기화: %1</translation>
+    </message>
+    <message>
+        <source>Project types differ. Leave and select the same engine as the host.</source>
+        <translation>프로젝트 종류가 다릅니다. 세션을 나간 뒤 호스트와 같은 엔진을 선택하세요.</translation>
     </message>
 </context>
 <context>

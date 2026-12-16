@@ -1022,6 +1022,9 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 		convert->addAction(tr("Line Endings to CRLF"), this, [this, targetFiles] { convertFiles(targetFiles, QStringLiteral("crlf"), QString()); });
 		convert->addAction(tr("Encoding to UTF-8"), this, [this, targetFiles] { convertFiles(targetFiles, QString(), QStringLiteral("utf8")); });
 	}
+	if (targets.size() >= 2) {
+		menu.addAction(tr("Batch Rename %n Item(s)…", nullptr, int(targets.size())), this, [this, targets] { batchRename(targets); });
+	}
 	if (index.isValid()) {
 		menu.addAction(tr("Rename"), this, [tree, index] { tree->edit(index); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("trash")), tr("Move to Trash"), this, [this, path] {

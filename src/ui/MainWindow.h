@@ -565,6 +565,7 @@ private:
 	bool menuHelpClick(QMenu *menu, QEvent *event);
 	void installVsCodeKeyHints();
 	void showVsCodeKeyDifferences();
+	void showShortcutCheatSheet();
 	void checkSettings();
 	void resetConfigurationDialog();
 	void restoreSettingsBackup();
@@ -683,12 +684,28 @@ private:
 	QPointer<class RemoteSync> m_remoteSync;
 	// Real-time co-editing (MainWindowCollab.cpp).
 	void hostCollab(bool webRtc = false);
+	void startCollabHost(bool webRtc);
+	void showCollabSettings(bool hosting = true, bool rtc = false, int tab = 0);
+	void populateCollabSettings();
+	QPointer<class CollabSettingsDialog> m_collabSettings;
+	int m_collabEngine = 0;
+	QString m_collabProjectFolder, m_collabUser;
+	quint16 m_collabPort = 47711;
 	void showRtcCollab(bool hosting);
 	void connectCollabGuest(const QString &host, quint16 port, const QString &code, const QString &name);
 	class RtcTunnel *m_rtcTunnel = nullptr;
 	void joinCollab();
 	void openCollabFile();
 	void shareCollabView(bool stop);
+	void ensureShareTimer(); // host: stream m_sharedWidget to guests (every 100 ms)
+	void startAiDebate();
+	void ensureCollabDebate();
+	void ensureUnityCollab();
+	void openUnityCollab();
+	QPointer<class UnityCollab> m_unityCollab;
+	QPointer<class UnityCollabDialog> m_unityDialog;
+	QPointer<class CollabDebate> m_collabDebate;
+	QPointer<class CollabDebateDialog> m_debateDialog;
 	void openCollabView();
 	void applyCollabControl(const QString &peer, const QJsonObject &action);
 	QPointer<QWidget> m_sharedWidget;

@@ -254,13 +254,15 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 	addCommand(tools, QT_TR_NOOP("Dev Container: Open Terminal in Container"), QKeySequence(), [this] { openContainerTerminal(); }, QStringLiteral("terminal"));
 #ifdef RYTE_HAS_WEBENGINE
 	addCommand(tools, QT_TR_NOOP("Collaborate: Host WebRTC Pair Programming…"), QKeySequence(), [this] { hostCollab(true); }, QStringLiteral("live"));
-	addCommand(tools, QT_TR_NOOP("Collaborate: Join WebRTC Pair Programming…"), QKeySequence(), [this] { showRtcCollab(false); }, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Join WebRTC Pair Programming…"), QKeySequence(), [this] { showCollabSettings(false, true); }, QStringLiteral("live"));
 #endif
 	addCommand(tools, QT_TR_NOOP("Collaborate: Host a Session…"), QKeySequence(), [this] { hostCollab(); }, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Join a Session…"), QKeySequence(), [this] { joinCollab(); }, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Share Editor or Debugger…"), QKeySequence(), [this]{shareCollabView(false);}, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Stop Sharing View"), QKeySequence(), [this]{shareCollabView(true);}, QStringLiteral("stop"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Open Shared View"), QKeySequence(), [this]{openCollabView();}, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Unity Project…"), QKeySequence(), [this]{openUnityCollab();}, QStringLiteral("package"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: AI Debate…"), QKeySequence(), [this]{startAiDebate();}, QStringLiteral("live"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Open a Shared File…"), QKeySequence(), [this] { openCollabFile(); }, QStringLiteral("files"));
 	addCommand(tools, QT_TR_NOOP("Collaborate: Leave Session"), QKeySequence(QStringLiteral("Ctrl+Alt+Shift+E")), [this] { leaveCollab(); }, QStringLiteral("close"));
 	addDevKitCommands(tools);

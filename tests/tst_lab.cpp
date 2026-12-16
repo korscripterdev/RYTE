@@ -19,7 +19,7 @@ private slots:
 	{
 		QTemporaryDir dir;
 		const QString root = dir.path();
-		for (const char *rel : { "main.ryui", "b/Login.ryflow", "Level.ryscene", "art/hero.png", "plugins/wobble.js", "tool.js",
+		for (const char *rel : { "main.ryui", "b/Login.ryflow", "Level.ryscene", "art/hero.png", "effects/water.ryshader", "plugins/wobble.js", "tool.js",
 				 ".git/x.ryui", "build/out.ryscene", "node_modules/a/pic.png" }) {
 			const QString path = root + QLatin1Char('/') + QLatin1String(rel);
 			QDir().mkpath(QFileInfo(path).absolutePath());
@@ -31,7 +31,7 @@ private slots:
 		QCOMPARE(g[0], QStringList { root + "/main.ryui" });
 		QCOMPARE(g[1], QStringList { root + "/b/Login.ryflow" });
 		QCOMPARE(g[2], QStringList { root + "/Level.ryscene" }); // build/ is skipped
-		QCOMPARE(g[3], (QStringList { root + "/art/hero.png", root + "/plugins/wobble.js" })); // tool.js is not a game plugin
+		QCOMPARE(g[3], (QStringList { root + "/art/hero.png", root + "/effects/water.ryshader", root + "/plugins/wobble.js" })); // tool.js is not a game plugin
 		QVERIFY(DevProject::scan(QString())[0].isEmpty());
 	}
 	void expressions()

@@ -110,6 +110,7 @@ void StudioHome::buildDevHub()
 		{ QStringLiteral("layout"), tr("App Screen"), tr("Drag buttons and inputs, then run it as an app"), QStringLiteral("Dev Studio: New UI Design") },
 		{ QStringLiteral("play"), tr("Flow"), tr("Draw a program as blocks; export to Python"), QStringLiteral("Dev Studio: New Flow") },
 		{ QStringLiteral("diamond"), tr("2D Game"), tr("Place sprites, add behaviours, press Play"), QStringLiteral("Dev Studio: New Game Scene") },
+		{ QStringLiteral("shader"), tr("Shader"), tr("Wire nodes into a live shader preview"), QStringLiteral("Dev Studio: New Shader") },
 	};
 	for (const auto &[icon, title, line, command] : makes) {
 		auto *t = new QToolButton(page);

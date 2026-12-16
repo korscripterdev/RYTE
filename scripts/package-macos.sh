@@ -32,8 +32,9 @@ MACDEPLOYQT="$QT_PREFIX/bin/macdeployqt"
 [ -x "$MACDEPLOYQT" ] || { echo "macdeployqt not found under $QT_PREFIX (pass --qt <prefix>)" >&2; exit 1; }
 
 BUILD="$ROOT/build/Darwin/$PRESET"
-APP="$BUILD/RYTE.app"
+BUILD_APP="$BUILD/RYTE.app"
 DIST="$ROOT/dist"
+APP="$DIST/macos-package/RYTE.app"
 VERSION="$(sed -n 's/^[[:space:]]*VERSION \([0-9.]*\)$/\1/p' "$ROOT/CMakeLists.txt" | head -1)"
 DMG="$DIST/RYTE-$VERSION-macOS.dmg"
 IDENTITY="${RYTE_SIGN_IDENTITY:--}"
@@ -46,15 +47,21 @@ if [ "$SKIP_BUILD" = 0 ]; then
 	cmake --preset "$PRESET" -DCMAKE_PREFIX_PATH="$QT_PREFIX"
 	cmake --build --preset "$PRESET"
 fi
-[ -d "$APP" ] || { echo "$APP does not exist; build first or drop --skip-build" >&2; exit 1; }
+[ -d "$BUILD_APP" ] || { echo "$BUILD_APP does not exist; build first or drop --skip-build" >&2; exit 1; }
+
+# Deploy into a copy: rewriting Qt paths in the development bundle breaks later
+# incremental builds and offscreen tests by mixing bundled and installed Qt.
+rm -rf "$DIST/macos-package"
+mkdir -p "$DIST/macos-package"
+ditto "$BUILD_APP" "$APP"
 
 EXTHOST="$APP/Contents/MacOS/ryte-exthost" # absent when built with -DRYTE_EXTENSION_HOST=OFF
 step "Bundle Qt"
-if [ -f "$EXTHOST" ]; then
-	"$MACDEPLOYQT" "$APP" -always-overwrite -executable="$EXTHOST"
-else
-	"$MACDEPLOYQT" "$APP" -always-overwrite
-fi
+DEPLOY=("$MACDEPLOYQT" "$APP" -always-overwrite "-libpath=$QT_PREFIX/lib")
+for helper in "$APP"/Contents/MacOS/ryte-*; do
+	[ -f "$helper" ] && DEPLOY+=("-executable=$helper")
+done
+"${DEPLOY[@]}"
 
 step "Sign (${IDENTITY/-/ad-hoc})"
 SIGN=(codesign --force --timestamp --options runtime --sign "$IDENTITY")

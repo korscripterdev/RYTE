@@ -93,12 +93,13 @@ jobs:
         run: |
           brew install create-dmg
           scripts/package-macos.sh --skip-build --preset macos-universal --qt "$QT_ROOT_DIR"
-          lipo -info build/Darwin/macos-universal/RYTE.app/Contents/MacOS/RYTE
-          lipo -info build/Darwin/macos-universal/RYTE.app/Contents/Helpers/ryte
-          build/Darwin/macos-universal/RYTE.app/Contents/Helpers/ryte --version
+          PACKAGED_APP=dist/macos-package/RYTE.app
+          lipo -info "$PACKAGED_APP/Contents/MacOS/RYTE"
+          lipo -info "$PACKAGED_APP/Contents/Helpers/ryte"
+          "$PACKAGED_APP/Contents/Helpers/ryte" --version
           # Portable: the app to drag anywhere, and the ryte command on its own.
-          ditto -c -k --keepParent build/Darwin/macos-universal/RYTE.app dist/RYTE-macOS-universal.zip
-          cp build/Darwin/macos-universal/RYTE.app/Contents/Helpers/ryte dist/ryte-macos-universal
+          ditto -c -k --keepParent "$PACKAGED_APP" dist/RYTE-macOS-universal.zip
+          cp "$PACKAGED_APP/Contents/Helpers/ryte" dist/ryte-macos-universal
 
       # The cross-platform zip collects the files through the Actions cache: it does not count
       # against the artifact storage quota.

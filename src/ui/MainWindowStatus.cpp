@@ -479,7 +479,7 @@ void MainWindow::updateStatusTooltips()
 		const QString keys = commandId.isEmpty() ? QString() : commandKeys(commandId);
 		w->setToolTip(keys.isEmpty() ? text : QStringLiteral("%1 (%2)").arg(text, keys));
 	};
-	tip(m_branchStatus, tr("Show changed files"), QStringLiteral("Git: Show Changed Files"));
+	tip(m_branchStatus, tr("Switch branch — right-click for changed files"), QStringLiteral("Git: Checkout to…"));
 	tip(m_problemStatus, Settings::stringValue("problems.statusBarClick") == QLatin1String("next") ? tr("Go to the next problem") : tr("Show the Problems panel"),
 		Settings::stringValue("problems.statusBarClick") == QLatin1String("next") ? QStringLiteral("Next Problem") : QStringLiteral("Problems"));
 	tip(m_cursorStatus, tr("Go to Line"), QStringLiteral("Go to Line…"));

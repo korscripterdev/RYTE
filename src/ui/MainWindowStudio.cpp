@@ -21,6 +21,7 @@
 #include "office/model3d/Scene3D.h"
 #include "media/video/VideoEditor.h"
 #include "studio/game/SceneEditor.h"
+#include "studio/shader/ShaderEditor.h"
 #include "studio/flow/FlowEditor.h"
 #include "studio/pixel/PixelEditor.h"
 #include "studio/home/StudioHome.h"
@@ -55,7 +56,7 @@ QString MainWindow::studioOf(const EditorTab *tab)
 QString MainWindow::studioForFile(const QString &path)
 {
 	const QString suffix = QFileInfo(path).suffix().toLower();
-	if (suffix == QLatin1String("ryui") || suffix == QLatin1String("ryflow") || suffix == QLatin1String("ryscene")) {
+	if (suffix == QLatin1String("ryui") || suffix == QLatin1String("ryflow") || suffix == QLatin1String("ryscene") || suffix == QLatin1String("ryshader")) {
 		return QStringLiteral("dev");
 	}
 	static const QStringList designer { QStringLiteral("rypix"), QStringLiteral("svg"), QStringLiteral("obj"), QStringLiteral("stl"), QStringLiteral("ply"), QStringLiteral("dxf"),
@@ -131,6 +132,11 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			notify(tr("Open a flow first"), Toast::Warning);
 		}
 	}, QStringLiteral("file-code"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Shader"), QKeySequence(), [this] { addTab(new ShaderEditor(QString(), m_activeGroup)); }, QStringLiteral("shader"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Open Shader…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Open Shader"), m_root, tr("RYTE shader (*.ryshader)"));
+		if (!path.isEmpty()) openFile(path);
+	}, QStringLiteral("folder-open"));
 	const auto onDesigner = [this](void (UiDesigner::*fn)()) {
 		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
 			(designer->*fn)();

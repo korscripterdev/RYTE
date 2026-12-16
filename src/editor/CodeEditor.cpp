@@ -1345,6 +1345,22 @@ void CodeEditor::updateExtraSelections()
 		selections << sel;
 	}
 
+	// Unused code (LSP "unnecessary" tag): fade it to muted text, like VS Code.
+	for (const LspDiagnostic &d : m_diagnostics) {
+		if (!d.unnecessary)
+			continue;
+		QTextEdit::ExtraSelection sel;
+		sel.format.setForeground(RYTE_THEME.theme().color("textMuted"));
+		sel.cursor = QTextCursor(document());
+		const int start = positionFor(d.line, d.character);
+		int end = positionFor(d.endLine, d.endCharacter);
+		if (end <= start)
+			end = qMin(start + 1, document()->characterCount() - 1);
+		sel.cursor.setPosition(start);
+		sel.cursor.setPosition(end, QTextCursor::KeepAnchor);
+		selections << sel;
+	}
+
 	appendExtensionSelections(selections);
 	appendSnippetSelections(selections);
 	addConvenienceSelections(selections);
@@ -2045,6 +2061,32 @@ void CodeEditor::addCursorVertical(int direction)
 	updateExtraSelections();
 	viewport()->update();
 	emit cursorInfoChanged(textCursor().blockNumber() + 1, textCursor().positionInBlock() + 1, 0, cursorCount());
+}
+
+// Pad with spaces so every cursor sits in the same column — tidy multi-cursor edits into a block.
+void CodeEditor::alignCursors()
+{
+	if (isReadOnly() || cursorCount() < 2)
+		return;
+	QList<QTextCursor> all = m_extraCursors;
+	all << textCursor();
+	int maxCol = 0;
+	for (const QTextCursor &c : all)
+		maxCol = qMax(maxCol, c.positionInBlock());
+	// Insert at the furthest position first, so earlier insertions don't shift the ones still to come.
+	std::sort(all.begin(), all.end(), [](const QTextCursor &a, const QTextCursor &b) { return a.position() > b.position(); });
+	QTextCursor edit(document());
+	edit.beginEditBlock();
+	for (const QTextCursor &c : all) {
+		const int pad = maxCol - c.positionInBlock(); // shortcut: column by character count, not tab-expanded width
+		if (pad > 0) {
+			edit.setPosition(c.position());
+			edit.insertText(QString(pad, QLatin1Char(' ')));
+		}
+	}
+	edit.endEditBlock();
+	updateExtraSelections();
+	viewport()->update();
 }
 
 void CodeEditor::addNextOccurrence()
@@ -3166,6 +3208,10 @@ void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
 	const QString selected = textCursor().selectedText().replace(QChar::ParagraphSeparator, QLatin1Char(' ')).trimmed();
 	if (!selected.isEmpty() && selected.size() < 300) {
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("globe")), tr("Search on the Web"), this, [this, selected] { emit searchWebRequested(selected); });
+		menu.addSeparator();
+	}
+	if (textCursor().hasSelection()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("live")), tr("Debate with AI"), this, [this] { emit debateSelectionRequested(); });
 		menu.addSeparator();
 	}
 	menu.addAction(tr("Cut"), this, &QPlainTextEdit::cut)->setEnabled(!isReadOnly() && textCursor().hasSelection());

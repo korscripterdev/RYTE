@@ -290,6 +290,9 @@ void LspClient::handleMessage(const QJsonObject &message)
 			diag.endLine = range.value("end").toObject().value("line").toInt();
 			diag.endCharacter = range.value("end").toObject().value("character").toInt();
 			diag.severity = d.value("severity").toInt(1);
+			for (const QJsonValue &tag : d.value("tags").toArray())
+				if (tag.toInt() == 1) // DiagnosticTag.Unnecessary
+					diag.unnecessary = true;
 			diag.message = d.value("message").toString();
 			diag.source = d.value("source").toString();
 			diags << diag;

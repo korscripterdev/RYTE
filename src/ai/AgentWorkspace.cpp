@@ -251,7 +251,7 @@ AgentWorkspace::AgentWorkspace(const QString &folder, QWidget *parent)
 	connect(m_run, &QPushButton::clicked, this, [this] { enqueue(false); });
 	connect(m_stop, &QPushButton::clicked, this, &AgentWorkspace::stop);
 	connect(m_connect, &QPushButton::clicked, this, &AgentWorkspace::connectAccount);
-	connect(check, &QPushButton::clicked, this, [this] { if (auto *a = selected()) probe(a->backend); });
+	connect(check, &QPushButton::clicked, this, [this] { AiCli::invalidateExecutables(); if (auto *a = selected()) probe(a->backend); });
 	connect(m_forward, &QPushButton::clicked, this, &AgentWorkspace::forwardResult);
 	connect(m_send, &QPushButton::clicked, this, [this] { const QString text = m_input->toPlainText().trimmed(); if (!text.isEmpty()) enqueue(false, text); });
 	connect(m_teamSend, &QPushButton::clicked, this, [this] { const QString text = m_input->toPlainText().trimmed(); if (!text.isEmpty()) enqueue(true, text); });
@@ -765,6 +765,7 @@ void AgentWorkspace::probe(const QString &backend)
 
 void AgentWorkspace::connectAccount()
 {
+	AiCli::invalidateExecutables();
 	const auto *a = selected();
 	if (!a || !Settings::boolValue("ai.enabled") || m_runner.busy()) return;
 	if (m_login) { m_login->raise(); m_login->activateWindow(); return; }
@@ -795,7 +796,7 @@ void AgentWorkspace::connectAccount()
 			install->setEnabled(false);
 			intro->setText(tr("Installing %1. Close this window when finished, then connect again.").arg(cli->name));
 			terminal->runCommand(cli->install, QDir::homePath());
-			connect(terminal, &TerminalWidget::commandFinished, this, [this, backend](const QString &, int) { probe(backend); });
+			connect(terminal, &TerminalWidget::commandFinished, this, [this, backend](const QString &, int) { AiCli::invalidateExecutables(); probe(backend); });
 		});
 	} else {
 		auto *done = buttons->addButton(tr("Sign-in Finished · Check"), QDialogButtonBox::AcceptRole);
@@ -803,7 +804,7 @@ void AgentWorkspace::connectAccount()
 	}
 	connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::close);
 	layout->addWidget(buttons);
-	connect(terminal, &TerminalWidget::commandFinished, this, [this, backend](const QString &, int) { probe(backend); });
+	connect(terminal, &TerminalWidget::commandFinished, this, [this, backend](const QString &, int) { AiCli::invalidateExecutables(); probe(backend); });
 	connect(terminal, &TerminalWidget::openUrlRequested, dialog, [](const QString &address) {
 		const QUrl url(address); if (url.scheme() == QLatin1String("https") || (url.scheme() == QLatin1String("http") && (url.host() == QLatin1String("localhost") || url.host() == QLatin1String("127.0.0.1")))) QDesktopServices::openUrl(url);
 	});

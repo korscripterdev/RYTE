@@ -166,6 +166,55 @@ private slots:
 		failed.finish(); QCOMPARE(failed.error, QStringLiteral("not logged in"));
 	}
 
+	void fragmentedLargeEventAndOverflow()
+	{
+		const auto row = QJsonDocument(QJsonObject{{"type", "message"},
+												   {"role", "assistant"},
+												   {"content", QStringLiteral("한글🙂 complete")},
+												   {"padding", QString(512 * 1024, 'x')}})
+							 .toJson(QJsonDocument::Compact) +
+						 QByteArray("\n");
+		Stream stream;
+		for (qsizetype i = 0; i < row.size(); i += 13)
+			stream.feed(row.mid(i, 13));
+		stream.finish();
+		QCOMPARE(stream.text, QStringLiteral("한글🙂 complete"));
+		QVERIFY(stream.error.isEmpty());
+		Stream invalid;
+		invalid.feed(QByteArray(2 * 1024 * 1024, 'x'));
+		QVERIFY(invalid.error.isEmpty());
+		invalid.feed("x");
+		QVERIFY(!invalid.error.isEmpty());
+		invalid.feed("{\"type\":\"result\",\"result\":\"must not recover mid-event\"}\n");
+		invalid.finish();
+		QVERIFY(invalid.text.isEmpty());
+		QVERIFY(invalid.result.isEmpty());
+	}
+	void burstOutputAndImmediateReuse()
+	{
+		Runner runner;
+		QTemporaryDir dir;
+		QSignalSpy done(&runner, &Runner::finished), delta(&runner, &Runner::delta);
+		runner.start(QCoreApplication::applicationFilePath(), {"--agent-fixture", "burst"}, {}, dir.path(),
+					 QProcessEnvironment::systemEnvironment());
+		QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 5000);
+		QVERIFY(done[0][0].toBool());
+		QCOMPARE(done[0][2].toString(), QString(2000, 'x'));
+		QString rendered;
+		for (const auto &entry : delta)
+			rendered += entry[0].toString();
+		QCOMPARE(rendered, QString(2000, 'x')); // includes final bytes drained before finished
+		delta.clear();
+		done.clear();
+		runner.start(QCoreApplication::applicationFilePath(), {"--agent-fixture", "echo"}, "next request", dir.path(),
+					 QProcessEnvironment::systemEnvironment());
+		QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 5000);
+		QVERIFY(done[0][0].toBool());
+		QCOMPARE(done[0][2].toString(), QStringLiteral("next request"));
+		QTest::qWait(40);
+		QCOMPARE(done.size(), 1); // no stale output timer completes another request
+	}
+
 	void subprocessStdinAndStreaming()
 	{
 		QTemporaryDir dir; Runner runner;
@@ -218,6 +267,11 @@ int main(int argc, char **argv)
 	if (app.arguments().value(1) == QLatin1String("--agent-fixture")) {
 		const QString mode = app.arguments().value(2);
 		if (mode == QLatin1String("slow")) { QTimer::singleShot(10000, &app, &QCoreApplication::quit); return app.exec(); }
+		if (mode == QLatin1String("burst")) {
+			QFile out;out.open(stdout,QIODevice::WriteOnly);
+			const QByteArray line="{\"type\":\"message\",\"role\":\"assistant\",\"content\":\"x\"}\n";
+			out.write(line.repeated(2000));out.flush();return 0;
+		}
 		QFile in; in.open(stdin, QIODevice::ReadOnly);
 		const QString text = mode == QLatin1String("error") ? QStringLiteral("not logged in") : QString::fromUtf8(in.readAll());
 		QFile out; out.open(stdout, QIODevice::WriteOnly);

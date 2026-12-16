@@ -9,9 +9,13 @@
 #include "explorer/TreeScreenshot.h"
 #include "theme/ThemeManager.h"
 
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFormLayout>
+#include <QLineEdit>
 #include <QFileSystemModel>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -264,6 +268,105 @@ void ExplorerPanel::convertFiles(const QStringList &paths, const QString &lineEn
 		QMessageBox::warning(this, tr("Convert"), tr("Could not convert: %1").arg(failed.join(QStringLiteral(", "))));
 	}
 	QToolTip::showText(QCursor::pos(), tr("Converted %n file(s)", nullptr, changed), this);
+}
+
+// Rename many files/folders at once: substring find/replace on the name, plus an optional new extension.
+void ExplorerPanel::batchRename(const QStringList &paths)
+{
+	QStringList items;
+	for (const QString &p : paths)
+		if (!p.trimmed().isEmpty())
+			items << p;
+	if (items.isEmpty())
+		return;
+
+	const auto newNameFor = [](const QString &path, const QString &find, const QString &replace, const QString &ext) {
+		const QFileInfo fi(path);
+		QString name = fi.fileName();
+		if (!find.isEmpty())
+			name.replace(find, replace);
+		QString suffix = ext.trimmed();
+		while (suffix.startsWith(QLatin1Char('.')))
+			suffix.remove(0, 1);
+		if (!suffix.isEmpty()) {
+			const QString base = QFileInfo(name).completeBaseName();
+			if (!base.isEmpty())
+				name = base + QLatin1Char('.') + suffix;
+		}
+		return name;
+	};
+
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Batch Rename"));
+	auto *findEdit = new QLineEdit(&dialog);
+	auto *replaceEdit = new QLineEdit(&dialog);
+	auto *extEdit = new QLineEdit(&dialog);
+	extEdit->setPlaceholderText(tr("unchanged"));
+	auto *form = new QFormLayout;
+	form->addRow(tr("Find:"), findEdit);
+	form->addRow(tr("Replace with:"), replaceEdit);
+	form->addRow(tr("New extension:"), extEdit);
+	auto *preview = new QListWidget(&dialog);
+	preview->setMinimumHeight(180);
+	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+	auto *layout = new QVBoxLayout(&dialog);
+	layout->addLayout(form);
+	layout->addWidget(new QLabel(tr("Preview (old → new):"), &dialog));
+	layout->addWidget(preview);
+	layout->addWidget(buttons);
+
+	const auto refresh = [&] {
+		preview->clear();
+		for (const QString &p : items) {
+			const QString oldName = QFileInfo(p).fileName();
+			const QString newName = newNameFor(p, findEdit->text(), replaceEdit->text(), extEdit->text());
+			preview->addItem(oldName == newName ? oldName : QStringLiteral("%1  →  %2").arg(oldName, newName));
+		}
+	};
+	connect(findEdit, &QLineEdit::textChanged, &dialog, refresh);
+	connect(replaceEdit, &QLineEdit::textChanged, &dialog, refresh);
+	connect(extEdit, &QLineEdit::textChanged, &dialog, refresh);
+	refresh();
+	if (dialog.exec() != QDialog::Accepted)
+		return;
+
+	QList<QPair<QString, QString>> plan; // old path -> new path
+	QSet<QString> newPaths;
+	for (const QString &p : items) {
+		const QFileInfo fi(p);
+		const QString newName = newNameFor(p, findEdit->text(), replaceEdit->text(), extEdit->text());
+		if (newName == fi.fileName() || newName.isEmpty())
+			continue;
+		if (newName.contains(QLatin1Char('/')) || newName.contains(QLatin1Char('\\'))) {
+			QMessageBox::warning(this, tr("Batch Rename"), tr("The new name cannot contain a path separator."));
+			return;
+		}
+		const QString newFull = fi.dir().filePath(newName);
+		// shortcut: refuse any target that already exists, so nothing is overwritten; chained/swap renames need two passes.
+		if (newPaths.contains(newFull) || QFileInfo::exists(newFull)) {
+			QMessageBox::warning(this, tr("Batch Rename"), tr("Cannot rename: %1 already exists.").arg(newName));
+			return;
+		}
+		newPaths << newFull;
+		plan << qMakePair(p, newFull);
+	}
+	if (plan.isEmpty()) {
+		QToolTip::showText(QCursor::pos(), tr("Nothing to rename."), this);
+		return;
+	}
+	int done = 0;
+	QStringList failed;
+	for (const auto &pr : plan) {
+		if (QFile::rename(pr.first, pr.second))
+			++done;
+		else
+			failed << QFileInfo(pr.first).fileName();
+	}
+	if (!failed.isEmpty())
+		QMessageBox::warning(this, tr("Batch Rename"), tr("Could not rename: %1").arg(failed.join(QStringLiteral(", "))));
+	QToolTip::showText(QCursor::pos(), tr("Renamed %n item(s)", nullptr, done), this);
 }
 
 void ExplorerPanel::setExpandedRecursively(Root *root, const QModelIndex &index, bool expand)

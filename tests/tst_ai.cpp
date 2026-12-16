@@ -10,6 +10,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QScopeGuard>
 
 using namespace Ai;
 
@@ -93,6 +94,53 @@ private slots:
 		QCOMPARE(list.size(), 3);
 		QCOMPARE(list.at(1).branch, QStringLiteral("ryte/claude-1"));
 		QVERIFY(!list.at(0).agent && list.at(1).agent && !list.at(2).agent);
+	}
+
+	void cliDiscoveryCacheInvalidation()
+	{
+		QTemporaryDir dir;
+		QDir().mkpath(dir.filePath("first"));
+		QDir().mkpath(dir.filePath("second"));
+#ifdef Q_OS_WIN
+		const QString name = "ryte-cache-test.exe";
+#else
+		const QString name = "ryte-cache-test";
+#endif
+		AiCli::Cli cli;
+		cli.executables = {name};
+		const QStringList paths{dir.filePath("first"), dir.filePath("second")};
+		const auto create = [&](const QString &path) {
+			QFile file(path);
+			if (!file.open(QIODevice::WriteOnly))
+				return false;
+			file.write("#!/bin/sh\nexit 0\n");
+			file.close();
+			return file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+		};
+		AiCli::invalidateExecutables();
+		QVERIFY(AiCli::executable(cli, paths).isEmpty());
+		const auto first = paths[0] + QLatin1Char('/') + name, second = paths[1] + QLatin1Char('/') + name;
+		QVERIFY(create(second));
+		// A missing tool is discovered without restarting RYTE once the short
+		// negative-cache deadline expires.
+		QTRY_COMPARE_WITH_TIMEOUT(AiCli::executable(cli, paths), second, 2500);
+		QVERIFY(create(first));
+		QCOMPARE(AiCli::executable(cli, paths), second);
+		AiCli::invalidateExecutables(); // install-complete / refresh notification
+		QCOMPARE(AiCli::executable(cli, paths), first);
+		QVERIFY(QFile::remove(first));
+		QCOMPARE(AiCli::executable(cli, paths), second); // deletion checked even on a cache hit
+		QCOMPARE(AiCli::executable(cli, {paths[1]}), second);
+		QVERIFY(AiCli::executable(cli, {paths[0]}).isEmpty()); // PATH changes invalidate immediately
+		const auto previous = QDir::currentPath();
+		const auto restore = qScopeGuard([&] {
+			QDir::setCurrent(previous);
+			AiCli::invalidateExecutables();
+		});
+		QVERIFY(QDir::setCurrent(paths[1]));
+		QCOMPARE(QFileInfo(AiCli::executable(cli, {"."})).canonicalFilePath(), QFileInfo(second).canonicalFilePath());
+		QVERIFY(QDir::setCurrent(paths[0]));
+		QVERIFY(AiCli::executable(cli, {"."}).isEmpty());
 	}
 
 	void aiCliWorktrees()

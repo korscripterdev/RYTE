@@ -16,6 +16,7 @@ struct LspDiagnostic {
 	int endLine = 0;
 	int endCharacter = 0;
 	int severity = 1; // 1 error, 2 warning, 3 info, 4 hint
+	bool unnecessary = false; // LSP tag 1: unused code, rendered faded
 	QString message;
 	QString source;
 };

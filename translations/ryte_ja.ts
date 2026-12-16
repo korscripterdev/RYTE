@@ -3150,6 +3150,10 @@ DC オフセット: %4 %
         <translation>クイック修正…	Ctrl+.</translation>
     </message>
     <message>
+        <source>Debate with AI</source>
+        <translation>AIで討論</translation>
+    </message>
+    <message>
         <source>Cut</source>
         <translation>切り取り</translation>
     </message>
@@ -3843,6 +3847,212 @@ DC オフセット: %4 %
     </message>
 </context>
 <context>
+    <name>CollabCliAgent</name>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>前のCLIリクエストを終了中です。しばらくしてから再試行してください。</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>インストール済みのCLIと有効なモデルIDを選んでください。</translation>
+    </message>
+    <message>
+        <source>Could not create the CLI debate workspace.</source>
+        <translation>CLI議論用の作業フォルダを作成できませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>CollabDebateDialog</name>
+    <message>
+        <source>AI Debate</source>
+        <translation>AIディベート</translation>
+    </message>
+    <message>
+        <source>Each participant uses their own signed-in CLI account. Joining starts your selected CLI locally; login credentials are never shared.</source>
+        <translation>参加者はそれぞれ自分のCLIにログイン済みのアカウントを使います。参加すると選択したCLIをローカルで実行します。ログイン情報は共有しません。</translation>
+    </message>
+    <message>
+        <source>My CLI agent</source>
+        <translation>自分のCLIエージェント</translation>
+    </message>
+    <message>
+        <source>Use CLI default, or type a model ID</source>
+        <translation>CLIの既定値、またはモデルIDを入力</translation>
+    </message>
+    <message>
+        <source>CLI default model</source>
+        <translation>CLIの既定モデル</translation>
+    </message>
+    <message>
+        <source>Connect Account</source>
+        <translation>アカウントを接続</translation>
+    </message>
+    <message>
+        <source>Topic for the agents to debate</source>
+        <translation>エージェントが議論するテーマ</translation>
+    </message>
+    <message>
+        <source>My agent&apos;s stance or role (optional, e.g. performance, security)</source>
+        <translation>自分のエージェントの立場や役割（任意、例：性能、セキュリティ）</translation>
+    </message>
+    <message>
+        <source>Include current file (up to 6000 characters)</source>
+        <translation>現在のファイルを含める（最大6000文字）</translation>
+    </message>
+    <message>
+        <source>Rounds</source>
+        <translation>ラウンド</translation>
+    </message>
+    <message>
+        <source>Shared context</source>
+        <translation>共有するコンテキスト</translation>
+    </message>
+    <message>
+        <source>Start Debate</source>
+        <translation>ディベートを開始</translation>
+    </message>
+    <message>
+        <source>Join with My AI</source>
+        <translation>自分のAIで参加</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>エクスポート…</translation>
+    </message>
+    <message>
+        <source>Apply to Code</source>
+        <translation>コードに反映</translation>
+    </message>
+    <message>
+        <source>Connect 2–6 participants and enter a topic.</source>
+        <translation>2～6人の参加者を接続し、議題を入力してください。</translation>
+    </message>
+    <message>
+        <source>Connect %1</source>
+        <translation>%1 を接続</translation>
+    </message>
+    <message>
+        <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+        <translation>%1 はインストールされていません。公式CLIをインストールしてからアカウントを接続してください。</translation>
+    </message>
+    <message>
+        <source>Complete the provider&apos;s official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+        <translation>以下でプロバイダーの公式ログインを完了してください。アカウント選択のためブラウザーが開く場合があります。RYTEはパスワードやセッショントークンを収集しません。</translation>
+    </message>
+    <message>
+        <source>Official Documentation</source>
+        <translation>公式ドキュメント</translation>
+    </message>
+    <message>
+        <source>Install Official CLI</source>
+        <translation>公式CLIをインストール</translation>
+    </message>
+    <message>
+        <source>Installing %1. Close this window when finished, then connect again.</source>
+        <translation>%1 をインストール中です。完了後にこの画面を閉じ、再度接続してください。</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <source>Sign-in finished. Start a new debate to use this account.</source>
+        <translation>ログインが完了しました。このアカウントで新しい議論を開始してください。</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>設定でAI機能が無効になっています。</translation>
+    </message>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>前のCLIリクエストを終了中です。しばらくしてから再試行してください。</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>インストール済みのCLIと有効なモデルIDを選んでください。</translation>
+    </message>
+    <message>
+        <source>The selected CLI is no longer installed.</source>
+        <translation>選択したCLIはインストールされていません。</translation>
+    </message>
+    <message>
+        <source>A participant’s AI request failed. Check its local CLI connection.</source>
+        <translation>参加者のAIリクエストに失敗しました。そのコンピュータのCLI接続を確認してください。</translation>
+    </message>
+    <message>
+        <source>Export Debate</source>
+        <translation>ディベートをエクスポート</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown (*.md)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>%1 に保存しました</translation>
+    </message>
+    <message>
+        <source>Could not save the file.</source>
+        <translation>ファイルを保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>辞退</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>待機中</translation>
+    </message>
+    <message>
+        <source>Wait for a partner to join, then start the debate.</source>
+        <translation>相手が参加するのを待ってから、ディベートを開始してください。</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to invite your AI.</source>
+        <translation>ホストが自分のAIを招待するのを待っています。</translation>
+    </message>
+    <message>
+        <source>Waiting for approval (%1/%2).</source>
+        <translation>参加承認を待っています（%1/%2）。</translation>
+    </message>
+    <message>
+        <source>%1’s AI is responding…</source>
+        <translation>%1のAIが応答中…</translation>
+    </message>
+    <message>
+        <source>Debate complete.</source>
+        <translation>議論が完了しました。</translation>
+    </message>
+    <message>
+        <source>A participant declined the debate.</source>
+        <translation>参加者が議論への参加を辞退しました。</translation>
+    </message>
+    <message>
+        <source>A participant left the session.</source>
+        <translation>参加者がセッションから退出しました。</translation>
+    </message>
+    <message>
+        <source>Debate timed out.</source>
+        <translation>議論がタイムアウトしました。</translation>
+    </message>
+    <message>
+        <source>Debate disconnected.</source>
+        <translation>議論の接続が切断されました。</translation>
+    </message>
+    <message>
+        <source>Response or history exceeded the debate size limit.</source>
+        <translation>応答または履歴が議論のサイズ上限を超えました。</translation>
+    </message>
+    <message>
+        <source>Debate stopped.</source>
+        <translation>議論を停止しました。</translation>
+    </message>
+</context>
+<context>
     <name>CollabSession</name>
     <message>
         <source>Guest</source>
@@ -3863,6 +4073,117 @@ DC オフセット: %4 %
     <message>
         <source>The host didn&apos;t let you in.</source>
         <translation>ホストが参加を許可しませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>CollabSettingsDialog</name>
+    <message>
+        <source>Collaboration Settings</source>
+        <translation>共同作業の設定</translation>
+    </message>
+    <message>
+        <source>General Code</source>
+        <translation>一般コード</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>ホスト</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>結合</translation>
+    </message>
+    <message>
+        <source>Local Network (TCP)</source>
+        <translation>ローカルネットワーク (TCP)</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>フォルダを選択…</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>プロジェクトフォルダー</translation>
+    </message>
+    <message>
+        <source>Project Type</source>
+        <translation>プロジェクトの種類</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>役割</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>あなたの名前</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>コード</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>ポート</translation>
+    </message>
+    <message>
+        <source>Hosts share the selected folder. Engine projects synchronize saved files; reserve scenes and binary assets before editing. TCP is unencrypted; use WebRTC or a VPN outside a trusted network.</source>
+        <translation>ホストは選択したフォルダーを共有します。エンジンプロジェクトは保存済みファイルを同期します。シーンとバイナリアセットは編集前に予約してください。TCP は暗号化されないため、信頼できないネットワークでは WebRTC または VPN を使用してください。</translation>
+    </message>
+    <message>
+        <source>Copy Invitation</source>
+        <translation>招待をコピー</translation>
+    </message>
+    <message>
+        <source>Leave Session</source>
+        <translation>セッションから退出</translation>
+    </message>
+    <message>
+        <source>Project Sync</source>
+        <translation>プロジェクト同期</translation>
+    </message>
+    <message>
+        <source>AI Debate</source>
+        <translation>AIディベート</translation>
+    </message>
+    <message>
+        <source>Connect a session to use this tab.</source>
+        <translation>セッションに接続すると、このタブを使用できます。</translation>
+    </message>
+    <message>
+        <source>Start Hosting</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <source>Address: %1
+Port: %2
+Code: %3</source>
+        <translation>アドレス: %1
+ポート: %2
+コード: %3</translation>
+    </message>
+    <message>
+        <source>Awaiting host approval</source>
+        <translation>ホストの承認待ち</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>接続中…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>準備完了</translation>
     </message>
 </context>
 <context>
@@ -7736,6 +8057,52 @@ Macros: %8</source>
         </translation>
     </message>
     <message>
+        <source>Batch Rename</source>
+        <translation>一括リネーム</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>変化なし</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>検索:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>置換後:</translation>
+    </message>
+    <message>
+        <source>New extension:</source>
+        <translation>新しい拡張子:</translation>
+    </message>
+    <message>
+        <source>Preview (old → new):</source>
+        <translation>プレビュー (旧 → 新):</translation>
+    </message>
+    <message>
+        <source>The new name cannot contain a path separator.</source>
+        <translation>新しい名前にパス区切り文字は使用できません。</translation>
+    </message>
+    <message>
+        <source>Cannot rename: %1 already exists.</source>
+        <translation>リネームできません: %1 は既に存在します。</translation>
+    </message>
+    <message>
+        <source>Nothing to rename.</source>
+        <translation>リネームする項目がありません。</translation>
+    </message>
+    <message>
+        <source>Could not rename: %1</source>
+        <translation>リネームできませんでした: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>%n 個の項目をリネームしました</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Folders first, by name</source>
         <translation>フォルダー優先、名前順</translation>
     </message>
@@ -7866,6 +8233,12 @@ Macros: %8</source>
     <message>
         <source>Encoding to UTF-8</source>
         <translation>エンコードを UTF-8 に</translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>%n 個の項目を一括リネーム…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Add to .gitignore</source>
@@ -12156,16 +12529,8 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>RYTE ランチャー: 設定、テーマ、コマンド、開いているエディター、Web (Ctrl+Alt+Shift+T)</translation>
     </message>
     <message>
-        <source>Open the folder to share first.</source>
-        <translation>共有するフォルダーを先に開いてください。</translation>
-    </message>
-    <message>
         <source>A co-editing session is already running. Leave it first.</source>
         <translation>共同編集セッションはすでに実行中です。先に退出してください。</translation>
-    </message>
-    <message>
-        <source>Host a Co-editing Session</source>
-        <translation>共同編集セッションを開く</translation>
     </message>
     <message>
         <source>Your name</source>
@@ -12174,18 +12539,6 @@ It stays on this computer, readable only by your account; older parts are archiv
     <message>
         <source>Port</source>
         <translation>ポート</translation>
-    </message>
-    <message>
-        <source>Others on your network join with this computer&apos;s address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
-        <translation>同じネットワークの人がこのコンピューターのアドレスとセッションコードで参加し、一人ずつ許可します。参加者は %1 内のどのファイルも開いて編集でき、あなたのカーソルも見えます。接続は暗号化されません。インターネット経由では SSH トンネルか VPN を使ってください。</translation>
-    </message>
-    <message>
-        <source>Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts.</source>
-        <translation>暗号化されたWebRTC接続でこのフォルダーを共有します。相手と招待・応答を交換し、編集前にアクセスを承認します。</translation>
-    </message>
-    <message>
-        <source>Start Hosting</source>
-        <translation>開始</translation>
     </message>
     <message>
         <source>Could not start hosting: %1</source>
@@ -12208,52 +12561,28 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>%1 が退出しました</translation>
     </message>
     <message>
-        <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
-        <translation>RYTE の共同編集セッションに参加してください: アドレス %1:%2、コード %3</translation>
-    </message>
-    <message>
-        <source>Co-editing Session Started</source>
-        <translation>共同編集セッションを開始しました</translation>
-    </message>
-    <message>
-        <source>Address: %1
-Port: %2
-Code: %3</source>
-        <translation>アドレス: %1
-ポート: %2
-コード: %3</translation>
-    </message>
-    <message>
-        <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
-        <translation>一緒に編集する人にアドレスとコードを送ってください(共同編集: セッションに参加…)。</translation>
-    </message>
-    <message>
-        <source>Copy Invitation</source>
-        <translation>招待をコピー</translation>
-    </message>
-    <message>
         <source>Leave Session</source>
         <translation>セッションから退出</translation>
-    </message>
-    <message>
-        <source>Join a Co-editing Session</source>
-        <translation>共同編集セッションに参加</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>アドレス</translation>
     </message>
     <message>
         <source>Code</source>
         <translation>コード</translation>
     </message>
     <message>
-        <source>Join</source>
-        <translation>結合</translation>
+        <source>Choose a project folder and enter your name.</source>
+        <translation>プロジェクトフォルダーを選択し、名前を入力してください。</translation>
     </message>
     <message>
-        <source>The address needs a port, like 192.168.0.12:%1</source>
-        <translation>アドレスにはポートが必要です。例: 192.168.0.12:%1</translation>
+        <source>The folder does not match the selected project type.</source>
+        <translation>フォルダーが選択したプロジェクトの種類と一致しません。</translation>
+    </message>
+    <message>
+        <source>Enter a valid host address, port and session code.</source>
+        <translation>有効なホストアドレス、ポート、セッションコードを入力してください。</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>プロジェクトに接続できませんでした：%1</translation>
     </message>
     <message>
         <source>Could not join: %1</source>
@@ -12264,6 +12593,10 @@ Code: %3</source>
         <translation>
             <numerusform>参加しました。ホストで %n 個のファイルが開いています。ほかのファイルは「共同編集: 共有ファイルを開く…」で開きます。</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity同期：%1</translation>
     </message>
     <message>
         <source>Open a Shared File</source>
@@ -12388,6 +12721,10 @@ Code: %3</source>
     <message>
         <source>Debugger</source>
         <translation>デバッガー</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>設定でAI機能が無効になっています。</translation>
     </message>
     <message>
         <source>Allow %1 to control this shared view and debugger? Stop sharing to revoke access.</source>
@@ -12820,6 +13157,10 @@ Code: %3</source>
     <message>
         <source>Select All Occurrences</source>
         <translation>すべての出現箇所を選択</translation>
+    </message>
+    <message>
+        <source>Align Cursors</source>
+        <translation>カーソルを揃える</translation>
     </message>
     <message>
         <source>Fold</source>
@@ -13308,6 +13649,10 @@ Code: %3</source>
     <message>
         <source>Developer Tools Guide</source>
         <translation>開発ツールガイド</translation>
+    </message>
+    <message>
+        <source>Help: Keyboard Shortcuts &amp; Conflicts</source>
+        <translation>ヘルプ: キーボードショートカットと競合</translation>
     </message>
     <message>
         <source>Shell Command: Install &apos;ryte&apos; Command in PATH</source>
@@ -14990,10 +15335,6 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>エンコードの選択</translation>
     </message>
     <message>
-        <source>Show changed files</source>
-        <translation>変更されたファイルを表示</translation>
-    </message>
-    <message>
         <source>Auto-closing brackets and quotes: on (click to turn off)</source>
         <translation>かっこと引用符の自動クローズ: オン (クリックでオフ)</translation>
     </message>
@@ -16106,6 +16447,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>共同編集: 共有ビューを開く</translation>
     </message>
     <message>
+        <source>Collaborate: Unity Project…</source>
+        <translation>共同作業：Unityプロジェクト…</translation>
+    </message>
+    <message>
+        <source>Collaborate: AI Debate…</source>
+        <translation>共同作業: AIディベート…</translation>
+    </message>
+    <message>
         <source>Collaborate: Open a Shared File…</source>
         <translation>共同編集: 共有ファイルを開く…</translation>
     </message>
@@ -16908,6 +17257,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
     <message>
         <source>VS Code Shortcuts</source>
         <translation>VS Code ショートカット</translation>
+    </message>
+    <message>
+        <source># Keyboard shortcuts</source>
+        <translation># キーボードショートカット</translation>
+    </message>
+    <message>
+        <source>Conflicts (%1)</source>
+        <translation>競合 (%1)</translation>
+    </message>
+    <message>
+        <source>These shortcuts trigger more than one command:</source>
+        <translation>これらのショートカットは複数のコマンドを実行します:</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>ショートカット</translation>
+    </message>
+    <message>
+        <source>No shortcut conflicts.</source>
+        <translation>ショートカットの競合はありません。</translation>
+    </message>
+    <message>
+        <source>All shortcuts (%1)</source>
+        <translation>すべてのショートカット (%1)</translation>
     </message>
     <message>
         <source>settings.json is not valid JSON at line %1: %2. RYTE ignores the file until it is fixed.</source>
@@ -18488,6 +18861,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>リバース: JAR またはクラスを逆コンパイル…</translation>
     </message>
     <message>
+        <source>Reverse: Memory Scanner</source>
+        <translation>リバース: メモリスキャナー</translation>
+    </message>
+    <message>
         <source>Reverse: Emulate from Here</source>
         <translation>リバース: ここからエミュレート</translation>
     </message>
@@ -19390,6 +19767,10 @@ Max: %4</source>
         </translation>
     </message>
     <message>
+        <source>Switch branch — right-click for changed files</source>
+        <translation>ブランチを切り替え — 右クリックで変更ファイル</translation>
+    </message>
+    <message>
         <source>Go to the next problem</source>
         <translation>次の問題へ移動</translation>
     </message>
@@ -20226,6 +20607,22 @@ Max: %4</source>
     <message>
         <source>Open a flow first</source>
         <translation>先にフローを開いてください</translation>
+    </message>
+    <message>
+        <source>Dev Studio: New Shader</source>
+        <translation>Dev Studio: 新しいシェーダー</translation>
+    </message>
+    <message>
+        <source>Dev Studio: Open Shader…</source>
+        <translation>Dev Studio: シェーダーを開く…</translation>
+    </message>
+    <message>
+        <source>Open Shader</source>
+        <translation>シェーダーを開く</translation>
+    </message>
+    <message>
+        <source>RYTE shader (*.ryshader)</source>
+        <translation>RYTE シェーダー (*.ryshader)</translation>
     </message>
     <message>
         <source>Dev Studio: New Game Scene…</source>
@@ -21428,6 +21825,117 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
     <message>
         <source>Full Screen</source>
         <translation>全画面表示</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryScanner</name>
+    <message>
+        <source>value</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>start address (hex)</source>
+        <translation>開始アドレス（16進）</translation>
+    </message>
+    <message>
+        <source>bytes</source>
+        <translation>バイト</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>等しい</translation>
+    </message>
+    <message>
+        <source>increased</source>
+        <translation>増えた</translation>
+    </message>
+    <message>
+        <source>decreased</source>
+        <translation>減った</translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation>変更</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>変化なし</translation>
+    </message>
+    <message>
+        <source>First Scan</source>
+        <translation>最初のスキャン</translation>
+    </message>
+    <message>
+        <source>Next Scan</source>
+        <translation>次のスキャン</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>リセット</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>Freeze</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <source>Pause the program in the debugger, then scan.</source>
+        <translation>デバッガーでプログラムを一時停止してからスキャンします。</translation>
+    </message>
+    <message>
+        <source>No paused debug session — run a program with the debugger and stop it first.</source>
+        <translation>一時停止中のデバッグセッションがありません。まずデバッガーでプログラムを実行して停止してください。</translation>
+    </message>
+    <message>
+        <source>Enter a start address in hex, e.g. 0x7ffeefbff000.</source>
+        <translation>開始アドレスを16進で入力してください（例: 0x7ffeefbff000）。</translation>
+    </message>
+    <message>
+        <source>Enter a byte count between 1 and 1048576.</source>
+        <translation>バイト数を1～1048576で入力してください。</translation>
+    </message>
+    <message>
+        <source>Enter a valid value for the selected type.</source>
+        <translation>選択した型の有効な値を入力してください。</translation>
+    </message>
+    <message>
+        <source>Reading memory…</source>
+        <translation>メモリを読み込み中…</translation>
+    </message>
+    <message>
+        <source>Could not read that memory.</source>
+        <translation>そのメモリを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>No paused debug session.</source>
+        <translation>一時停止中のデバッグセッションがありません。</translation>
+    </message>
+    <message>
+        <source>%1 result(s)%2</source>
+        <translation>%1 件の結果%2</translation>
+    </message>
+    <message>
+        <source> (showing first %1)</source>
+        <translation>（先頭 %1 件を表示）</translation>
+    </message>
+    <message>
+        <source>Set value</source>
+        <translation>値を設定</translation>
+    </message>
+    <message>
+        <source>Write failed.</source>
+        <translation>書き込みに失敗しました。</translation>
+    </message>
+    <message>
+        <source>Memory Scanner</source>
+        <translation>メモリスキャナー</translation>
     </message>
 </context>
 <context>
@@ -34099,6 +34607,73 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>ShaderEditor</name>
+    <message>
+        <source>OpenGL is unavailable on this system.</source>
+        <translation>このシステムではOpenGLを利用できません。</translation>
+    </message>
+    <message>
+        <source>Shader Graph</source>
+        <translation>シェーダーグラフ</translation>
+    </message>
+    <message>
+        <source>Drag between ports to connect. Drag an input into empty space to disconnect. Delete removes selected nodes.</source>
+        <translation>ポート間をドラッグして接続します。入力ポートを空白へドラッグすると切断します。Deleteで選択したノードを削除します。</translation>
+    </message>
+    <message>
+        <source>Copy GLSL</source>
+        <translation>GLSL をコピー</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>エクスポート…</translation>
+    </message>
+    <message>
+        <source>Export shader</source>
+        <translation>シェーダーをエクスポート</translation>
+    </message>
+    <message>
+        <source>GLSL fragment shader (*.frag *.glsl)</source>
+        <translation>GLSL フラグメントシェーダー (*.frag *.glsl)</translation>
+    </message>
+    <message>
+        <source>Could not save shader: %1</source>
+        <translation>シェーダーを保存できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>やり直し</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>シェーダー</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>色</translation>
+    </message>
+    <message>
+        <source>Invalid shader file.</source>
+        <translation>無効なシェーダーファイルです。</translation>
+    </message>
+    <message>
+        <source>Could not load shader: %1</source>
+        <translation>シェーダーを読み込めませんでした: %1</translation>
+    </message>
+</context>
+<context>
     <name>ShaderPreview</name>
     <message>
         <source>Shader %1</source>
@@ -35970,6 +36545,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <message>
         <source>Place sprites, add behaviours, press Play</source>
         <translation>スプライトを置き、ビヘイビアを付けて、プレイを押します</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>シェーダー</translation>
+    </message>
+    <message>
+        <source>Wire nodes into a live shader preview</source>
+        <translation>ノードをつないでシェーダーをライブプレビュー</translation>
     </message>
     <message>
         <source>Open Project Folder…</source>
@@ -38075,6 +38658,181 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <message>
         <source>%1 (missing)</source>
         <translation>%1 (見つかりません)</translation>
+    </message>
+</context>
+<context>
+    <name>UnityCollabDialog</name>
+    <message>
+        <source>Unity Collaboration</source>
+        <translation>Unity共同開発</translation>
+    </message>
+    <message>
+        <source>Unreal Collaboration</source>
+        <translation>Unreal の共同作業</translation>
+    </message>
+    <message>
+        <source>Godot Collaboration</source>
+        <translation>Godot 共同作業</translation>
+    </message>
+    <message>
+        <source>Use the same Unity Editor version on both computers. Share Assets, Packages and ProjectSettings, including .meta files; generated folders stay local. Close Unity during the initial sync. Scenes use file reservations, not live object editing.</source>
+        <translation>両方のUnity Editorを同じバージョンにしてください。Assets・Packages・ProjectSettingsと.metaを共有し、生成フォルダは各PCに残します。初回同期中はUnityを閉じてください。シーンはファイル予約方式で、オブジェクトの同時操作ではありません。</translation>
+    </message>
+    <message>
+        <source>Use the same Unreal Engine association on both computers. Share the .uproject file, Config, Content, Source, Plugins, Build and Shaders. Generated caches stay local. Close Unreal during initial sync; reserve maps and binary assets before editing.</source>
+        <translation>両方で同じ Unreal Engine の関連付けを使用してください。.uproject、Config、Content、Source、Plugins、Build、Shaders を共有します。生成キャッシュはローカルに残ります。初回同期中は Unreal を閉じ、マップとバイナリアセットは編集前に予約してください。</translation>
+    </message>
+    <message>
+        <source>Use the same Godot version on both computers. Shares project.godot, scenes, scripts and resources with their .import sidecars; the .godot cache stays local. Scenes use file reservations, not live object editing.</source>
+        <translation>両方のコンピューターで同じ Godot バージョンを使用してください。project.godot、シーン、スクリプト、リソースを .import サイドカーとともに共有します。.godot キャッシュはローカルに残ります。シーンはライブのオブジェクト編集ではなくファイル予約を使います。</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>フォルダを選択…</translation>
+    </message>
+    <message>
+        <source>Connect Project</source>
+        <translation>プロジェクトを接続</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>プロジェクトフォルダー</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>プロジェクトに接続できませんでした：%1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>編集予約</translation>
+    </message>
+    <message>
+        <source>Synchronize</source>
+        <translation>同期</translation>
+    </message>
+    <message>
+        <source>Publish Selected</source>
+        <translation>選択した変更を公開</translation>
+    </message>
+    <message>
+        <source>Use Host Copy</source>
+        <translation>ホストのコピーを使用</translation>
+    </message>
+    <message>
+        <source>Keep Local Copy</source>
+        <translation>ローカルコピーを保持</translation>
+    </message>
+    <message>
+        <source>Reserve</source>
+        <translation>編集を予約</translation>
+    </message>
+    <message>
+        <source>Release Reservation</source>
+        <translation>編集予約を解除</translation>
+    </message>
+    <message>
+        <source>Open Local Folder</source>
+        <translation>ローカルフォルダを開く</translation>
+    </message>
+    <message>
+        <source>Stop Sync</source>
+        <translation>同期を停止</translation>
+    </message>
+    <message>
+        <source>Shared by host</source>
+        <translation>ホストが共有中</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>競合</translation>
+    </message>
+    <message>
+        <source>In sync</source>
+        <translation>同期済み</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>変更あり</translation>
+    </message>
+    <message>
+        <source>Connect a Unity project to this collaboration session. Guests choose an empty folder or an existing copy.</source>
+        <translation>共同編集セッションにUnityプロジェクトを接続します。ゲストは空のフォルダか既存のコピーを選んでください。</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unity project…</source>
+        <translation>Unityプロジェクトを同期中…</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to connect a Unity project.</source>
+        <translation>ホストがUnityプロジェクトを接続するのを待っています。</translation>
+    </message>
+    <message>
+        <source>Click Synchronize to download the host project into this folder.</source>
+        <translation>同期を押すとホストのプロジェクトをこのフォルダにダウンロードします。</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unity Editor version.</source>
+        <translation>両方のコンピュータで同じUnity Editorバージョンを使用してください。</translation>
+    </message>
+    <message>
+        <source>Unity %1 · Ready. Host saves are shared; guests publish selected changes.</source>
+        <translation>Unity %1 · 準備完了。ホストは保存内容を共有し、ゲストは選択した変更を公開します。</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. C# files can use live co-editing.</source>
+        <translation>公開する前にこのアセットの編集を予約してください。C#ファイルはリアルタイム共同編集に対応します。</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset, then choose which copy to keep. Recovery copies stay in .ryte-unity/recovery.</source>
+        <translation>ローカルとホストの変更が競合しています。アセットを予約し、保持するコピーを選んでください。復旧用コピーは.ryte-unity/recoveryに保存されます。</translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity同期：%1</translation>
+    </message>
+    <message>
+        <source>Connect an Unreal project or an empty destination folder.</source>
+        <translation>Unreal プロジェクトまたは空の保存先フォルダーを接続してください。</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unreal project…</source>
+        <translation>Unreal プロジェクトを同期中…</translation>
+    </message>
+    <message>
+        <source>Unreal %1 · Ready. Publish selected changes after saving.</source>
+        <translation>Unreal %1 · 準備完了。保存後、選択した変更を公開してください。</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unreal Engine association.</source>
+        <translation>両方のコンピューターで同じ Unreal Engine の関連付けが必要です。</translation>
+    </message>
+    <message>
+        <source>Waiting for the host project.</source>
+        <translation>ホストのプロジェクトを待っています。</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. Source files support live co-editing.</source>
+        <translation>公開前にこのアセットを予約してください。ソースファイルはリアルタイム共同編集に対応しています。</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset and choose which copy to keep. Recovery: .ryte-unreal/recovery.</source>
+        <translation>ローカルとホストの変更が競合しています。アセットを予約し、残すコピーを選んでください。復元先: .ryte-unreal/recovery。</translation>
+    </message>
+    <message>
+        <source>Project sync: %1</source>
+        <translation>プロジェクト同期: %1</translation>
+    </message>
+    <message>
+        <source>Project types differ. Leave and select the same engine as the host.</source>
+        <translation>プロジェクトの種類が異なります。退出してホストと同じエンジンを選択してください。</translation>
     </message>
 </context>
 <context>

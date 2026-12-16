@@ -73,6 +73,7 @@
   <file alias="icons/save.svg">icons/save.svg</file>
   <file alias="icons/search.svg">icons/search.svg</file>
   <file alias="icons/settings.svg">icons/settings.svg</file>
+  <file alias="icons/shader.svg">icons/shader.svg</file>
   <file alias="icons/shield.svg">icons/shield.svg</file>
   <file alias="icons/sidebar-left-on.svg">icons/sidebar-left-on.svg</file>
   <file alias="icons/sidebar-left.svg">icons/sidebar-left.svg</file>

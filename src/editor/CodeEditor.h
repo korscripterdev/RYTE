@@ -249,6 +249,7 @@ public:
 	void addCursorVertical(int direction);
 	void addNextOccurrence();
 	void selectAllOccurrences();
+	void alignCursors();
 	void clearExtraCursors();
 	int cursorCount() const { return int(m_extraCursors.size()) + 1; }
 
@@ -349,6 +350,7 @@ signals:
 	void compareConflictRequested(const QString &current, const QString &incoming);
 	void openAsImageRequested(const QString &path);
 	void searchWebRequested(const QString &text);
+	void debateSelectionRequested();
 	void definitionRequested(const QString &path, int line, int column);
 	void referencesFound(const QString &symbol, const QList<LspLocation> &locations);
 	void workspaceEditReady(const LspWorkspaceEdit &edit);

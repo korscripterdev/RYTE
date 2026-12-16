@@ -3150,6 +3150,10 @@ RMS：%2 dBFS
         <translation>快速修正…	Ctrl+.</translation>
     </message>
     <message>
+        <source>Debate with AI</source>
+        <translation>用 AI 辯論</translation>
+    </message>
+    <message>
         <source>Cut</source>
         <translation>剪下</translation>
     </message>
@@ -3843,6 +3847,212 @@ RMS：%2 dBFS
     </message>
 </context>
 <context>
+    <name>CollabCliAgent</name>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>上一個 CLI 請求仍在停止中，請稍後重試。</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>請選擇已安裝的 CLI 和有效的模型 ID。</translation>
+    </message>
+    <message>
+        <source>Could not create the CLI debate workspace.</source>
+        <translation>無法建立 CLI 討論工作資料夾。</translation>
+    </message>
+</context>
+<context>
+    <name>CollabDebateDialog</name>
+    <message>
+        <source>AI Debate</source>
+        <translation>AI 辯論</translation>
+    </message>
+    <message>
+        <source>Each participant uses their own signed-in CLI account. Joining starts your selected CLI locally; login credentials are never shared.</source>
+        <translation>每位參與者使用自己已登入 CLI 的帳號。加入後會在本機啟動所選 CLI，登入憑證不會共用。</translation>
+    </message>
+    <message>
+        <source>My CLI agent</source>
+        <translation>我的 CLI 代理</translation>
+    </message>
+    <message>
+        <source>Use CLI default, or type a model ID</source>
+        <translation>使用 CLI 預設值，或輸入模型 ID</translation>
+    </message>
+    <message>
+        <source>CLI default model</source>
+        <translation>CLI 預設模型</translation>
+    </message>
+    <message>
+        <source>Connect Account</source>
+        <translation>連接帳號</translation>
+    </message>
+    <message>
+        <source>Topic for the agents to debate</source>
+        <translation>代理討論的主題</translation>
+    </message>
+    <message>
+        <source>My agent&apos;s stance or role (optional, e.g. performance, security)</source>
+        <translation>我的智慧代理的立場或角色（選填，如效能、安全）</translation>
+    </message>
+    <message>
+        <source>Include current file (up to 6000 characters)</source>
+        <translation>包含目前檔案（最多 6000 個字元）</translation>
+    </message>
+    <message>
+        <source>Rounds</source>
+        <translation>輪次</translation>
+    </message>
+    <message>
+        <source>Shared context</source>
+        <translation>共用上下文</translation>
+    </message>
+    <message>
+        <source>Start Debate</source>
+        <translation>開始辯論</translation>
+    </message>
+    <message>
+        <source>Join with My AI</source>
+        <translation>使用我的 AI 加入</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>匯出…</translation>
+    </message>
+    <message>
+        <source>Apply to Code</source>
+        <translation>套用到程式碼</translation>
+    </message>
+    <message>
+        <source>Connect 2–6 participants and enter a topic.</source>
+        <translation>請連線 2–6 位參與者並輸入主題。</translation>
+    </message>
+    <message>
+        <source>Connect %1</source>
+        <translation>連接 %1</translation>
+    </message>
+    <message>
+        <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+        <translation>%1 未安裝。請安裝官方 CLI，然後連接帳號。</translation>
+    </message>
+    <message>
+        <source>Complete the provider&apos;s official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+        <translation>請在下方完成供應商的官方登入。瀏覽器可能會開啟以選擇帳號。RYTE 不收集密碼或工作階段權杖。</translation>
+    </message>
+    <message>
+        <source>Official Documentation</source>
+        <translation>官方文件</translation>
+    </message>
+    <message>
+        <source>Install Official CLI</source>
+        <translation>安裝官方 CLI</translation>
+    </message>
+    <message>
+        <source>Installing %1. Close this window when finished, then connect again.</source>
+        <translation>正在安裝 %1。完成後關閉此視窗，然後重新連接。</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <source>Sign-in finished. Start a new debate to use this account.</source>
+        <translation>登入已完成。請使用此帳號開始新的討論。</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>AI 功能已在設定中關閉。</translation>
+    </message>
+    <message>
+        <source>The previous CLI request is still stopping. Try again shortly.</source>
+        <translation>上一個 CLI 請求仍在停止中，請稍後重試。</translation>
+    </message>
+    <message>
+        <source>Choose an installed CLI and a valid model ID.</source>
+        <translation>請選擇已安裝的 CLI 和有效的模型 ID。</translation>
+    </message>
+    <message>
+        <source>The selected CLI is no longer installed.</source>
+        <translation>所選 CLI 已不再安裝。</translation>
+    </message>
+    <message>
+        <source>A participant’s AI request failed. Check its local CLI connection.</source>
+        <translation>參與者的 AI 請求失敗。請檢查其本機的 CLI 連線。</translation>
+    </message>
+    <message>
+        <source>Export Debate</source>
+        <translation>匯出辯論</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown (*.md)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>已儲存到 %1</translation>
+    </message>
+    <message>
+        <source>Could not save the file.</source>
+        <translation>無法儲存檔案。</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>拒絕</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>等待中</translation>
+    </message>
+    <message>
+        <source>Wait for a partner to join, then start the debate.</source>
+        <translation>等待夥伴加入後再開始辯論。</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to invite your AI.</source>
+        <translation>等待主持人邀請您的 AI。</translation>
+    </message>
+    <message>
+        <source>Waiting for approval (%1/%2).</source>
+        <translation>等待同意加入（%1/%2）。</translation>
+    </message>
+    <message>
+        <source>%1’s AI is responding…</source>
+        <translation>%1 的 AI 正在回覆…</translation>
+    </message>
+    <message>
+        <source>Debate complete.</source>
+        <translation>討論已完成。</translation>
+    </message>
+    <message>
+        <source>A participant declined the debate.</source>
+        <translation>有參與者拒絕加入討論。</translation>
+    </message>
+    <message>
+        <source>A participant left the session.</source>
+        <translation>有參與者已離開工作階段。</translation>
+    </message>
+    <message>
+        <source>Debate timed out.</source>
+        <translation>討論已逾時。</translation>
+    </message>
+    <message>
+        <source>Debate disconnected.</source>
+        <translation>討論連線已中斷。</translation>
+    </message>
+    <message>
+        <source>Response or history exceeded the debate size limit.</source>
+        <translation>回覆或歷史記錄超出討論大小限制。</translation>
+    </message>
+    <message>
+        <source>Debate stopped.</source>
+        <translation>討論已停止。</translation>
+    </message>
+</context>
+<context>
     <name>CollabSession</name>
     <message>
         <source>Guest</source>
@@ -3863,6 +4073,117 @@ RMS：%2 dBFS
     <message>
         <source>The host didn&apos;t let you in.</source>
         <translation>主持人沒有允許你加入。</translation>
+    </message>
+</context>
+<context>
+    <name>CollabSettingsDialog</name>
+    <message>
+        <source>Collaboration Settings</source>
+        <translation>協作設定</translation>
+    </message>
+    <message>
+        <source>General Code</source>
+        <translation>一般程式碼</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>主機</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>聯結</translation>
+    </message>
+    <message>
+        <source>Local Network (TCP)</source>
+        <translation>區域網路 (TCP)</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>選擇資料夾…</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>專案資料夾</translation>
+    </message>
+    <message>
+        <source>Project Type</source>
+        <translation>專案類型</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>角色</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>連線</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>你的名字</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>位址</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>程式碼</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>連接埠</translation>
+    </message>
+    <message>
+        <source>Hosts share the selected folder. Engine projects synchronize saved files; reserve scenes and binary assets before editing. TCP is unencrypted; use WebRTC or a VPN outside a trusted network.</source>
+        <translation>主持人分享選取的資料夾。引擎專案同步已儲存的檔案；編輯前請預留場景與二進位資產。TCP 未加密；在不受信任的網路中請使用 WebRTC 或 VPN。</translation>
+    </message>
+    <message>
+        <source>Copy Invitation</source>
+        <translation>複製邀請</translation>
+    </message>
+    <message>
+        <source>Leave Session</source>
+        <translation>離開工作階段</translation>
+    </message>
+    <message>
+        <source>Project Sync</source>
+        <translation>專案同步</translation>
+    </message>
+    <message>
+        <source>AI Debate</source>
+        <translation>AI 辯論</translation>
+    </message>
+    <message>
+        <source>Connect a session to use this tab.</source>
+        <translation>連線至工作階段後即可使用此分頁。</translation>
+    </message>
+    <message>
+        <source>Start Hosting</source>
+        <translation>開始主持</translation>
+    </message>
+    <message>
+        <source>Address: %1
+Port: %2
+Code: %3</source>
+        <translation>位址:%1
+連接埠:%2
+代碼:%3</translation>
+    </message>
+    <message>
+        <source>Awaiting host approval</source>
+        <translation>等待主持人核准</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>已連線</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>正在連線…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>就緒</translation>
     </message>
 </context>
 <context>
@@ -7736,6 +8057,52 @@ Macros: %8</source>
         </translation>
     </message>
     <message>
+        <source>Batch Rename</source>
+        <translation>批次重新命名</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>未改變</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>尋找：</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>取代為：</translation>
+    </message>
+    <message>
+        <source>New extension:</source>
+        <translation>新副檔名：</translation>
+    </message>
+    <message>
+        <source>Preview (old → new):</source>
+        <translation>預覽（舊 → 新）：</translation>
+    </message>
+    <message>
+        <source>The new name cannot contain a path separator.</source>
+        <translation>新名稱不能包含路徑分隔符。</translation>
+    </message>
+    <message>
+        <source>Cannot rename: %1 already exists.</source>
+        <translation>無法重新命名：%1 已存在。</translation>
+    </message>
+    <message>
+        <source>Nothing to rename.</source>
+        <translation>沒有可重新命名的項目。</translation>
+    </message>
+    <message>
+        <source>Could not rename: %1</source>
+        <translation>無法重新命名：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Renamed %n item(s)</source>
+        <translation>
+            <numerusform>已重新命名 %n 個項目</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Folders first, by name</source>
         <translation>資料夾優先，依名稱</translation>
     </message>
@@ -7866,6 +8233,12 @@ Macros: %8</source>
     <message>
         <source>Encoding to UTF-8</source>
         <translation>編碼改為 UTF-8</translation>
+    </message>
+    <message numerus="yes">
+        <source>Batch Rename %n Item(s)…</source>
+        <translation>
+            <numerusform>批次重新命名 %n 個項目…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Add to .gitignore</source>
@@ -12156,16 +12529,8 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>RYTE 啟動器：設定、主題、命令、開啟的編輯器、網頁 (Ctrl+Alt+Shift+T)</translation>
     </message>
     <message>
-        <source>Open the folder to share first.</source>
-        <translation>請先開啟要共用的資料夾。</translation>
-    </message>
-    <message>
         <source>A co-editing session is already running. Leave it first.</source>
         <translation>協同編輯工作階段已在執行。請先離開。</translation>
-    </message>
-    <message>
-        <source>Host a Co-editing Session</source>
-        <translation>主持協同編輯工作階段</translation>
     </message>
     <message>
         <source>Your name</source>
@@ -12174,18 +12539,6 @@ It stays on this computer, readable only by your account; older parts are archiv
     <message>
         <source>Port</source>
         <translation>連接埠</translation>
-    </message>
-    <message>
-        <source>Others on your network join with this computer&apos;s address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
-        <translation>同一網路中的人用本機位址和工作階段代碼加入,由你逐一允許。他們可以開啟並編輯 %1 中的任何檔案,並看到你的游標。連線未加密:透過網際網路時請使用 SSH 通道或 VPN。</translation>
-    </message>
-    <message>
-        <source>Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts.</source>
-        <translation>透過加密的 WebRTC 連線共用此資料夾。與對方交換邀請和應答；編輯開始前由你核准存取。</translation>
-    </message>
-    <message>
-        <source>Start Hosting</source>
-        <translation>開始主持</translation>
     </message>
     <message>
         <source>Could not start hosting: %1</source>
@@ -12208,52 +12561,28 @@ It stays on this computer, readable only by your account; older parts are archiv
         <translation>%1 已離開</translation>
     </message>
     <message>
-        <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
-        <translation>加入我的 RYTE 協同編輯工作階段:位址 %1:%2,代碼 %3</translation>
-    </message>
-    <message>
-        <source>Co-editing Session Started</source>
-        <translation>協同編輯工作階段已開始</translation>
-    </message>
-    <message>
-        <source>Address: %1
-Port: %2
-Code: %3</source>
-        <translation>位址:%1
-連接埠:%2
-代碼:%3</translation>
-    </message>
-    <message>
-        <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
-        <translation>把位址和代碼傳給要一起編輯的人(協同編輯:加入工作階段…)。</translation>
-    </message>
-    <message>
-        <source>Copy Invitation</source>
-        <translation>複製邀請</translation>
-    </message>
-    <message>
         <source>Leave Session</source>
         <translation>離開工作階段</translation>
-    </message>
-    <message>
-        <source>Join a Co-editing Session</source>
-        <translation>加入協同編輯工作階段</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>位址</translation>
     </message>
     <message>
         <source>Code</source>
         <translation>程式碼</translation>
     </message>
     <message>
-        <source>Join</source>
-        <translation>聯結</translation>
+        <source>Choose a project folder and enter your name.</source>
+        <translation>請選擇專案資料夾並輸入名稱。</translation>
     </message>
     <message>
-        <source>The address needs a port, like 192.168.0.12:%1</source>
-        <translation>位址需要連接埠,例如 192.168.0.12:%1</translation>
+        <source>The folder does not match the selected project type.</source>
+        <translation>資料夾與選取的專案類型不符。</translation>
+    </message>
+    <message>
+        <source>Enter a valid host address, port and session code.</source>
+        <translation>請輸入有效的主持人位址、連接埠及工作階段代碼。</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>無法連接專案：%1</translation>
     </message>
     <message>
         <source>Could not join: %1</source>
@@ -12264,6 +12593,10 @@ Code: %3</source>
         <translation>
             <numerusform>已加入。主持人開啟了 %n 個檔案;其他檔案用「協同編輯:開啟共用檔案…」開啟。</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity 同步：%1</translation>
     </message>
     <message>
         <source>Open a Shared File</source>
@@ -12388,6 +12721,10 @@ Code: %3</source>
     <message>
         <source>Debugger</source>
         <translation>偵錯工具</translation>
+    </message>
+    <message>
+        <source>AI features are turned off in Settings.</source>
+        <translation>AI 功能已在設定中關閉。</translation>
     </message>
     <message>
         <source>Allow %1 to control this shared view and debugger? Stop sharing to revoke access.</source>
@@ -12820,6 +13157,10 @@ Code: %3</source>
     <message>
         <source>Select All Occurrences</source>
         <translation>選取所有相符項目</translation>
+    </message>
+    <message>
+        <source>Align Cursors</source>
+        <translation>對齊游標</translation>
     </message>
     <message>
         <source>Fold</source>
@@ -13308,6 +13649,10 @@ Code: %3</source>
     <message>
         <source>Developer Tools Guide</source>
         <translation>開發工具指南</translation>
+    </message>
+    <message>
+        <source>Help: Keyboard Shortcuts &amp; Conflicts</source>
+        <translation>說明：鍵盤快速鍵與衝突</translation>
     </message>
     <message>
         <source>Shell Command: Install &apos;ryte&apos; Command in PATH</source>
@@ -14990,10 +15335,6 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>選取編碼</translation>
     </message>
     <message>
-        <source>Show changed files</source>
-        <translation>顯示已變更的檔案</translation>
-    </message>
-    <message>
         <source>Auto-closing brackets and quotes: on (click to turn off)</source>
         <translation>自動關閉括號與引號:開 (按一下關閉)</translation>
     </message>
@@ -16106,6 +16447,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>協作：開啟共用檢視</translation>
     </message>
     <message>
+        <source>Collaborate: Unity Project…</source>
+        <translation>共同作業：Unity 專案…</translation>
+    </message>
+    <message>
+        <source>Collaborate: AI Debate…</source>
+        <translation>協作：AI 辯論…</translation>
+    </message>
+    <message>
         <source>Collaborate: Open a Shared File…</source>
         <translation>協同編輯:開啟共用檔案…</translation>
     </message>
@@ -16908,6 +17257,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
     <message>
         <source>VS Code Shortcuts</source>
         <translation>VS Code 快速鍵</translation>
+    </message>
+    <message>
+        <source># Keyboard shortcuts</source>
+        <translation># 鍵盤快速鍵</translation>
+    </message>
+    <message>
+        <source>Conflicts (%1)</source>
+        <translation>衝突 (%1)</translation>
+    </message>
+    <message>
+        <source>These shortcuts trigger more than one command:</source>
+        <translation>這些快速鍵會觸發多個命令：</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>快速鍵</translation>
+    </message>
+    <message>
+        <source>No shortcut conflicts.</source>
+        <translation>無快速鍵衝突。</translation>
+    </message>
+    <message>
+        <source>All shortcuts (%1)</source>
+        <translation>全部快速鍵 (%1)</translation>
     </message>
     <message>
         <source>settings.json is not valid JSON at line %1: %2. RYTE ignores the file until it is fixed.</source>
@@ -18488,6 +18861,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>逆向：反編譯 JAR 或類別…</translation>
     </message>
     <message>
+        <source>Reverse: Memory Scanner</source>
+        <translation>逆向：記憶體掃描器</translation>
+    </message>
+    <message>
         <source>Reverse: Emulate from Here</source>
         <translation>逆向:從此處模擬</translation>
     </message>
@@ -19390,6 +19767,10 @@ Max: %4</source>
         </translation>
     </message>
     <message>
+        <source>Switch branch — right-click for changed files</source>
+        <translation>切換分支 — 右鍵檢視已變更檔案</translation>
+    </message>
+    <message>
         <source>Go to the next problem</source>
         <translation>移至下一個問題</translation>
     </message>
@@ -20226,6 +20607,22 @@ Max: %4</source>
     <message>
         <source>Open a flow first</source>
         <translation>請先開啟流程</translation>
+    </message>
+    <message>
+        <source>Dev Studio: New Shader</source>
+        <translation>Dev Studio：新增著色器</translation>
+    </message>
+    <message>
+        <source>Dev Studio: Open Shader…</source>
+        <translation>Dev Studio：開啟著色器…</translation>
+    </message>
+    <message>
+        <source>Open Shader</source>
+        <translation>開啟著色器</translation>
+    </message>
+    <message>
+        <source>RYTE shader (*.ryshader)</source>
+        <translation>RYTE 著色器 (*.ryshader)</translation>
     </message>
     <message>
         <source>Dev Studio: New Game Scene…</source>
@@ -21428,6 +21825,117 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
     <message>
         <source>Full Screen</source>
         <translation>全螢幕</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryScanner</name>
+    <message>
+        <source>value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>start address (hex)</source>
+        <translation>起始位址（十六進位）</translation>
+    </message>
+    <message>
+        <source>bytes</source>
+        <translation>位元組</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>等於</translation>
+    </message>
+    <message>
+        <source>increased</source>
+        <translation>增加</translation>
+    </message>
+    <message>
+        <source>decreased</source>
+        <translation>減少</translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation>已變更</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>未改變</translation>
+    </message>
+    <message>
+        <source>First Scan</source>
+        <translation>首次掃描</translation>
+    </message>
+    <message>
+        <source>Next Scan</source>
+        <translation>下一次掃描</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>重設</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>位址</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Freeze</source>
+        <translation>凍結</translation>
+    </message>
+    <message>
+        <source>Pause the program in the debugger, then scan.</source>
+        <translation>先在除錯器中暫停程式，再掃描。</translation>
+    </message>
+    <message>
+        <source>No paused debug session — run a program with the debugger and stop it first.</source>
+        <translation>沒有已暫停的除錯工作階段——請先用除錯器執行程式並暫停。</translation>
+    </message>
+    <message>
+        <source>Enter a start address in hex, e.g. 0x7ffeefbff000.</source>
+        <translation>請以十六進位輸入起始位址，例如 0x7ffeefbff000。</translation>
+    </message>
+    <message>
+        <source>Enter a byte count between 1 and 1048576.</source>
+        <translation>請輸入 1 到 1048576 之間的位元組數。</translation>
+    </message>
+    <message>
+        <source>Enter a valid value for the selected type.</source>
+        <translation>請輸入符合所選型別的有效值。</translation>
+    </message>
+    <message>
+        <source>Reading memory…</source>
+        <translation>正在讀取記憶體…</translation>
+    </message>
+    <message>
+        <source>Could not read that memory.</source>
+        <translation>無法讀取該記憶體。</translation>
+    </message>
+    <message>
+        <source>No paused debug session.</source>
+        <translation>沒有已暫停的除錯工作階段。</translation>
+    </message>
+    <message>
+        <source>%1 result(s)%2</source>
+        <translation>%1 個結果%2</translation>
+    </message>
+    <message>
+        <source> (showing first %1)</source>
+        <translation>（顯示前 %1 個）</translation>
+    </message>
+    <message>
+        <source>Set value</source>
+        <translation>設定值</translation>
+    </message>
+    <message>
+        <source>Write failed.</source>
+        <translation>寫入失敗。</translation>
+    </message>
+    <message>
+        <source>Memory Scanner</source>
+        <translation>記憶體掃描器</translation>
     </message>
 </context>
 <context>
@@ -34099,6 +34607,73 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>ShaderEditor</name>
+    <message>
+        <source>OpenGL is unavailable on this system.</source>
+        <translation>此系統無法使用 OpenGL。</translation>
+    </message>
+    <message>
+        <source>Shader Graph</source>
+        <translation>著色器圖</translation>
+    </message>
+    <message>
+        <source>Drag between ports to connect. Drag an input into empty space to disconnect. Delete removes selected nodes.</source>
+        <translation>在連接埠之間拖曳以連接。將輸入埠拖到空白處以中斷連接。按 Delete 刪除選取的節點。</translation>
+    </message>
+    <message>
+        <source>Copy GLSL</source>
+        <translation>複製 GLSL</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>匯出…</translation>
+    </message>
+    <message>
+        <source>Export shader</source>
+        <translation>匯出著色器</translation>
+    </message>
+    <message>
+        <source>GLSL fragment shader (*.frag *.glsl)</source>
+        <translation>GLSL 片段著色器 (*.frag *.glsl)</translation>
+    </message>
+    <message>
+        <source>Could not save shader: %1</source>
+        <translation>無法儲存著色器：%1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>復原</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>重做</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>刪除</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>著色器</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>色彩</translation>
+    </message>
+    <message>
+        <source>Invalid shader file.</source>
+        <translation>著色器檔案無效。</translation>
+    </message>
+    <message>
+        <source>Could not load shader: %1</source>
+        <translation>無法載入著色器：%1</translation>
+    </message>
+</context>
+<context>
     <name>ShaderPreview</name>
     <message>
         <source>Shader %1</source>
@@ -35970,6 +36545,14 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
     <message>
         <source>Place sprites, add behaviours, press Play</source>
         <translation>放置精靈、加入行為，然後按播放</translation>
+    </message>
+    <message>
+        <source>Shader</source>
+        <translation>著色器</translation>
+    </message>
+    <message>
+        <source>Wire nodes into a live shader preview</source>
+        <translation>連接節點，即時預覽著色器</translation>
     </message>
     <message>
         <source>Open Project Folder…</source>
@@ -38075,6 +38658,181 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
     <message>
         <source>%1 (missing)</source>
         <translation>%1（遺失）</translation>
+    </message>
+</context>
+<context>
+    <name>UnityCollabDialog</name>
+    <message>
+        <source>Unity Collaboration</source>
+        <translation>Unity 共同開發</translation>
+    </message>
+    <message>
+        <source>Unreal Collaboration</source>
+        <translation>Unreal 協作</translation>
+    </message>
+    <message>
+        <source>Godot Collaboration</source>
+        <translation>Godot 協作</translation>
+    </message>
+    <message>
+        <source>Use the same Unity Editor version on both computers. Share Assets, Packages and ProjectSettings, including .meta files; generated folders stay local. Close Unity during the initial sync. Scenes use file reservations, not live object editing.</source>
+        <translation>兩台電腦使用相同的 Unity Editor 版本。共用 Assets、Packages、ProjectSettings 和 .meta 檔案，產生的資料夾保留在本機。首次同步時請關閉 Unity。場景使用檔案編輯預約，不支援即時共同操作物件。</translation>
+    </message>
+    <message>
+        <source>Use the same Unreal Engine association on both computers. Share the .uproject file, Config, Content, Source, Plugins, Build and Shaders. Generated caches stay local. Close Unreal during initial sync; reserve maps and binary assets before editing.</source>
+        <translation>兩台電腦使用相同的 Unreal Engine 關聯版本。分享 .uproject 檔案及 Config、Content、Source、Plugins、Build、Shaders。產生的快取留在本機。首次同步時關閉 Unreal；編輯前預留地圖與二進位資產。</translation>
+    </message>
+    <message>
+        <source>Use the same Godot version on both computers. Shares project.godot, scenes, scripts and resources with their .import sidecars; the .godot cache stays local. Scenes use file reservations, not live object editing.</source>
+        <translation>在兩台電腦上使用相同的 Godot 版本。共用 project.godot、場景、指令碼和資源及其 .import 附屬檔案；.godot 快取保留在本機。場景使用檔案預留，而非即時物件編輯。</translation>
+    </message>
+    <message>
+        <source>Choose Folder…</source>
+        <translation>選擇資料夾…</translation>
+    </message>
+    <message>
+        <source>Connect Project</source>
+        <translation>連接專案</translation>
+    </message>
+    <message>
+        <source>Project Folder</source>
+        <translation>專案資料夾</translation>
+    </message>
+    <message>
+        <source>Could not connect the project: %1</source>
+        <translation>無法連接專案：%1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>檔案</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>狀態</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>編輯預約</translation>
+    </message>
+    <message>
+        <source>Synchronize</source>
+        <translation>同步</translation>
+    </message>
+    <message>
+        <source>Publish Selected</source>
+        <translation>發佈所選變更</translation>
+    </message>
+    <message>
+        <source>Use Host Copy</source>
+        <translation>使用主持人副本</translation>
+    </message>
+    <message>
+        <source>Keep Local Copy</source>
+        <translation>保留本機副本</translation>
+    </message>
+    <message>
+        <source>Reserve</source>
+        <translation>預約編輯</translation>
+    </message>
+    <message>
+        <source>Release Reservation</source>
+        <translation>取消編輯預約</translation>
+    </message>
+    <message>
+        <source>Open Local Folder</source>
+        <translation>開啟本機資料夾</translation>
+    </message>
+    <message>
+        <source>Stop Sync</source>
+        <translation>停止同步</translation>
+    </message>
+    <message>
+        <source>Shared by host</source>
+        <translation>主持人正在共用</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>衝突</translation>
+    </message>
+    <message>
+        <source>In sync</source>
+        <translation>已同步</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>已變更</translation>
+    </message>
+    <message>
+        <source>Connect a Unity project to this collaboration session. Guests choose an empty folder or an existing copy.</source>
+        <translation>將 Unity 專案連接到此工作階段。受邀者請選擇空白資料夾或現有副本。</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unity project…</source>
+        <translation>正在同步 Unity 專案…</translation>
+    </message>
+    <message>
+        <source>Waiting for the host to connect a Unity project.</source>
+        <translation>等待主持人連接 Unity 專案。</translation>
+    </message>
+    <message>
+        <source>Click Synchronize to download the host project into this folder.</source>
+        <translation>點選同步，將主持人的專案下載至此資料夾。</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unity Editor version.</source>
+        <translation>兩台電腦必須使用相同版本的 Unity Editor。</translation>
+    </message>
+    <message>
+        <source>Unity %1 · Ready. Host saves are shared; guests publish selected changes.</source>
+        <translation>Unity %1 · 就緒。主持人共用已儲存內容，受邀者發佈所選變更。</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. C# files can use live co-editing.</source>
+        <translation>請先預約此資源再發佈。C# 檔案可使用即時共同編輯。</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset, then choose which copy to keep. Recovery copies stay in .ryte-unity/recovery.</source>
+        <translation>本機變更與主持人的變更衝突。請預約資源並選擇保留的副本。復原副本儲存在 .ryte-unity/recovery 中。</translation>
+    </message>
+    <message>
+        <source>Unity sync: %1</source>
+        <translation>Unity 同步：%1</translation>
+    </message>
+    <message>
+        <source>Connect an Unreal project or an empty destination folder.</source>
+        <translation>連線 Unreal 專案或空的目的資料夾。</translation>
+    </message>
+    <message>
+        <source>Synchronizing Unreal project…</source>
+        <translation>正在同步 Unreal 專案…</translation>
+    </message>
+    <message>
+        <source>Unreal %1 · Ready. Publish selected changes after saving.</source>
+        <translation>Unreal %1 · 就緒。儲存後發佈選取的變更。</translation>
+    </message>
+    <message>
+        <source>Both computers must use the same Unreal Engine association.</source>
+        <translation>兩台電腦必須使用相同的 Unreal Engine 關聯版本。</translation>
+    </message>
+    <message>
+        <source>Waiting for the host project.</source>
+        <translation>正在等待主持人的專案。</translation>
+    </message>
+    <message>
+        <source>Reserve this asset before publishing. Source files support live co-editing.</source>
+        <translation>發佈前請預留此資產。原始碼檔案支援即時共同編輯。</translation>
+    </message>
+    <message>
+        <source>Local and host changes overlap. Reserve the asset and choose which copy to keep. Recovery: .ryte-unreal/recovery.</source>
+        <translation>本機變更與主持人的變更衝突。預留資產後選擇保留的副本。復原目錄：.ryte-unreal/recovery。</translation>
+    </message>
+    <message>
+        <source>Project sync: %1</source>
+        <translation>專案同步：%1</translation>
+    </message>
+    <message>
+        <source>Project types differ. Leave and select the same engine as the host.</source>
+        <translation>專案類型不同。請離開後選擇與主持人相同的引擎。</translation>
     </message>
 </context>
 <context>

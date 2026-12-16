@@ -1,4 +1,5 @@
 #include "debug/DebugManager.h"
+#include "debug/MemoryResponse.h"
 
 #include "core/Env.h"
 #include "core/Settings.h"
@@ -90,6 +91,7 @@ QString DebugManager::key(const QString &path) const
 void DebugManager::setState(State state)
 {
 	if (m_state != state) {
+		++m_memoryGeneration;
 		m_state = state;
 		emit stateChanged(state);
 	}
@@ -910,11 +912,12 @@ void DebugManager::launchWith(const QString &adapter, const QString &program, co
 				{ "supportsRunInTerminalRequest", false },
 				{ "locale", QLocale().name() },
 			},
-			[this](bool ok, const QJsonObject &, const QString &message) {
+			[this](bool ok, const QJsonObject &capabilities, const QString &message) {
 				if (!ok) {
 					fail(tr("The debug adapter failed to initialize: %1").arg(message));
 					return;
 				}
+				m_capabilities = capabilities;
 				m_client->request(m_launchCommand, m_launch, [this](bool launched, const QJsonObject &, const QString &msg) {
 					if (!launched) {
 						fail(tr("Launch failed: %1").arg(msg));
@@ -934,11 +937,12 @@ void DebugManager::connectTcp(quint16 port, const QJsonObject &launch)
 		m_client->request(QStringLiteral("initialize"),
 			QJsonObject { { "clientID", "ryte" }, { "clientName", "RYTE" }, { "adapterID", "java" }, { "pathFormat", "path" },
 				{ "linesStartAt1", true }, { "columnsStartAt1", true }, { "supportsVariableType", true } },
-			[this](bool ok, const QJsonObject &, const QString &message) {
+			[this](bool ok, const QJsonObject &capabilities, const QString &message) {
 				if (!ok) {
 					fail(tr("The debug adapter failed to initialize: %1").arg(message));
 					return;
 				}
+				m_capabilities = capabilities;
 				m_client->request(QStringLiteral("launch"), m_launch, [this](bool launched, const QJsonObject &, const QString &msg) {
 					if (!launched) {
 						fail(tr("Launch failed: %1").arg(msg));
@@ -951,6 +955,8 @@ void DebugManager::connectTcp(quint16 port, const QJsonObject &launch)
 
 void DebugManager::wireClient()
 {
+	m_capabilities = {};
+	++m_memoryGeneration;
 	connect(m_client, &DapClient::log, this, [this](const QString &text) { emit output(QStringLiteral("console"), text + QLatin1Char('\n')); });
 	connect(m_client, &DapClient::closed, this, [this](const QString &reason) {
 		if (isActive()) {
@@ -963,7 +969,10 @@ void DebugManager::wireClient()
 		m_client->respond(seq, command, false);
 	});
 	connect(m_client, &DapClient::event, this, [this](const QString &name, const QJsonObject &body) {
-		if (name == QLatin1String("initialized")) {
+		if (name == QLatin1String("capabilities")) {
+			const auto update = body.value("capabilities").toObject();
+			for (auto it = update.begin(); it != update.end(); ++it) m_capabilities.insert(it.key(), it.value());
+		} else if (name == QLatin1String("initialized")) {
 			m_configured = true;
 			for (const QString &file : breakpointFiles()) {
 				sendBreakpoints(file);
@@ -1151,6 +1160,29 @@ void DebugManager::evaluate(const QString &expression, const QString &context, s
 	});
 }
 
+void DebugManager::readMemory(quint64 address, int count, std::function<void(QByteArray, bool)> callback)
+{
+	if (!m_client || m_state != State::Stopped || !m_capabilities.value("supportsReadMemoryRequest").toBool() || count < 1 || count > 1048576) { callback({}, false); return; }
+	const auto client = m_client; const auto generation = m_memoryGeneration;
+	QJsonObject args { { "memoryReference", QStringLiteral("0x%1").arg(address, 0, 16) }, { "count", count }, { "offset", 0 } };
+	m_client->request(QStringLiteral("readMemory"), args, [this,client,generation,address,count,callback](bool ok, const QJsonObject &body, const QString &) {
+		QByteArray data;
+		ok = ok && client && m_client == client && generation == m_memoryGeneration && m_state == State::Stopped && DebugMemory::read(body,address,count,&data);
+		callback(ok ? data : QByteArray(), ok);
+	});
+}
+
+void DebugManager::writeMemory(quint64 address, const QByteArray &data, std::function<void(bool)> callback)
+{
+	if (!m_client || m_state != State::Stopped || !m_capabilities.value("supportsWriteMemoryRequest").toBool() || data.isEmpty() || data.size() > 1048576) { callback(false); return; }
+	const auto client = m_client; const auto generation = m_memoryGeneration; const int count = data.size();
+	QJsonObject args { { "memoryReference", QStringLiteral("0x%1").arg(address, 0, 16) }, { "offset", 0 },
+		{ "data", QString::fromLatin1(data.toBase64()) }, { "allowPartial", false } };
+	m_client->request(QStringLiteral("writeMemory"), args, [this,client,generation,count,callback](bool ok, const QJsonObject &body, const QString &) {
+		callback(ok && client && m_client == client && generation == m_memoryGeneration && m_state == State::Stopped && DebugMemory::wrote(body,count));
+	});
+}
+
 void DebugManager::addWatch(const QString &expression)
 {
 	if (expression.trimmed().isEmpty()) {
@@ -1265,6 +1297,8 @@ void DebugManager::restart()
 
 void DebugManager::endSession()
 {
+	++m_memoryGeneration;
+	m_capabilities = {};
 	if (m_client) {
 		DapClient *client = m_client;
 		m_client = nullptr;

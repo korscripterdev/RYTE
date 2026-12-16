@@ -52,6 +52,12 @@ ryte_add_test(tst_project SOURCES
 	${RYTE_SRC}/core/ProblemMatchers.cpp
 	${RYTE_SRC}/core/ProblemExplain.cpp)
 
+ryte_add_test(tst_shadergraph SOURCES
+	${RYTE_SRC}/studio/shader/ShaderGraph.cpp)
+
+ryte_add_test(tst_memoryscan SOURCES
+	${RYTE_SRC}/reverse/MemoryScan.cpp)
+
 ryte_add_test(tst_commands SOURCES
 	${RYTE_SRC}/core/CommandLine.cpp)
 target_compile_definitions(tst_commands PRIVATE RYTE_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
@@ -298,7 +304,15 @@ ryte_add_test(tst_lspremote SOURCES ${RYTE_SRC}/lsp/LspClient.cpp ${RYTE_SRC}/co
 	${RYTE_SRC}/remote/ExecTarget.cpp ${RYTE_SRC}/remote/RemoteSync.cpp ${RYTE_SRC}/remote/Remote.cpp)
 target_compile_definitions(tst_lspremote PRIVATE RYTE_VERSION="test")
 
+ryte_add_test(tst_unitycollab SOURCES ${RYTE_SRC}/collab/Collab.cpp ${RYTE_SRC}/collab/TextOperation.cpp
+	${RYTE_SRC}/collab/UnityProject.cpp ${RYTE_SRC}/collab/UnityCollab.cpp ${RYTE_SRC}/collab/CollabSettingsDialog.cpp LIBS Qt6::Widgets Qt6::Network Qt6::Concurrent)
+
 ryte_add_test(tst_collab SOURCES ${RYTE_SRC}/collab/TextOperation.cpp ${RYTE_SRC}/collab/Collab.cpp LIBS Qt6::Gui Qt6::Network)
+
+ryte_add_test(tst_collabdebate SOURCES ${RYTE_SRC}/collab/TextOperation.cpp ${RYTE_SRC}/collab/Collab.cpp
+	${RYTE_SRC}/collab/CollabDebate.cpp ${RYTE_SRC}/collab/CollabCliAgent.cpp
+	${RYTE_SRC}/ai/AgentWorkspaceData.cpp ${RYTE_SRC}/core/Env.cpp ${RYTE_SRC}/ai/AiProtocol.cpp
+	LIBS Qt6::Gui Qt6::Network Qt6::Concurrent)
 
 ryte_add_test(tst_pcap SOURCES ${RYTE_SRC}/pcap/Pcap.cpp LIBS Qt6::Network)
 

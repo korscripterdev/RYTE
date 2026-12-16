@@ -7,7 +7,7 @@
 namespace {
 const QList<QStringList> kSuffixes { { QStringLiteral("ryui") }, { QStringLiteral("ryflow") }, { QStringLiteral("ryscene") },
 	{ QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("gif"), QStringLiteral("webp"), QStringLiteral("svg"),
-		QStringLiteral("wav"), QStringLiteral("mp3"), QStringLiteral("ogg"), QStringLiteral("js") } };
+		QStringLiteral("wav"), QStringLiteral("mp3"), QStringLiteral("ogg"), QStringLiteral("ryshader"), QStringLiteral("js") } };
 }
 
 QList<QStringList> DevProject::scan(const QString &folder)

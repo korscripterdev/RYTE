@@ -2,9 +2,16 @@
 
 #include "ui/MainWindow.h"
 
+#include "ai/AiChatPanel.h"
+#include "collab/CollabSettingsDialog.h"
+#include "collab/CollabDebate.h"
+#include "collab/CollabDebateDialog.h"
 #include "collab/Collab.h"
+#include "collab/UnityCollab.h"
+#include "collab/UnityCollabDialog.h"
 #include "collab/RtcTunnel.h"
 #include "collab/SharedView.h"
+#include "core/Settings.h"
 #include "debug/DebugManager.h"
 #include "debug/DebugPanel.h"
 #include <QBuffer>
@@ -39,6 +46,7 @@
 #include <QTabWidget>
 #include <QVBoxLayout>
 
+
 namespace {
 
 constexpr quint16 kDefaultPort = 47711;
@@ -49,16 +57,6 @@ QString defaultName()
 	return name.isEmpty() ? QStringLiteral("RYTE") : name;
 }
 
-QStringList localAddresses()
-{
-	QStringList out;
-	for (const QHostAddress &a : QNetworkInterface::allAddresses()) {
-		if (a.protocol() == QAbstractSocket::IPv4Protocol && !a.isLoopback() && !a.isLinkLocal()) {
-			out << a.toString();
-		}
-	}
-	return out;
-}
 
 } // namespace
 
@@ -162,61 +160,165 @@ void MainWindow::showCollabCursors(const QString &relativePath)
 	}
 }
 
-void MainWindow::hostCollab(bool webRtc)
+void MainWindow::showCollabSettings(bool hosting, bool rtc, int tab)
 {
-	if (m_root.isEmpty()) {
-		notify(tr("Open the folder to share first."), Toast::Warning);
-		return;
+	if (!m_collabSettings) {
+		CollabSettingsDialog::Options options;
+		options.hosting = m_collab && m_collab->isActive() ? m_collab->isHost() : hosting;
+		options.rtc = m_rtcTunnel && m_rtcTunnel->isActive() ? true : rtc;
+		options.engine = m_collabEngine;
+		options.name = m_collabUser.isEmpty() ? defaultName() : m_collabUser;
+		options.folder = m_collab && m_collab->isActive() ? m_collabProjectFolder : m_root;
+		m_collabSettings = new CollabSettingsDialog(options, this);
+		connect(m_collabSettings, &CollabSettingsDialog::leaveRequested, this, &MainWindow::leaveCollab);
+		connect(m_collabSettings, &CollabSettingsDialog::closing, this, [this] {
+			if (m_debateDialog)
+				m_debateDialog->close();
+		});
+		connect(m_collabSettings, &CollabSettingsDialog::startRequested, this, [this] {
+			if ((m_collab && m_collab->isActive()) || (m_rtcTunnel && m_rtcTunnel->isActive()))
+				return;
+			const auto o = m_collabSettings->options();
+			if (o.name.isEmpty() || ((o.hosting || o.engine) && !QFileInfo(o.folder).isDir())) {
+				m_collabSettings->showError(tr("Choose a project folder and enter your name."));
+				return;
+			}
+			if (o.hosting && o.engine &&
+				UnityProject::version(o.folder,
+									  o.engine == 3 ? UnityProject::Kind::Godot
+									: o.engine == 2 ? UnityProject::Kind::Unreal
+													: UnityProject::Kind::Unity)
+					.isEmpty()) {
+				m_collabSettings->showError(tr("The folder does not match the selected project type."));
+				return;
+			}
+			QString host = o.address;
+			quint16 port = kDefaultPort;
+			if (!o.hosting && !o.rtc) {
+				QString portText;
+				if (host.startsWith('[') && host.contains("]:")) {
+					portText = host.section("]:", 1);
+					host = host.section("]:", 0, 0).mid(1);
+				} else if (host.count(':') == 1) {
+					portText = host.section(':', 1);
+					host = host.section(':', 0, 0);
+				}
+				if (!portText.isEmpty()) {
+					bool ok = false;
+					const auto value = portText.toUInt(&ok);
+					if (!ok || !value || value > 65535)
+						port = 0;
+					else
+						port = quint16(value);
+				}
+				if (host.isEmpty() || !port || o.code.isEmpty() ||
+					(o.address.endsWith(':') && portText.isEmpty())) {
+					m_collabSettings->showError(tr("Enter a valid host address, port and session code."));
+					return;
+				}
+			}
+			m_collabEngine = o.engine;
+			m_collabProjectFolder = o.folder;
+			m_collabUser = o.name;
+			m_collabPort = o.port;
+			if (o.hosting && QFileInfo(m_root).canonicalFilePath() != QFileInfo(o.folder).canonicalFilePath())
+				openFolder(o.folder);
+			if (o.hosting &&
+				QFileInfo(m_root).canonicalFilePath() != QFileInfo(o.folder).canonicalFilePath()) {
+				m_collabSettings->showError(tr("Could not open the workspace: %1").arg(o.folder));
+				return;
+			}
+			if (o.hosting)
+				startCollabHost(o.rtc);
+			else if (o.rtc) {
+				m_collabSettings->setPending(true);
+				showRtcCollab(false);
+			} else
+				connectCollabGuest(host, port, o.code, o.name);
+		});
 	}
-	if ((m_collab && m_collab->isActive()) || (m_rtcTunnel && m_rtcTunnel->isActive())) {
-		notify(tr("A co-editing session is already running. Leave it first."), Toast::Warning);
+	populateCollabSettings();
+	m_collabSettings->selectTab(tab);
+	m_collabSettings->show();
+	m_collabSettings->raise();
+	m_collabSettings->activateWindow();
+}
+void MainWindow::populateCollabSettings()
+{
+	if (!m_collabSettings)
 		return;
-	}
-	QDialog dialog(this);
-	dialog.setWindowTitle(tr("Host a Co-editing Session"));
-	auto *form = new QFormLayout(&dialog);
-	auto *name = new QLineEdit(defaultName(), &dialog);
-	auto *port = new QSpinBox(&dialog);
-	port->setRange(1024, 65535);
-	port->setValue(kDefaultPort);
-	form->addRow(tr("Your name"), name);
-	if (!webRtc) form->addRow(tr("Port"), port);
-	else port->hide();
-	auto *note = new QLabel(tr("Others on your network join with this computer's address and the session code, and you let each one in. "
-							   "They can open and edit any file in %1 and see your cursor. The connection is not encrypted: "
-							   "over the internet, use an SSH tunnel or a VPN.").arg(QDir::toNativeSeparators(m_root)),
-		&dialog);
-	if (webRtc) note->setText(tr("Share this folder through an encrypted WebRTC connection. Exchange invitation and answer with your partner; you approve access before editing starts."));
-	note->setWordWrap(true);
-	note->setObjectName(QStringLiteral("Muted"));
-	form->addRow(note);
-	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-	buttons->button(QDialogButtonBox::Ok)->setText(tr("Start Hosting"));
-	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-	form->addRow(buttons);
-	if (dialog.exec() != QDialog::Accepted) {
+	m_collabSettings->setSession(m_collab);
+	if (!m_collab || !m_collab->isActive() || m_collab->myId().isEmpty())
 		return;
+	ensureUnityCollab();
+	ensureCollabDebate();
+	if (m_collabEngine && (!m_unityDialog || m_unityDialog->controller() != m_unityCollab)) {
+		m_unityDialog = new UnityCollabDialog(m_unityCollab, m_collabProjectFolder, m_collabSettings, true);
+		m_collabSettings->setPanel(1, m_unityDialog);
+		if (m_collabEngine && !m_unityCollab->enabled()) {
+			QString error;
+			if (!m_unityCollab->configure(m_collabProjectFolder, &error))
+				m_collabSettings->showError(tr("Could not connect the project: %1").arg(error));
+		}
 	}
-	if (m_rtcTunnel) m_rtcTunnel->close();
+	if (!m_debateDialog || m_debateDialog->controller() != m_collabDebate) {
+		QString context;
+		if (auto *code = qobject_cast<CodeEditorTab *>(currentTab())) {
+			auto selected = code->editor()->textCursor().selectedText();
+			selected.replace(QChar(0x2029), QLatin1Char('\n')); // QTextCursor uses paragraph separators
+			context = (selected.isEmpty() ? code->editor()->document()->toPlainText() : selected).left(6000);
+		}
+		m_debateDialog = new CollabDebateDialog(m_collabDebate, context, m_collabSettings, true);
+		connect(m_debateDialog, &CollabDebateDialog::applyToChat, this, [this](const QString &prompt) {
+			if (!Settings::boolValue("ai.enabled"))
+				return;
+			showSidePanel(m_aiPanelIndex);
+			m_aiPanel->ask(prompt);
+		});
+		m_collabSettings->setPanel(2, m_debateDialog);
+		m_debateDialog->setEnabled(Settings::boolValue("ai.enabled"));
+		connect(Settings::notifier(), &Settings::Notifier::changed, m_debateDialog,
+				[panel = m_debateDialog](const QString &key) {
+					if (panel && key == QLatin1String("ai.enabled"))
+						panel->setEnabled(Settings::boolValue("ai.enabled"));
+				});
+	}
+}
+
+void MainWindow::hostCollab(bool webRtc) { showCollabSettings(true, webRtc); }
+void MainWindow::startCollabHost(bool webRtc)
+{
+	if (m_rtcTunnel)
+		m_rtcTunnel->close();
 	delete m_collab;
 	m_collab = new CollabSession(this);
 	QString error;
-	if (!m_collab->host(m_root, webRtc ? 0 : quint16(port->value()), name->text().trimmed().isEmpty() ? defaultName() : name->text().trimmed(), &error, webRtc)) {
+	if (!m_collab->host(m_root, webRtc ? 0 : m_collabPort, m_collabUser, &error, webRtc)) {
 		notify(tr("Could not start hosting: %1").arg(error), Toast::Error);
+		if (m_collabSettings)
+			m_collabSettings->showError(error);
 		return;
 	}
+	ensureCollabDebate();
+	ensureUnityCollab();
 	CollabSession *session = m_collab;
 	connect(session, &CollabSession::viewControl, this, &MainWindow::applyCollabControl);
-	connect(session, &CollabSession::viewFrame, this, [this](const QJsonObject &frame) { if (m_remoteView && m_collab) m_remoteView->receive(frame, frame.value("controller").toString() == m_collab->myId()); });
-	connect(session, &CollabSession::joinRequested, this, [this, session](const QString &id, const QString &who, const QString &address) {
-		const bool yes = QMessageBox::question(this, tr("Co-editing"), tr("%1 (%2) wants to join and edit the files in this folder. Let them in?").arg(who, address))
-			== QMessageBox::Yes;
-		session->admit(id, yes);
-		if (yes) {
-			notify(tr("%1 joined").arg(who));
-		}
+	connect(session, &CollabSession::viewFrame, this, [this](const QJsonObject &frame) {
+		if (m_remoteView && m_collab)
+			m_remoteView->receive(frame, frame.value("controller").toString() == m_collab->myId());
 	});
+	connect(session, &CollabSession::joinRequested, this,
+			[this, session](const QString &id, const QString &who, const QString &address) {
+				const bool yes =
+					QMessageBox::question(
+						this, tr("Co-editing"),
+						tr("%1 (%2) wants to join and edit the files in this folder. Let them in?")
+							.arg(who, address)) == QMessageBox::Yes;
+				session->admit(id, yes);
+				if (yes) {
+					notify(tr("%1 joined").arg(who));
+				}
+			});
 	connect(session, &CollabSession::peerLeft, this, [this](const QString &who) { notify(tr("%1 left").arg(who)); });
 	connect(session, &CollabSession::cursorsChanged, this, &MainWindow::showCollabCursors);
 	connect(session, &CollabSession::openOnHost, this, [this, session](const QString &rel) {
@@ -248,73 +350,18 @@ void MainWindow::hostCollab(bool webRtc)
 			}
 		}
 	}
-	if (webRtc) { showRtcCollab(true); return; }
-	// Who to tell, and how.
-	const QStringList addresses = localAddresses();
-	const QString where = addresses.isEmpty() ? QStringLiteral("127.0.0.1") : addresses.first();
-	const QString invite = tr("Join my RYTE co-editing session: address %1:%2, code %3").arg(where).arg(session->port()).arg(session->code());
-	QMessageBox box(this);
-	box.setWindowTitle(tr("Co-editing Session Started"));
-	box.setText(tr("Address: %1\nPort: %2\nCode: %3").arg(addresses.isEmpty() ? where : addresses.join(QStringLiteral(", "))).arg(session->port()).arg(session->code()));
-	box.setInformativeText(tr("Send the address and the code to the people you want to edit with (Collaborate: Join a Session…)."));
-	QPushButton *copy = box.addButton(tr("Copy Invitation"), QMessageBox::AcceptRole);
-	QPushButton *leave = box.addButton(tr("Leave Session"), QMessageBox::DestructiveRole);
-	box.addButton(QMessageBox::Close);
-	box.exec();
-	if (box.clickedButton() == copy) {
-		QApplication::clipboard()->setText(invite);
-	} else if (box.clickedButton() == leave) {
-		leaveCollab();
-	}
+	if (webRtc) { populateCollabSettings(); showRtcCollab(true); return; }
+	populateCollabSettings();
 }
 
-void MainWindow::joinCollab()
-{
-	if ((m_collab && m_collab->isActive()) || (m_rtcTunnel && m_rtcTunnel->isActive())) {
-		notify(tr("A co-editing session is already running. Leave it first."), Toast::Warning);
-		return;
-	}
-	QDialog dialog(this);
-	dialog.setWindowTitle(tr("Join a Co-editing Session"));
-	auto *form = new QFormLayout(&dialog);
-	auto *address = new QLineEdit(&dialog);
-	address->setPlaceholderText(QStringLiteral("192.168.0.12:%1").arg(kDefaultPort));
-	auto *code = new QLineEdit(&dialog);
-	code->setPlaceholderText(QStringLiteral("ABCDE-FGHJK"));
-	auto *name = new QLineEdit(defaultName(), &dialog);
-	form->addRow(tr("Address"), address);
-	form->addRow(tr("Code"), code);
-	form->addRow(tr("Your name"), name);
-	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-	buttons->button(QDialogButtonBox::Ok)->setText(tr("Join"));
-	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-	form->addRow(buttons);
-	if (dialog.exec() != QDialog::Accepted || address->text().trimmed().isEmpty()) {
-		return;
-	}
-	QString host = address->text().trimmed();
-	quint16 port = kDefaultPort;
-	// "host:port", "[v6]:port" or a bare host.
-	if (const int colon = int(host.lastIndexOf(QLatin1Char(':'))); colon > 0 && host.count(QLatin1Char(':')) == 1) {
-		port = quint16(host.mid(colon + 1).toUInt());
-		host = host.left(colon);
-	} else if (host.startsWith(QLatin1Char('[')) && host.contains(QLatin1String("]:"))) {
-		port = quint16(host.section(QLatin1String("]:"), 1).toUInt());
-		host = host.section(QLatin1String("]:"), 0, 0).mid(1);
-	}
-	if (port == 0) {
-		notify(tr("The address needs a port, like 192.168.0.12:%1").arg(kDefaultPort), Toast::Warning);
-		return;
-	}
-	if (m_rtcTunnel) m_rtcTunnel->close();
-	connectCollabGuest(host, port, code->text(), name->text().trimmed().isEmpty() ? defaultName() : name->text().trimmed());
-}
+void MainWindow::joinCollab() { showCollabSettings(false, false); }
 
 void MainWindow::connectCollabGuest(const QString &host, quint16 port, const QString &code, const QString &name)
 {
 	delete m_collab;
 	m_collab = new CollabSession(this);
+	ensureCollabDebate();
+	ensureUnityCollab();
 	CollabSession *session = m_collab;
 	connect(session, &CollabSession::viewControl, this, &MainWindow::applyCollabControl);
 	connect(session, &CollabSession::viewFrame, this, [this](const QJsonObject &frame) { if (m_remoteView && m_collab) m_remoteView->receive(frame, frame.value("controller").toString() == m_collab->myId()); });
@@ -329,12 +376,16 @@ void MainWindow::connectCollabGuest(const QString &host, quint16 port, const QSt
 	connect(session, &CollabSession::peerLeft, this, [this](const QString &who) { notify(tr("%1 left").arg(who)); });
 	connect(session, &CollabSession::cursorsChanged, this, &MainWindow::showCollabCursors);
 	connect(session, &CollabSession::joined, this, [this, session](const QStringList &files) {
+		populateCollabSettings();
 		notify(tr("Joined. %n file(s) open on the host; Collaborate: Open a Shared File… opens others.", nullptr, int(files.size())));
 		for (const QString &f : files) {
 			session->requestFile(f);
 		}
 	});
 	connect(session, &CollabSession::fileArrived, this, [this, session](const QString &rel, const QString &text) {
+		if(m_unityCollab&&m_unityCollab->enabled()&&!m_unityCollab->canAttachText(rel,text)) {
+			notify(tr("Unity sync: %1").arg(m_unityCollab->status()),Toast::Warning);return;
+		}
 		if (CodeEditorTab *open = collabTab(rel)) {
 			session->attach(rel, open->editor()->document()); // a fresh copy for a tab already open
 			return;
@@ -358,6 +409,7 @@ void MainWindow::connectCollabGuest(const QString &host, quint16 port, const QSt
 			session->requestFile(pick);
 		}
 	});
+	if (m_collabSettings) m_collabSettings->setSession(session);
 	session->join(host, port, code, name);
 	notify(tr("Connecting to %1:%2…").arg(host).arg(port));
 }
@@ -390,6 +442,7 @@ void MainWindow::leaveCollab()
 
 void MainWindow::showRtcCollab(bool hosting)
 {
+	if (!hosting && !m_collabSettings) { showCollabSettings(false, true); return; }
 	if (!hosting && ((m_collab && m_collab->isActive()) || (m_rtcTunnel && m_rtcTunnel->isActive()))) {
 		notify(tr("A co-editing session is already running. Leave it first."), Toast::Warning);
 		return;
@@ -406,7 +459,7 @@ void MainWindow::showRtcCollab(bool hosting)
 	auto *note = new QLabel(tr("Exchange these tokens privately with your partner. They contain connection addresses and access to the shared folder. For networks behind NAT, configure your STUN or TURN server before starting."), dialog);
 	note->setWordWrap(true);
 	form->addRow(note);
-	auto *name = new QLineEdit(defaultName(), dialog);
+	auto *name = new QLineEdit(m_collabUser.isEmpty() ? defaultName() : m_collabUser, dialog);
 	if (!hosting) form->addRow(tr("Your name"), name);
 	else name->hide();
 	auto *ice = new QLineEdit(dialog);
@@ -474,6 +527,7 @@ void MainWindow::showRtcCollab(bool hosting)
 	connect(tunnel, &RtcTunnel::closed, dialog, [=] { status->setText(tr("Stopped.")); start->setEnabled(false); accept->setEnabled(false); leave->setEnabled(false); });
 	connect(tunnel, &RtcTunnel::closed, this, [this, tunnel] {
 		if (m_rtcTunnel == tunnel) {
+			if(m_collabSettings)m_collabSettings->setPending(false);
 			shareCollabView(true);
 			if (m_remoteView) m_remoteView->receive({{"stopped", true}}, false);
 			if (m_collab) m_collab->leave();
@@ -482,7 +536,13 @@ void MainWindow::showRtcCollab(bool hosting)
 	});
 	QPointer<RtcTunnel> guarded = tunnel;
 	connect(dialog, &QDialog::finished, this, [dialog, guarded](int) { if (guarded && !dialog->property("connected").toBool()) guarded->close(); });
-	dialog->show();
+	if (m_collabSettings) {
+		buttons->button(QDialogButtonBox::Close)->hide();
+		m_collabSettings->setConnectionPage(dialog);
+		connect(m_collabSettings, &CollabSettingsDialog::closing, dialog, [this, dialog, guarded] {
+			if (guarded && !dialog->property("connected").toBool()) { guarded->close(); if(m_collab)m_collab->leave(); }
+		});
+	} else dialog->show();
 }
 
 void MainWindow::openCollabView()
@@ -498,6 +558,10 @@ void MainWindow::shareCollabView(bool stop)
 	if(!m_collab||!m_collab->isHost()||!m_collab->isActive())return;
 	bool ok=false;const auto choice=QInputDialog::getItem(this,tr("Share View"),tr("View"),{tr("Current Editor"),tr("Debugger")},0,false,&ok);if(!ok)return;
 	m_sharedWidget=choice==tr("Debugger")?static_cast<QWidget*>(m_debugPanel):static_cast<QWidget*>(currentTab());m_sharedController.clear();
+	ensureShareTimer();
+}
+void MainWindow::ensureShareTimer()
+{
 	if(!m_sharedViewTimer){m_sharedViewTimer=new QTimer(this);m_sharedViewTimer->setInterval(100);connect(m_sharedViewTimer,&QTimer::timeout,this,[this]{
 		if(!m_sharedWidget||!m_collab||!m_collab->isHost()||!m_collab->isActive()){shareCollabView(true);return;}
 		const auto image=m_sharedWidget->grab().toImage().scaled(QSize(1280,960),Qt::KeepAspectRatio,Qt::SmoothTransformation);QByteArray bytes;QBuffer buffer(&bytes);buffer.open(QIODevice::WriteOnly);image.save(&buffer,"JPEG",65);
@@ -505,6 +569,52 @@ void MainWindow::shareCollabView(bool stop)
 	});}
 	m_sharedViewTimer->start();
 }
+void MainWindow::ensureUnityCollab()
+{
+	if(!m_collab||m_unityCollab)return;
+	auto *sync=new UnityCollab(m_collab, m_collabEngine == 3 ? UnityProject::Kind::Godot : m_collabEngine == 2 ? UnityProject::Kind::Unreal : UnityProject::Kind::Unity);m_unityCollab=sync;
+	sync->unsaved=[this](const QString &relative){auto *tab=collabTab(relative);return tab&&tab->isModified();};
+	connect(sync,&UnityCollab::changed,this,[this,sync]{
+		if(m_collab&&!m_collab->isHost()&&sync->enabled())m_collabCache=sync->root();
+	});
+	connect(sync,&UnityCollab::applied,this,[this](const QStringList &paths){
+		for(const auto &path:paths)if(auto *tab=collabTab(path);tab&&!tab->isModified())tab->reload();
+	});
+}
+void MainWindow::openUnityCollab() { showCollabSettings(true, false, 1); }
+void MainWindow::ensureCollabDebate()
+{
+	if (!m_collab || m_collabDebate)
+		return;
+	auto *debate = new CollabDebate(m_collab);
+	m_collabDebate = debate;
+	connect(debate, &CollabDebate::invited, this, [this, debate] {
+		if (m_collabDebate != debate)
+			return;
+		if (!Settings::boolValue("ai.enabled")) {
+			debate->stop("ai-disabled");
+			return;
+		}
+		startAiDebate(); // invitation UI only: the local AI does not run until its owner joins
+	});
+	connect(Settings::notifier(), &Settings::Notifier::changed, debate, [debate](const QString &key) {
+		if (key == QLatin1String("ai.enabled") && !Settings::boolValue("ai.enabled"))
+			debate->stop("ai-disabled");
+	});
+}
+void MainWindow::startAiDebate()
+{
+	if (!Settings::boolValue("ai.enabled")) {
+		notify(tr("AI features are turned off in Settings."), Toast::Warning);
+		return;
+	}
+	if (!m_collab || !m_collab->isActive() || m_collab->myId().isEmpty()) {
+		notify(tr("Join a co-editing session first (Collaborate: Join a Session…)."), Toast::Warning);
+		return;
+	}
+	showCollabSettings(true, false, 2);
+}
+
 void MainWindow::applyCollabControl(const QString &peer,const QJsonObject &action)
 {
 	if(!m_sharedWidget||!m_collab||!m_collab->isHost())return;

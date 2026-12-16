@@ -22,6 +22,7 @@
 #include "media/audio/AudioEditor.h"
 #include "media/video/VideoEditor.h"
 #include "studio/game/SceneEditor.h"
+#include "studio/shader/ShaderEditor.h"
 #include "studio/flow/FlowEditor.h"
 #include "studio/pixel/PixelEditor.h"
 #include "studio/ui/UiDesigner.h"
@@ -423,8 +424,9 @@ void MainWindow::buildStatusBar()
 	static_cast<QVBoxLayout *>(m_backdrop->layout())->addWidget(m_statusBar);
 	m_statusBar->setVisible(m_statusVisible);
 
-	m_branchStatus->setToolTip(tr("Show changed files"));
-	connect(m_branchStatus, &QToolButton::clicked, this, &MainWindow::showChangesPopup);
+	connect(m_branchStatus, &QToolButton::clicked, this, &MainWindow::checkoutPicker);
+	m_branchStatus->setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(m_branchStatus, &QToolButton::customContextMenuRequested, this, [this] { showChangesPopup(); });
 	connect(m_problemStatus, &QToolButton::clicked, this, &MainWindow::problemStatusClicked);
 	// Brackets and quotes closing themselves, on or off for a moment.
 	const auto syncAutoClose = [this] {
@@ -909,6 +911,7 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 	connect(editor, &CodeEditor::openAsImageRequested, this, [this, code](const QString &p) { openAsImage(code, p); });
 #ifdef RYTE_HAS_WEBENGINE
 	connect(editor, &CodeEditor::searchWebRequested, this, [this](const QString &text) { openBrowser(RyteWeb::searchUrl(text)); });
+	connect(editor, &CodeEditor::debateSelectionRequested, this, [this] { startAiDebate(); });
 #endif
 	connect(code, &CodeEditorTab::compareWithDiskRequested, this, [this, code] {
 		if (QTabWidget *g = groupOf(code)) {
@@ -1063,6 +1066,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new NotebookEditor(abs, m_root, m_activeGroup); // Jupyter: cells run in a Python kernel
 	} else if (suffix == QLatin1String("ryflow")) {
 		tab = new FlowEditor(abs, m_activeGroup); // Dev Studio: visual programs
+	} else if (suffix == QLatin1String("ryshader")) {
+		tab = new ShaderEditor(abs, m_activeGroup);
 	} else if (suffix == QLatin1String("rypix")) {
 		tab = new PixelEditor(abs, QSize(32, 32), m_activeGroup); // Designer Studio: layers and frames
 	} else if (Languages::isFontFile(abs)) {

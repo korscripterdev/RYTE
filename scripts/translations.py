@@ -10,6 +10,9 @@ language (Korean/Japanese/Chinese: 1, most European languages: 2, Russian: 3).
 """
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -71,14 +74,41 @@ def apply(check_only=False):
 				tr.text = value if isinstance(value, str) else value[0]
 		if not check_only:
 			ET.indent(tree, space="    ")
+			# Qt keeps <context> at the left margin. Preserve that layout and let
+			# Linguist normalize escaping when available instead of rewriting every line.
+			root.text = "\n"
+			for context in root.findall("context"):
+				ET.indent(context, space="    ")
+				context.tail = "\n"
 			with open(path, "wb") as f:
 				f.write(b'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE TS>\n')
 				tree.write(f, encoding="utf-8", xml_declaration=False)
+			formatter = shutil.which("lconvert")
+			if formatter:
+				subprocess.run([formatter, "-i", path, "-o", path], check=True)
 		missing_total += len(missing)
 		print(f"{lang}: {len(missing)} missing")
 		for m in missing[:10]:
 			print("   ", repr(m))
-	return missing_total
+	# English uses native source text except numerus messages. Qt still needs both
+	# forms for those; excluding en from the dictionaries must not hide unfinished plurals.
+	english_path = os.path.join(TR, "ryte_en.ts")
+	english_missing = []
+	if os.path.exists(english_path):
+		for msg in load_tree(english_path).getroot().iter("message"):
+			if msg.get("numerus") != "yes":
+				continue
+			source = msg.findtext("source") or ""
+			translation = msg.find("translation")
+			forms = [] if translation is None else [form.text or "" for form in translation.findall("numerusform")]
+			placeholders = sorted(re.findall(r"%(?:L?\d+|n)", source))
+			if (translation is None or translation.get("type") == "unfinished" or len(forms) != 2
+				or any(not form or sorted(re.findall(r"%(?:L?\d+|n)", form)) != placeholders for form in forms)):
+				english_missing.append(source)
+	print(f"en: {len(english_missing)} unfinished or invalid plural messages")
+	for source in english_missing[:10]:
+		print("   ", repr(source))
+	return missing_total + len(english_missing)
 
 
 if __name__ == "__main__":

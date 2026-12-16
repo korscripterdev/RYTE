@@ -18,6 +18,7 @@
 #include "project/ProjectPanel.h"
 #include "ui/ActivityBar.h"
 #include "reverse/BinaryFile.h"
+#include "reverse/MemoryScanner.h"
 #include "reverse/ReverseView.h"
 #include "project/ProjectScripts.h"
 #include "testing/TestingPanel.h"
@@ -144,6 +145,7 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 		const QString path = tab ? tab->filePath() : QString();
 		decompileJava(isJavaBinary(path) ? path : QString());
 	}, QStringLiteral("cpu"));
+	addCommand(menus.file, QT_TR_NOOP("Reverse: Memory Scanner"), QKeySequence(), [this] { addTab(new MemoryScanner(m_activeGroup)); }, QStringLiteral("search"));
 	// The reversing workspace's own keys (X N ; Y Shift+F1 F2 F7 F8 F9) as commands, for the palette and scripts.
 	QMenu *reversing = menus.go->addMenu(tr("Reversing"));
 	const auto reverseCommand = [this, reversing](const char *id, void (ReverseView::*fn)()) {

@@ -34,3 +34,8 @@ aqtinstall.log
 # Personal CTF scripts kept out of the repository
 *.sage
 *.sage.py
+
+# Local artwork, promotional renders and generated code maps
+/output/
+/showcase/
+/graphify-out/

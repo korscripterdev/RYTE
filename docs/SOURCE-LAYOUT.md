@@ -17,6 +17,7 @@ their own section below.
 | `src/git/`, `src/explorer/`, `src/project/`, `src/testing/` | Git and GitHub, the file tree and search, projects and recovery, test runners. |
 | `src/extensions/`, `src/exthost/` | VS Code-style extensions and the separate extension host process ([EXTENSIONS.md](EXTENSIONS.md)). |
 | `src/ai/` | AI chat, actions and permissions, AI CLI agents. |
+| `src/collab/` | TCP/WebRTC sessions, engine project synchronization, shared views and CLI AI debate. |
 | `src/theme/` | Themes, icon themes, language packs. |
 | `src/office/`, `src/media/`, `src/studio/` | The Studios (below). |
 | `src/data/`, `src/http/`, `src/sql/`, `src/pdf/`, `src/fontview/`, `src/web/` | Viewers and editors for data files, HTTP requests, SQLite, PDF, fonts, web pages and shaders. |
@@ -67,7 +68,7 @@ so a change touches a small file whose name says what it holds.
 
 | folder | what |
 |---|---|
-| `codec/` | everything that reads or writes media, with Qt's media backend that ships with RYTE (no FFmpeg to install): `MediaInfo`, `MediaProbe`, `AudioDecoder`, `AudioEncoder`, `MediaWriter` (sound and pictures into MP4, MP3, M4A, FLAC…), `VideoFrameReader` (exact frames by seeking, or every frame in order) |
+| `codec/` | everything that reads or writes media, with Qt’s media backend; native-only Qt builds use installed FFmpeg/ffprobe for export and frame reading: `MediaInfo`, `MediaProbe`, `AudioDecoder`, `AudioEncoder`, `MediaWriter` (sound and pictures into MP4, MP3, M4A, FLAC…), `VideoFrameReader` (exact frames by seeking, or every frame in order) |
 | `audio/` | `AudioEditor*` (toolbar, playback, effects, analysis, script); `AudioDsp` (`AudioDspFiles`, `AudioDspEdit`, `AudioDspEffects`, `AudioDspNoise`, `AudioDspAnalysis`); `Audio` (plain WAV for the asset checks); `WaveformView` and the trim tool |
 | `video/` | `VideoEditor*` (media list, inspector, render, script), `VideoTimelineView.h`; `VideoProject` (model), `VideoCompositor` (one frame), `VideoAudioMix` (the sound), `VideoRenderer` (preview frames and export) |
 | `player/` | `MediaViewer`, the simple player |
@@ -80,6 +81,7 @@ so a change touches a small file whose name says what it holds.
 | `pixel/` | `PixelEditor*` (edit, palette, file, Photo menu, script); `PixelDoc` (layers, frames, .rypix, GIF), `PixelOps`, `PhotoOps` |
 | `ui/` | `UiDesigner*` (scene, export, AI, app); `UiDocument` (`UiDocumentExport`, `UiDocumentLayout`); `AppRunner` (running a design as an app) |
 | `flow/` | `FlowEditor`; `Flow` (`FlowExpression`, `FlowRunner`, `FlowBlocks`) |
+| `shader/` | `.ryshader` node graph model, editor, validation and GLSL export. |
 | `game/` | `SceneEditor*` (toolbar, inspector, objects, play, export, script); `GameRuntime` (the engine host; the engine is `resources/engine/ryte-engine.js`, see `docs/GAME-ENGINE.md`) |
 
 ## Keeping it maintainable

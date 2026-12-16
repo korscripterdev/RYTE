@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QByteArrayView>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
@@ -58,7 +59,7 @@ public:
 	QString error;
 	QString result;
 private:
-	void line(const QByteArray &bytes);
+	void line(QByteArrayView bytes);
 	void append(const QString &value);
 	QByteArray m_pending;
 	QString m_delta;
@@ -83,10 +84,11 @@ signals:
 	void activity(const QString &text);
 	void finished(bool success, bool stopped, const QString &text, const QString &error);
 private:
-	void consume();
+	void consume(bool drainAll = false);
 	void complete(int code, const QString &failure = QString());
 	QProcess m_process;
 	QTimer m_timeout;
+	QTimer m_outputTimer;
 	Stream m_stream;
 	QStringDecoder m_stderr { QStringDecoder::Utf8 };
 	QString m_errors;

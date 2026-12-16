@@ -101,6 +101,11 @@ public:
 	void variables(int reference, std::function<void(QList<DebugVariable>)> callback);
 	void evaluate(const QString &expression, const QString &context, std::function<void(QString result, int reference, bool ok)> callback);
 
+	// Raw memory of the stopped process, through the debug adapter (DAP readMemory/writeMemory).
+	bool isStopped() const { return m_state == State::Stopped; }
+	void readMemory(quint64 address, int count, std::function<void(QByteArray data, bool ok)> callback);
+	void writeMemory(quint64 address, const QByteArray &data, std::function<void(bool ok)> callback);
+
 	// Watch expressions
 	QStringList watches() const { return m_watches; }
 	void addWatch(const QString &expression);
@@ -155,6 +160,8 @@ private:
 	QString m_lastRoot;
 	QJsonObject m_lastConfiguration; // restart() starts this one again when set
 	QPointer<DapClient> m_client;
+	QJsonObject m_capabilities;
+	quint64 m_memoryGeneration = 0;
 	QJsonObject m_launch;
 	QString m_launchCommand = QStringLiteral("launch");
 	bool m_configured = false;

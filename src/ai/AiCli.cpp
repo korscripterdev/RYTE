@@ -8,10 +8,35 @@
 #include <QFileInfo>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QElapsedTimer>
+#include <QHash>
+#include <QMutex>
+#include <QMutexLocker>
+#include <QStandardPaths>
+#include <algorithm>
 
 namespace AiCli {
 
 namespace {
+
+struct ExecutableCache {
+	struct Entry {
+		QString path;
+		qint64 expires;
+	};
+	QMutex mutex;
+	QElapsedTimer clock;
+	QStringList paths;
+	QString cwd;
+	QHash<QStringList, Entry> entries;
+	ExecutableCache() { clock.start(); }
+};
+
+ExecutableCache &executableCache()
+{
+	static ExecutableCache cache;
+	return cache;
+}
 
 QString tr(const char *text)
 {
@@ -108,9 +133,60 @@ const Cli *find(const QString &id)
 	return nullptr;
 }
 
-QString executable(const Cli &cli)
+QString executable(const Cli &cli) { return executable(cli, Env::searchPaths()); }
+
+QString executable(const Cli &cli, const QStringList &paths)
 {
-	return Env::findFirstTool(cli.executables);
+	auto &cache = executableCache();
+	QMutexLocker lock(&cache.mutex);
+	const auto cwd = std::any_of(paths.cbegin(), paths.cend(),
+								 [](const QString &path) { return !path.isEmpty() && QDir::isRelativePath(path); })
+						 ? QDir::currentPath()
+						 : QString();
+	if (cache.paths != paths || cache.cwd != cwd) {
+		cache.paths = paths;
+		cache.cwd = cwd;
+		cache.entries.clear();
+	}
+	const auto now = cache.clock.elapsed();
+	const auto cached = cache.entries.constFind(cli.executables);
+	if (cached != cache.entries.cend() && now < cached->expires) {
+		if (cached->path.isEmpty())
+			return {};
+		const QFileInfo file(cached->path);
+		if (file.isFile() && file.isExecutable())
+			return cached->path;
+	}
+	QString found;
+	for (const auto &name : cli.executables) {
+		for (const auto &dir : paths) {
+			// Empty PATH entries must not make discovery depend on the current project.
+			if (dir.isEmpty())
+				continue;
+			const auto candidate = QStandardPaths::findExecutable(name, {dir});
+			if (candidate.isEmpty())
+				continue;
+			const QFileInfo file(candidate);
+			if (Env::isWindows() && candidate.contains(QLatin1String("WindowsApps"), Qt::CaseInsensitive) &&
+				file.size() == 0)
+				continue;
+			found = candidate;
+			break;
+		}
+		if (!found.isEmpty())
+			break;
+	}
+	if (cache.entries.size() >= 64)
+		cache.entries.clear();
+	cache.entries.insert(cli.executables, {found, now + (found.isEmpty() ? 1000 : 3000)});
+	return found;
+}
+
+void invalidateExecutables()
+{
+	auto &cache = executableCache();
+	QMutexLocker lock(&cache.mutex);
+	cache.entries.clear();
 }
 
 QStringList headlessCommand(const Cli &cli, const QString &prompt)

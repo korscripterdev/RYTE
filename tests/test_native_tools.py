@@ -1,4 +1,5 @@
 import unittest, importlib.util, types, sys, tempfile, pathlib, tarfile, io, struct, subprocess, re, json, sqlite3
+from contextlib import closing
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.modules.setdefault('lldb',types.ModuleType('lldb'))
 def load(name):
@@ -21,7 +22,8 @@ class NativeToolsTests(unittest.TestCase):
             self.assertIn('error',query(path,'UPDATE data SET value=0'))
             self.assertIn('error',query(path,'ATTACH DATABASE \'other.db\' AS other'))
             self.assertIn('error',query(path,'SELECT zeroblob(5000000)'))
-            self.assertEqual(sqlite3.connect(path).execute('SELECT value FROM data').fetchone()[0],42)
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(db.execute('SELECT value FROM data').fetchone()[0],42)
     def test_gpu_source_correlation(self):
         class Metric:
             def has_correlation_ids(self): return True

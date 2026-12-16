@@ -41,7 +41,8 @@ try:
  db=sqlite3.connect(pathlib.Path(a['path']).resolve().as_uri()+'?mode=ro',uri=True) if a['path'] else sqlite3.connect(':memory:')
  if not a['path']:
   db.executescript("CREATE TABLE sample(id INTEGER PRIMARY KEY,name TEXT,score REAL); INSERT INTO sample VALUES(1,'Ada',42),(2,'Lin',18),(3,'Sam',27);")
- db.enable_load_extension(False)
+ if hasattr(db,'enable_load_extension'):
+  db.enable_load_extension(False)
  if hasattr(db,'setlimit'):
   db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,1024*1024)
   db.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH,262144)
@@ -59,6 +60,8 @@ try:
   if row is None: break
   clean=[]
   for value in row:
+   if isinstance(value,(str,bytes)) and len(value)>1024*1024:
+    raise ValueError('SQL value exceeds 1 MiB')
    if isinstance(value,bytes): value='0x'+value[:256].hex()+('...' if len(value)>256 else '')
    if isinstance(value,str) and len(value)>4096: value=value[:4096]+'...'
    clean.append(value)

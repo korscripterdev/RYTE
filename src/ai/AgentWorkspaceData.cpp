@@ -185,25 +185,42 @@ void Stream::append(const QString &value)
 
 void Stream::feed(const QByteArray &bytes)
 {
-	m_pending += bytes;
-	qsizetype end;
-	while ((end = m_pending.indexOf('\n')) >= 0) {
-		const QByteArray row = m_pending.left(end);
-		m_pending.remove(0, end + 1);
-		line(row);
-	}
-	if (m_pending.size() > 2 * 1024 * 1024) {
-		error = QStringLiteral("The CLI sent an event larger than 2 MB.");
-		m_pending.clear();
+	if (!error.isEmpty())
+		return;
+	constexpr qsizetype limit = 2 * 1024 * 1024;
+	qsizetype start = 0;
+	while (start < bytes.size()) {
+		const auto end = bytes.indexOf('\n', start);
+		const auto size = (end < 0 ? bytes.size() : end) - start;
+		if (m_pending.size() + size > limit) {
+			error = QStringLiteral("The CLI sent an event larger than 2 MB.");
+			m_pending.clear();
+			return;
+		}
+		const QByteArrayView row(bytes.constData() + start, size);
+		if (end < 0) {
+			m_pending.append(row);
+			return;
+		}
+		if (m_pending.isEmpty())
+			line(row);
+		else {
+			m_pending.append(row);
+			line(m_pending);
+			m_pending.clear();
+		}
+		if (!error.isEmpty())
+			return;
+		start = end + 1;
 	}
 }
 
-void Stream::line(const QByteArray &bytes)
+void Stream::line(QByteArrayView bytes)
 {
 	if (bytes.trimmed().isEmpty()) return;
 	if (bytes.size() > 2 * 1024 * 1024) { error = QStringLiteral("The CLI sent an event larger than 2 MB."); return; }
 	QJsonParseError parse;
-	const QJsonDocument doc = QJsonDocument::fromJson(bytes, &parse);
+	const QJsonDocument doc = QJsonDocument::fromJson(QByteArray::fromRawData(bytes.data(), bytes.size()), &parse);
 	if (parse.error != QJsonParseError::NoError || !doc.isObject()) {
 		if (!m_json && m_plain.size() < kTextLimit) m_plain += (QString::fromUtf8(bytes) + QLatin1Char('\n')).left(kTextLimit - m_plain.size());
 		return;
@@ -263,9 +280,14 @@ Runner::Runner(QObject *parent) : QObject(parent)
 	m_process.setUnixProcessParameters(QProcess::UnixProcessFlag::CreateNewSession);
 #endif
 	m_timeout.setSingleShot(true);
+	m_outputTimer.setSingleShot(true);
+	m_outputTimer.setInterval(16);
+	connect(&m_outputTimer, &QTimer::timeout, this, [this] { consume(); });
 	connect(&m_timeout, &QTimer::timeout, this, [this] { m_timedOut = true; stop(); });
 	connect(&m_process, &QProcess::started, this, [this] { if (m_stopped) { stop(); return; } emit started(m_process.processId()); m_process.write(m_input.toUtf8()); m_process.closeWriteChannel(); m_input.clear(); });
-	connect(&m_process, &QProcess::readyReadStandardOutput, this, &Runner::consume);
+	connect(&m_process, &QProcess::readyReadStandardOutput, this, [this] {
+		if (!m_outputTimer.isActive()) m_outputTimer.start(16);
+	});
 	connect(&m_process, &QProcess::readyReadStandardError, this, [this] {
 		m_errors += m_stderr(m_process.readAllStandardError());
 		if (m_errors.size() > 16000) m_errors = m_errors.right(16000);
@@ -288,6 +310,7 @@ void Runner::start(const QString &program, const QStringList &args, const QStrin
 	const QProcessEnvironment &environment, int timeoutMs)
 {
 	if (busy()) return;
+	m_outputTimer.stop();
 	m_stream = Stream();
 	m_stderr = QStringDecoder(QStringDecoder::Utf8);
 	m_errors.clear();
@@ -300,19 +323,34 @@ void Runner::start(const QString &program, const QStringList &args, const QStrin
 	m_process.start(program, args);
 }
 
-void Runner::consume()
+void Runner::consume(bool drainAll)
 {
-	m_stream.feed(m_process.readAllStandardOutput());
+	m_outputTimer.stop();
+	// Bound normal event-loop work and coalesce small token bursts over a frame
+	// interval. On exit, drain before finished so final bytes cannot leak into
+	// the next request on this reusable runner.
+	do {
+		const auto chunk = m_process.read(64 * 1024);
+		if (chunk.isEmpty())
+			break;
+		m_stream.feed(chunk);
+	} while (drainAll && m_process.bytesAvailable() > 0);
 	const QString part = m_stream.takeDelta();
-	if (!part.isEmpty()) emit delta(part);
-	if (!m_stream.activity.isEmpty()) { emit activity(m_stream.activity); m_stream.activity.clear(); }
+	if (!part.isEmpty())
+		emit delta(part);
+	if (!m_stream.activity.isEmpty()) {
+		emit activity(m_stream.activity);
+		m_stream.activity.clear();
+	}
+	if (!drainAll && m_active && m_process.bytesAvailable() > 0)
+		m_outputTimer.start(0);
 }
 
 void Runner::complete(int code, const QString &failure)
 {
 	if (!m_active) return;
 	m_timeout.stop();
-	consume();
+	consume(true);
 	m_stream.finish();
 	const QString part = m_stream.takeDelta();
 	if (!part.isEmpty()) emit delta(part);
@@ -329,6 +367,7 @@ void Runner::complete(int code, const QString &failure)
 void Runner::stop()
 {
 	if (!m_active) return;
+	m_outputTimer.stop();
 	m_stopped = true;
 	const qint64 pid = m_process.processId();
 #ifdef Q_OS_UNIX

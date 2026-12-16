@@ -269,6 +269,7 @@ bool CollabSession::host(const QString &root, quint16 port, const QString &name,
 
 void CollabSession::share(const QString &relativePath, QTextDocument *doc)
 {
+	if(m_documentFilter && !m_documentFilter(relativePath))return;
 	if (!m_server || !doc || m_docs.contains(relativePath)) {
 		return;
 	}
@@ -292,6 +293,15 @@ void CollabSession::share(const QString &relativePath, QTextDocument *doc)
 	}
 }
 
+void CollabSession::setDocumentFilter(std::function<bool(const QString &)> filter)
+{
+	m_documentFilter=std::move(filter);
+	if(!isHost()||!m_documentFilter)return;
+	QList<QTextDocument*> remove;
+	for(const auto &doc:m_docs)if(!m_documentFilter(doc.path)&&doc.binding&&doc.binding->document())remove<<doc.binding->document();
+	for(auto *doc:remove)unshare(doc);
+}
+
 void CollabSession::unshare(QTextDocument *doc)
 {
 	for (auto it = m_docs.begin(); it != m_docs.end(); ++it) {
@@ -309,6 +319,7 @@ void CollabSession::unshare(QTextDocument *doc)
 
 void CollabSession::sendDoc(Connection &c, const QString &path)
 {
+	if(m_documentFilter && !m_documentFilter(path))return;
 	Doc *d = docFor(path);
 	if (!d) {
 		return;
@@ -344,6 +355,7 @@ void CollabSession::admit(const QString &peerId, bool yes)
 	}
 	QJsonArray files;
 	for (const QString &path : m_docs.keys()) {
+		if(m_documentFilter && !m_documentFilter(path))continue;
 		files.append(path);
 	}
 	send(c->socket, msg("welcome", { { QStringLiteral("id"), peerId }, { QStringLiteral("peers"), peers }, { QStringLiteral("files"), files }, { QStringLiteral("root"), QDir(m_root).dirName() } }));
@@ -385,7 +397,25 @@ void CollabSession::hostHandle(Connection &c, const QJsonObject &m)
 		if(++c.controlCount<=120 && QJsonDocument(action).toJson(QJsonDocument::Compact).size()<=4096) emit viewControl(c.peerId,action);
 		return;
 	}
+	if (t == QLatin1String("ai-debate")) {
+		const auto payload = m.value("message").toObject();
+		const auto now = QDateTime::currentMSecsSinceEpoch();
+		if (now - c.debateWindow > 1000) { c.debateWindow = now; c.debateCount = 0; }
+		if (++c.debateCount <= 30 && QJsonDocument(payload).toJson(QJsonDocument::Compact).size() <= 256*1024)
+			QTimer::singleShot(0,this,[this,id=c.peerId,payload] {
+				if (auto *connection=connectionOf(id);connection && connection->admitted) emit debateMessage(id,payload);
+			}); // identity comes from the admitted socket; callbacks may leave the session
+		return;
+	}
+	if(t==QLatin1String("unity-project")) {
+		const auto payload=m.value("message").toObject();const auto now=QDateTime::currentMSecsSinceEpoch();
+		if(now-c.unityWindow>1000){c.unityWindow=now;c.unityCount=0;}
+		if(++c.unityCount<=256 && QJsonDocument(payload).toJson(QJsonDocument::Compact).size()<=4*1024*1024)
+			QTimer::singleShot(0,this,[this,id=c.peerId,payload]{if(auto *peer=connectionOf(id);peer&&peer->admitted)emit unityMessage(id,payload);});
+		return;
+	}
 	const QString path = str(m, "path");
+	if(m_documentFilter && (t=="open"||t=="op"||t=="save") && !m_documentFilter(path))return;
 	if (t == QLatin1String("open")) {
 		if (!safeRelativePath(path)) {
 			return;
@@ -447,6 +477,7 @@ void CollabSession::hostHandle(Connection &c, const QJsonObject &m)
 
 void CollabSession::hostLocalEdit(const QString &path, const TextOperation &op)
 {
+	if(m_documentFilter && !m_documentFilter(path))return;
 	Doc *d = docFor(path);
 	if (!d) {
 		return;
@@ -469,7 +500,7 @@ QStringList CollabSession::workspaceFiles() const
 		for (const QString &part : rel.split(QLatin1Char('/'))) {
 			skipped = skipped || skip.contains(part);
 		}
-		if (!skipped && it.fileInfo().size() < 8 * 1024 * 1024) {
+		if (!skipped && it.fileInfo().size() < 8 * 1024 * 1024 && (!m_documentFilter || m_documentFilter(rel))) {
 			out << rel;
 		}
 	}
@@ -509,6 +540,20 @@ void CollabSession::join(const QString &address, quint16 port, const QString &co
 
 void CollabSession::guestHandle(const QJsonObject &m)
 {
+	if(type(m)==QLatin1String("unity-project")) {
+		const auto payload=m.value("message").toObject();
+		if(!m_myId.isEmpty() && QJsonDocument(payload).toJson(QJsonDocument::Compact).size()<=4*1024*1024)
+			QTimer::singleShot(0,this,[this,socket=QPointer<QTcpSocket>(m_socket),payload]{if(socket&&socket==m_socket&&!m_myId.isEmpty())emit unityMessage(kHostId,payload);});
+		return;
+	}
+	if (type(m) == QLatin1String("ai-debate")) {
+		const auto payload = m.value("message").toObject();
+		if (!m_myId.isEmpty() && QJsonDocument(payload).toJson(QJsonDocument::Compact).size() <= 256*1024)
+			QTimer::singleShot(0,this,[this,transport=QPointer<QTcpSocket>(m_socket),payload] {
+				if (transport && transport==m_socket && !m_myId.isEmpty()) emit debateMessage(kHostId,payload);
+			});
+		return;
+	}
 	if (type(m) == QLatin1String("view-frame")) { if (!m_myId.isEmpty()) emit viewFrame(m.value("frame").toObject()); return; }
 	const QString t = type(m);
 	const QString path = str(m, "path");
@@ -716,6 +761,7 @@ void CollabSession::flushCursor()
 
 void CollabSession::leave()
 {
+	const bool wasActive = isActive();
 	for (Doc &d : m_docs) {
 		if (d.binding) {
 			if (d.binding->document()) QObject::disconnect(d.binding->document(), nullptr, this, nullptr);
@@ -747,7 +793,51 @@ void CollabSession::leave()
 	m_buffer.clear();
 	m_myId.clear();
 	m_code.clear();
+	m_documentFilter = {};
 	m_pendingCursor = {};
+	if (wasActive) emit sessionClosed();
+}
+
+QList<CollabPeer> CollabSession::admittedPeers() const
+{
+	if (!isHost()) return peers();
+	QList<CollabPeer> result;
+	for (const auto *connection : m_connections) if (connection->admitted && m_peers.contains(connection->peerId)) result.append(m_peers.value(connection->peerId));
+	return result;
+}
+
+bool CollabSession::sendDebateMessage(const QJsonObject &message, const QString &recipient)
+{
+	if (!isActive() || m_myId.isEmpty() || QJsonDocument(message).toJson(QJsonDocument::Compact).size() > 256*1024) return false;
+	const auto envelope = msg("ai-debate",{{QStringLiteral("message"),message}});
+	if (!isHost()) {
+		if ((!recipient.isEmpty() && recipient != kHostId) || !m_socket || m_socket->bytesToWrite() > 1024*1024) return false;
+		send(m_socket,envelope); return true;
+	}
+	bool ok = true, delivered = recipient.isEmpty();
+	for (auto *connection : m_connections) if (connection->admitted && (recipient.isEmpty() || recipient == connection->peerId)) {
+		delivered = true;
+		if (connection->socket->bytesToWrite() > 1024*1024) { ok = false; continue; }
+		send(connection->socket,envelope);
+	}
+	return ok && delivered;
+}
+
+bool CollabSession::sendUnityMessage(const QJsonObject &message, const QString &recipient)
+{
+	if (!isActive() || m_myId.isEmpty() || QJsonDocument(message).toJson(QJsonDocument::Compact).size() > 4*1024*1024) return false;
+	const auto envelope = msg("unity-project",{{QStringLiteral("message"),message}});
+	if (!isHost()) {
+		if ((!recipient.isEmpty() && recipient != kHostId) || !m_socket || m_socket->bytesToWrite() > 1024*1024) return false;
+		send(m_socket,envelope); return true;
+	}
+	bool ok = true, delivered = recipient.isEmpty();
+	for (auto *connection : m_connections) if (connection->admitted && (recipient.isEmpty() || recipient == connection->peerId)) {
+		delivered = true;
+		if (connection->socket->bytesToWrite() > 1024*1024) { ok = false; continue; }
+		send(connection->socket,envelope);
+	}
+	return ok && delivered;
 }
 
 void CollabSession::publishView(const QJsonObject &frame)

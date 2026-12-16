@@ -360,6 +360,7 @@ void MainWindow::buildMenus()
 	addEditorCommand(selection, QT_TR_NOOP("Add Cursor Below"), "Ctrl+Alt+Down", withEditor([](CodeEditor *e) { e->addCursorVertical(1); }));
 	addEditorCommand(selection, QT_TR_NOOP("Add Next Occurrence"), "Ctrl+D", withEditor([](CodeEditor *e) { e->addNextOccurrence(); }));
 	addEditorCommand(selection, QT_TR_NOOP("Select All Occurrences"), "Ctrl+Shift+L", withEditor([](CodeEditor *e) { e->selectAllOccurrences(); }));
+	addEditorCommand(selection, QT_TR_NOOP("Align Cursors"), "", withEditor([](CodeEditor *e) { e->alignCursors(); }));
 	selection->addSeparator();
 	addEditorCommand(selection, QT_TR_NOOP("Fold"), "Ctrl+Shift+[", withEditor([](CodeEditor *e) { e->foldAtCursor(true); }));
 	addEditorCommand(selection, QT_TR_NOOP("Unfold"), "Ctrl+Shift+]", withEditor([](CodeEditor *e) { e->foldAtCursor(false); }));
@@ -820,6 +821,7 @@ void MainWindow::buildMenus()
 	buildStartCommands(file, view, help);
 	buildStudioCommands(view);
 	addCommand(help, QT_TR_NOOP("Help: VS Code Shortcut Differences"), QKeySequence(), [this] { showVsCodeKeyDifferences(); }, QStringLiteral("keyboard"));
+	addCommand(help, QT_TR_NOOP("Help: Keyboard Shortcuts & Conflicts"), QKeySequence(), [this] { showShortcutCheatSheet(); }, QStringLiteral("keyboard"));
 	addCommand(help, QT_TR_NOOP("Help: Report a Problem…"), QKeySequence(), [this] { reportProblem(); }, QStringLiteral("bug"));
 	addCommand(help, QT_TR_NOOP("Install Language Servers for This Folder…"), QKeySequence(), [this] { installLanguageServersForFolder(); }, QStringLiteral("download"));
 	addCommand(help, QT_TR_NOOP("Shell Command: Install 'ryte' Command in PATH"), QKeySequence(), [this] {

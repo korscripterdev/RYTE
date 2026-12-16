@@ -5,6 +5,8 @@ WebRTC for an encrypted connection between two people. Both retain host approval
 transformation for concurrent edits, shared-file browsing/saving and remote cursors/selections.
 They do not share terminals, audio or video. Editor/debugger view sharing is described below.
 
+Start with the [collaboration settings guide](COLLABORATION-SETTINGS.md) to choose a project profile, connect and manage synchronization or AI debate. The sections below describe the transports and protocol limits.
+
 ## WebRTC
 
 Requires a build with Qt WebEngine. RYTE uses Chromium's `RTCPeerConnection` and a reliable, ordered
@@ -79,3 +81,79 @@ Only share a view whose contents the guest may see; debugger variables and the s
 included. A peer's file-editing permission does not automatically grant screen/debugger control.
 Rendering of native embedded surfaces depends on their widget's capture support. No audio, terminal
 or operating-system desktop control is transmitted.
+
+## Participant AI debate
+
+Join a collaboration session first. Open **Collaborate: AI Debate…** from Tools, Lab or the command
+palette. Choose **Claude Code**, **Codex CLI** or **Gemini CLI** on your own computer. Select
+**CLI default model** to use that CLI’s configured default, or enter a model ID your account can
+access. Claude also offers its `sonnet`, `opus` and `haiku` aliases. No model access is invented or
+silently replaced with another backend.
+
+**Connect Account** opens the chosen official CLI in RYTE’s terminal: `claude auth login`,
+`codex login`, or Gemini’s interactive account chooser. Complete any browser sign-in yourself,
+then close the login window. An existing CLI login is reused. If the CLI is missing, the connection
+window offers its official installation command and documentation; installation requires clicking
+**Install Official CLI**. Closing the login window stops its terminal process. RYTE does not collect,
+copy or transmit passwords, OAuth tokens, account cookies or CLI authentication files. You do not
+enter an API key in this debate dialog. The CLI’s own authentication, model eligibility, quotas and
+billing apply; an API-key-configured CLI still follows its own configuration. A website login alone
+does not authenticate a CLI. Install a CLI version supporting the requested non-interactive stream
+and plan/read-only mode. Login is verified by the first successful CLI request; clicking **Done**
+only closes the login window. An authentication failure ends the debate and opens sign-in when the
+CLI error explicitly requests login; start a new debate after connecting.
+
+The host enters a topic and presses **Start Debate**. Each admitted partner receives an invitation,
+reviews the topic and optional shared file context, chooses their own local CLI/model, then presses
+**Join with My AI**. No CLI turn runs until everyone agrees. Each computer executes only its own
+approved turn; the host coordinates the order and relays actual replies, not simulated personas.
+Public CLI names and requested model IDs are shared; `default` means the CLI resolves its own model,
+not that RYTE has verified a particular underlying model. Executable paths, environment variables,
+account data and local settings are never accepted from the network or sent to other participants.
+
+The current file is excluded by default. The host may share up to 6000 characters; invitees see that
+context before approval. Topic, selected context and preceding replies go to participants and the
+providers used by their CLIs. Normal RYTE chat history and other project files are not attached.
+Each CLI request starts in an empty temporary working directory, reuses the Agent Workspace runner,
+and reads the prompt from standard input. Claude uses plan mode with built-in/MCP tools disabled;
+Codex uses its read-only sandbox; Gemini uses plan mode. RYTE grants no edit or execution-bypass
+permission and adds no RYTE app-control tools. Existing user/global CLI configuration still applies,
+so this is not an operating-system isolation guarantee. Peers’ text is treated as untrusted context.
+The CLIs may retain their own logs/history; Codex requests use `--ephemeral`. TCP remains plaintext;
+use WebRTC, SSH tunnelling or a VPN when appropriate.
+
+**Stop**, **Decline**, closing the dialog, disabling AI, an agent error, a participant leaving or lost
+transport ends the debate and stops local CLI process trees. File collaboration stays active unless
+you leave the session. Approval expires after two minutes; a turn after five minutes. Raw CLI errors
+stay local; other participants receive only a generic failure. Reopening **AI Debate** shows the
+session’s current or last transcript. Closing an active debate cancels it rather than hiding it.
+
+TCP supports 2–6 participants; WebRTC still pairs one host and one guest. Rounds are capped at 12
+total turns, each reply at 8192 UTF-8 bytes. Overflow ends the debate rather than silently truncating.
+The roster is fixed at invitation time; new arrivals wait for the next debate and receive none of
+the current debate’s packets. RYTE keeps the transcript in session memory, not a persistent shared
+chat archive. Older clients without this feature cannot approve an invitation.
+
+`tst_collabdebate` connects real local host/guest sockets and actual mock CLI subprocesses using the
+production runner. It checks distinct backends/models, consent, preceding replies, all three stream
+formats, sender/turn validation, process cancellation, timeouts, late replies, disconnects and limits.
+It does not call paid providers or change a real account’s login. CLI flags were checked against
+installed help and the [Claude CLI reference](https://code.claude.com/docs/en/cli-reference),
+[Codex non-interactive guide](https://developers.openai.com/codex/noninteractive), and
+[Gemini plan-mode guide](https://geminicli.com/docs/cli/plan-mode/).
+
+### CLI call overhead
+
+CLI discovery shares a bounded cache across the workspace and debate. Successful resolutions live
+for at most three seconds, missing-tool results for one second. PATH changes, relative-PATH working
+directory changes and deletion invalidate cached results. Connect Account, Check Connection and
+install/login completion force a fresh discovery. Each debate turn still uses its own CLI process;
+RYTE does not pre-start a paid request or reuse another participant’s account/session.
+
+The common runner coalesces small output bursts over 16 ms and processes normal output in 64 KiB
+batches so the event loop can continue. Process exit drains final output before finishing the request.
+Long JSON lines are parsed incrementally without rescanning the accumulated prefix. The existing
+2 MiB line and 100,000-character output limits still apply. These reduce local handling overhead,
+not provider inference/network latency. See [reproducible measurements](CLI-PERFORMANCE.md).
+
+Hosting and joining now start in [Collaboration Settings](COLLABORATION-SETTINGS.md). Select General Code, Unity or Unreal Engine in Connection, then use Project Sync and AI Debate in the same window. Each AI still uses its owner’s locally authenticated CLI and requires explicit participation.

@@ -1,5 +1,7 @@
 # RYTE Workspace 전환 계획과 진행 상태
 
+> Historical development notes. For current usage, see the [documentation index](../README.md).
+
 "RYTE Workspace 중심 통합 개발·디자인 플랫폼" 요구사항을 기존 코드 위에 안전하게 쌓기 위한 문서입니다.
 **완료**는 코드와 테스트로 확인한 것만 적습니다. 화면만 있고 동작하지 않는 기능은 만들지 않습니다.
 

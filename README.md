@@ -2,11 +2,13 @@
 
 <h1 align="center">RYTE</h1>
 <p align="center">A native C++ code editor with an OLED look, rounded UI and smooth motion — by <b>korscripterdev</b>.</p>
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a></p>
 
 ---
 
 RYTE is written from scratch in **C++20 + Qt 6** and builds with **CMake + Ninja** on **Windows**, **macOS** and **Debian / Ubuntu**. The terminal edition `ryte` is written in **Rust** (`cli/`).
-It has no extension system: language support, build tools, Git and the font viewer are built in.
+Language support, build tools, Git and the font viewer are built in; optional extensions run in a separate process.
+RYTE is a desktop application; no Android or iOS app is provided. Android features are development tools used from the desktop.
 
 ## Features
 
@@ -77,7 +79,7 @@ It has no extension system: language support, build tools, Git and the font view
 | Shaders | Dev Studio node-based fragment shaders (`.ryshader`): `uv`, `time`, `float`, `color`, maths (`mix`, `add`, `mul`, `sin`, `fract`, `length`) and an `output` node wired output-to-input, turned into GLSL and shown live on a quad (offscreen OpenGL context, macOS / Windows / Linux); copy the GLSL or export a `.frag` |
 | Games | Dev Studio 2D game scenes (`.ryscene`): objects with components, behaviours, no-code events and JavaScript; tilemaps painted with brush / fill / erase and tilesets; animation states (Animator); a keyframe timeline; 2D lights, parallax and repeating backgrounds; A* pathfinding around solid tiles; an asset browser; locked layers; play in the editor with pause, frame step, event breakpoints and a watch list; Export Game to one HTML5 page, an installable web app (PWA), an itch.io zip or a desktop program (`ryte-player`, Qt libraries copied in with macdeployqt / windeployqt) |
 | Recovery & sharing | Recovery Center: automatic and manual project snapshots (content-addressed, in `.ryte/snapshots`), per-file or whole-project restore that saves the current state first and never deletes newer files, damage check. `.rypack` export / import of a whole project with secrets left out and every path, size and SHA-256 checked on import |
-| Documents, 3D, CAD, sound | Read-only DOCX, HWPX, HWP 5, XLSX and PPTX with Markdown / HTML / CSV export (no outside library: own ZIP, DEFLATE and OLE readers); OBJ / STL / PLY 3D viewer; DXF drawings with layers and SVG / PNG export; sound waveform and trimming, audio and video editors (every format read and written inside RYTE: nothing else to install) |
+| Documents, 3D, CAD, sound | Read-only DOCX, HWPX, HWP 5, XLSX and PPTX with Markdown / HTML / CSV export (no outside library: own ZIP, DEFLATE and OLE readers); OBJ / STL / PLY 3D viewer; DXF drawings with layers and SVG / PNG export; sound waveform and trimming, audio and video editors (some export and frame-reading operations require installed FFmpeg/ffprobe when Qt’s FFmpeg plugin is unavailable) |
 | Android | Devices and emulators through adb, live logcat with level and text filters, APK install, screenshots |
 | Layout | Buttons in the top-right corner toggle the primary side bar, panel and secondary side bar; the side bar can sit left or right and the panel bottom, left or right |
 
@@ -123,7 +125,7 @@ On macOS, `scripts/package-macos.sh` bundles Qt, signs (Developer ID from `RYTE_
 
 ## Building
 
-Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.5 (6.8 recommended), and a C++20 compiler (MSVC 2022, Xcode clang or GCC 11+). With Rust (`cargo`) installed, the build also makes the terminal edition (`-DRYTE_CLI=OFF` skips it); `cargo test --manifest-path cli/Cargo.toml` runs its tests.
+Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.7 (CI uses 6.8.3), and a C++20 compiler (MSVC 2022, Xcode clang or GCC 11+). With Rust (`cargo`) installed, the build also makes the terminal edition (`-DRYTE_CLI=OFF` skips it); `cargo test --manifest-path cli/Cargo.toml` runs its tests.
 Optional Qt modules: Qt Multimedia (audio/video), Qt Image Formats, Qt PDF (PDF viewer), and Qt WebEngine with Qt WebChannel and Qt Positioning (HTML preview and web browser). Features whose module is missing are left out of the build.
 The first configure downloads brotli and woff2 (for `.woff2` support; `-DRYTE_WOFF2=OFF` skips them), and for reversing Capstone (`-DRYTE_DISASM=OFF`), Ghidra's decompiler from ghidra-native, built with its CPU specs and needing Python 3 to apply its patches (`-DRYTE_DECOMPILER=OFF`), and the CFR and Vineflower jars (`-DRYTE_JAVA_DECOMPILERS=OFF`).
 

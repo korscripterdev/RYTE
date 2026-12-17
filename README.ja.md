@@ -109,7 +109,7 @@ RYTE自体はデスクトップアプリです。**Android・iOS向けアプリ�
 
 CMake 3.21以上、Ninja、**Qt 6.7以上**（CIは6.8.3）、C++20コンパイラー（MSVC 2022・Xcode clang・GCC 11以上）が必要です。Rustの`cargo`があればターミナル版もビルドし、`-DRYTE_CLI=OFF`で除外できます。
 
-Qt Multimedia、Image Formats、PDF、WebEngine・WebChannel・Positioningは任意のモジュールです。見つからないモジュールの機能はビルドから除外されます。初回構成時にbrotli・woff2、Capstone、ghidra-native、CFR・Vineflowerをダウンロードします。それぞれ`RYTE_WOFF2`、`RYTE_DISASM`、`RYTE_DECOMPILER`、`RYTE_JAVA_DECOMPILERS`を`OFF`にして除外できます。Ghidraのパッチ適用にはPython 3が必要です。
+Qt Multimedia・MultimediaWidgetsは必須です。Image Formats、PDF、WebEngine・WebChannel・Positioningは任意で、見つからないモジュールの機能はビルドから除外されます。初回構成時にbrotli・woff2、Capstone、ghidra-native、CFR・Vineflowerをダウンロードします。それぞれ`RYTE_WOFF2`、`RYTE_DISASM`、`RYTE_DECOMPILER`、`RYTE_JAVA_DECOMPILERS`を`OFF`にして除外できます。Ghidraのパッチ適用にはPython 3が必要です。
 
 ビルドメニューは`build-tools/windows-build.cmd`、`build-tools/macos-build.command`、`build-tools/debian-build.sh`から開けます。**1**はビルド、ほかの項目でQtのパス・モジュール・テスト・パッケージ・署名を設定します。必要なツールは、確認後にインストールします。
 
@@ -119,10 +119,24 @@ Qt Multimedia、Image Formats、PDF、WebEngine・WebChannel・Positioningは任
 .\scripts\build.ps1 -Config Release -QtDir C:\Qt\6.8.3\msvc2022_64
 ```
 
-**macOS Universal:**
+**macOS — 使用中のMac向けビルド:**
+
+HomebrewのQtをインストール済みなら、次のコマンドを使ってください。Apple SiliconではARM64、Intel Macではx86_64になります。
 
 ```bash
-./scripts/build.sh macos-universal ~/Qt/6.8.3/macos
+./scripts/build.sh release
+```
+
+Qtの場所を指定する場合は、実際のインストール先を使います。
+
+```bash
+./scripts/build.sh release /opt/homebrew/opt/qt
+```
+
+**Universalビルドが必要な場合のみ:** ARM64とx86_64の両方を含むQt SDKを用意してください。HomebrewのARM64専用QtではUniversalビルドは作れません。次のパスは実際のインストール先に置き換えてください。
+
+```bash
+./scripts/build.sh macos-universal /actual/path/to/universal/Qt/macos
 ```
 
 **プリセットによるビルド・テスト:**

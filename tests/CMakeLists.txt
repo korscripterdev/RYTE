@@ -325,7 +325,9 @@ if(TARGET Qt6::WebEngineWidgets)
 	ryte_add_test(tst_rtc SOURCES ${RYTE_SRC}/collab/RtcTunnel.cpp ${RYTE_SRC}/collab/Collab.cpp
 		${RYTE_SRC}/collab/TextOperation.cpp LIBS Qt6::WebEngineWidgets Qt6::Network)
 	target_compile_definitions(tst_rtc PRIVATE RYTE_HAS_WEBENGINE=1)
-	set_tests_properties(tst_rtc PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTWEBENGINE_DISABLE_SANDBOX=1;QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu")
+	# Both peers are in this test process. Hosted runners cannot reliably resolve
+	# Chromium's .local ICE hostnames, so use direct host candidates for this test.
+	set_tests_properties(tst_rtc PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTWEBENGINE_DISABLE_SANDBOX=1;QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu --disable-features=WebRtcHideLocalIpsWithMdns")
 endif()
 
 ryte_add_test(tst_advanced SOURCES ${RYTE_SRC}/studio/game/LogicGraph.cpp ${RYTE_SRC}/codemap/CodeMap.cpp

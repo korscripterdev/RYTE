@@ -25,6 +25,32 @@ option(RYTE_DECOMPILER "Fetch Ghidra's decompiler (Apache 2.0, via ghidra-native
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml OpenGLWidgets LinguistTools)
+
+# Homebrew Qt normally contains only the host architecture. Diagnose an
+# incompatible universal build before downloading dependencies or compiling.
+if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+	get_target_property(RYTE_QT_CORE_BINARY Qt6::Core IMPORTED_LOCATION_RELEASE)
+	if(NOT RYTE_QT_CORE_BINARY)
+		get_target_property(RYTE_QT_CORE_BINARY Qt6::Core IMPORTED_LOCATION)
+	endif()
+	if(EXISTS "${RYTE_QT_CORE_BINARY}")
+		execute_process(COMMAND /usr/bin/lipo -archs "${RYTE_QT_CORE_BINARY}"
+			OUTPUT_VARIABLE RYTE_QT_ARCHS OUTPUT_STRIP_TRAILING_WHITESPACE
+			RESULT_VARIABLE RYTE_QT_ARCHS_RESULT ERROR_QUIET)
+		if(RYTE_QT_ARCHS_RESULT EQUAL 0)
+			string(REPLACE " " ";" RYTE_QT_ARCHS "${RYTE_QT_ARCHS}")
+			foreach(arch IN LISTS CMAKE_OSX_ARCHITECTURES)
+				if(NOT arch IN_LIST RYTE_QT_ARCHS)
+					message(FATAL_ERROR
+						"Requested macOS architecture ${arch}, but Qt at ${RYTE_QT_CORE_BINARY} "
+						"contains only: ${RYTE_QT_ARCHS}. "
+						"For this Mac use: ./scripts/build.sh release. "
+						"For macos-universal install a Qt SDK containing arm64 and x86_64.")
+				endif()
+			endforeach()
+		endif()
+	endif()
+endif()
 # JavaScript for Dev Studio games and apps (QJSEngine). Part of every Qt install with Qt Quick.
 find_package(Qt6 6.7 QUIET COMPONENTS Qml)
 # Audio/video editors use Qt Multimedia. Deploy Qt's FFmpeg plugin when available;

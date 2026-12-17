@@ -133,8 +133,10 @@ void run(QWidget *parent, const QString &path)
 	}
 #else
 	else if (suffix == QLatin1String("exe") || suffix == QLatin1String("msi")) {
-		started = QProcess::startDetached(QStringLiteral("wine"), { suffix == QLatin1String("msi") ? QStringLiteral("msiexec") : fi.absoluteFilePath() }
-			+ (suffix == QLatin1String("msi") ? QStringList { QStringLiteral("/i"), fi.absoluteFilePath() } : QStringList()), dir);
+		const QStringList arguments = suffix == QLatin1String("msi")
+			? QStringList { QStringLiteral("msiexec"), QStringLiteral("/i"), fi.absoluteFilePath() }
+			: QStringList { fi.absoluteFilePath() };
+		started = QProcess::startDetached(QStringLiteral("wine"), arguments, dir);
 	} else if (suffix == QLatin1String("deb") || suffix == QLatin1String("rpm")) {
 		started = QDesktopServices::openUrl(QUrl::fromLocalFile(fi.absoluteFilePath())); // the software installer
 	} else {

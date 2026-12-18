@@ -10,7 +10,8 @@ class ReadableBrowser;
 class QTreeWidgetItem;
 class QTreeWidget;
 
-// RYTE Help: the guide in resources/help/<language>.md followed by reference
+// RYTE Help: a first-steps chapter (resources/help/beginner_<language>.md, when there
+// is one), the guide in resources/help/<language>.md, then reference
 // sections generated from the live command list and the settings schema, so
 // they always match the program.
 class HelpPage : public EditorTab

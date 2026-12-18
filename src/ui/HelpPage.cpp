@@ -21,6 +21,8 @@
 #include <QSignalBlocker>
 #include <QTextBlock>
 #include <QTextBrowser>
+#include <QTextCursor>
+#include <QTextDocument>
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -51,6 +53,28 @@ QString defaultText(const Settings::Definition &def)
 		}
 	}
 	return v.toString();
+}
+
+// Underline every link. The default style sheet only applies to HTML, not to setMarkdown(),
+// and monochrome themes would otherwise draw links in the text colour, so nobody could
+// tell that "Open Folder…" in the guide runs the command.
+void underlineLinks(QTextDocument *document)
+{
+	QTextCursor c(document);
+	c.beginEditBlock();
+	for (QTextBlock b = document->begin(); b.isValid(); b = b.next()) {
+		for (auto it = b.begin(); !it.atEnd(); ++it) {
+			const QTextFragment frag = it.fragment();
+			if (frag.isValid() && frag.charFormat().isAnchor()) {
+				QTextCharFormat link;
+				link.setFontUnderline(true);
+				c.setPosition(frag.position());
+				c.setPosition(frag.position() + frag.length(), QTextCursor::KeepAnchor);
+				c.mergeCharFormat(link);
+			}
+		}
+	}
+	c.endEditBlock();
 }
 
 } // namespace
@@ -105,6 +129,7 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	m_view->applyReadableFormat();
 	ReadableBrowser::styleMarkdown(m_view->document(), RYTE_THEME.theme().color("surfaceAlt"), RYTE_THEME.theme().color("border"),
 		RYTE_THEME.theme().color("textMuted"));
+	underlineLinks(m_view->document());
 	buildToc();
 	m_view->moveCursor(QTextCursor::Start);
 	// The table of contents follows the reading position.
@@ -174,6 +199,16 @@ void HelpPage::applyStyle()
 
 QString HelpPage::guideMarkdown() const
 {
+	// A short first-steps chapter comes first, for languages that have one. There is no
+	// English fallback: someone reading another language keeps the guide as it was.
+	QString beginnerGuide;
+	for (const QString &lang : { I18n::effectiveLanguage(), I18n::effectiveLanguage().section(QLatin1Char('_'), 0, 0) }) {
+		QFile f(QStringLiteral(":/help/beginner_%1.md").arg(lang));
+		if (f.open(QIODevice::ReadOnly)) {
+			beginnerGuide = QString::fromUtf8(f.readAll()) + QStringLiteral("\n\n");
+			break;
+		}
+	}
 	// The tools overview shares the existing searchable guide and table of contents.
 	QString toolsGuide;
 	const QString toolsLanguage = I18n::effectiveLanguage().startsWith(QLatin1String("ko")) ? QStringLiteral("ko") : QStringLiteral("en");
@@ -185,10 +220,10 @@ QString HelpPage::guideMarkdown() const
 	for (const QString &lang : { I18n::effectiveLanguage(), I18n::effectiveLanguage().section(QLatin1Char('_'), 0, 0), QStringLiteral("en") }) {
 		QFile f(QStringLiteral(":/help/%1.md").arg(lang));
 		if (f.open(QIODevice::ReadOnly)) {
-			return toolsGuide + QString::fromUtf8(f.readAll());
+			return beginnerGuide + toolsGuide + QString::fromUtf8(f.readAll());
 		}
 	}
-	return toolsGuide;
+	return beginnerGuide + toolsGuide;
 }
 
 QString HelpPage::shortcutsMarkdown(const QList<QAction *> &commands) const

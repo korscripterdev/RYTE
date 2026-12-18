@@ -8,6 +8,7 @@
 #include "ui/MainWindow.h"
 #include "ui/MainWindowPanels.h"
 #include "ui/CommandSystemGui.h"
+#include "ui/MenuGrouping.h"
 
 #include <QAction>
 #include <QApplication>
@@ -329,7 +330,7 @@ CommandSystem::Result CommandSystem::runAction(QAction *a)
 		return { false, tr("That command is gone (its extension was turned off)") };
 	}
 	if (!a->isEnabled()) {
-		return { false, tr("%1 is not available right now").arg(a->text().remove(QLatin1Char('&'))) };
+		return { false, tr("%1 is not available right now").arg(MenuGrouping::title(a).remove(QLatin1Char('&'))) };
 	}
 	// Posted, so a dialog the command opens doesn't hold up the console (a macro can answer it).
 	QPointer<QAction> action(a);
@@ -343,7 +344,7 @@ CommandSystem::Result CommandSystem::runAction(QAction *a)
 		}
 	});
 	rebuild();
-	return { true, tr("Ran COMMAND.%1 (%2)").arg(m_actions.key(a), a->text().remove(QLatin1Char('&')).section(QLatin1Char('\t'), 0, 0)) };
+	return { true, tr("Ran COMMAND.%1 (%2)").arg(m_actions.key(a), MenuGrouping::title(a).remove(QLatin1Char('&')).section(QLatin1Char('\t'), 0, 0)) };
 }
 
 void CommandSystem::runScript(const QString &script, const QString &label)

@@ -7,6 +7,7 @@
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/ReadableBrowser.h"
+#include "ui/MenuGrouping.h"
 
 #include <QAction>
 #include <QDesktopServices>
@@ -198,7 +199,7 @@ QString HelpPage::shortcutsMarkdown(const QList<QAction *> &commands) const
 						 tr("Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program."),
 						 tr("Command"), tr("Shortcut"));
 	for (QAction *a : commands) {
-		QString text = a->text();
+		QString text = MenuGrouping::title(a);
 		QString keys = a->shortcut().toString(QKeySequence::NativeText);
 		const qsizetype tab = text.indexOf(QLatin1Char('\t'));
 		if (tab >= 0) {
@@ -360,7 +361,7 @@ void HelpPage::updateCommandResults(const QString &text)
 		if (!a || a->property("paletteHidden").toBool()) {
 			continue;
 		}
-		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const QString name = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 		const int score = qMax(CommandPalette::fuzzyScore(q, name), CommandPalette::fuzzyScore(q, a->property("commandId").toString()));
 		if (score > 0) {
 			scored << qMakePair(score, i);
@@ -369,7 +370,7 @@ void HelpPage::updateCommandResults(const QString &text)
 	std::stable_sort(scored.begin(), scored.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
 	for (int n = 0; n < scored.size() && n < 6; ++n) {
 		const QAction *a = m_commandActions.at(scored.at(n).second);
-		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const QString name = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 		const QString keys = a->shortcut().toString(QKeySequence::NativeText);
 		auto *item = new QListWidgetItem(RYTE_THEME.icon(QStringLiteral("play")), keys.isEmpty() ? name : QStringLiteral("%1    %2").arg(name, keys), m_commandResults);
 		item->setData(Qt::UserRole, scored.at(n).second);

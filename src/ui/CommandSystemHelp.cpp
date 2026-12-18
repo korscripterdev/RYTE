@@ -6,6 +6,7 @@
 
 #include "core/Keybindings.h"
 #include "ui/MainWindowPanels.h"
+#include "ui/MenuGrouping.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -80,7 +81,7 @@ QString CommandSystem::help(const QString &name)
 		return out.join(QLatin1Char('\n'));
 	}
 	if (QAction *a = actionFor(full)) {
-		QString label = a->text().section(QLatin1Char('\t'), 0, 0);
+		QString label = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0);
 		label.remove(QLatin1Char('&'));
 		QStringList menus;
 		for (QObject *o : a->associatedObjects()) {
@@ -141,7 +142,7 @@ QString CommandSystem::helpIndex(const QString &filter)
 			if (const Builtin *b = builtin(n)) {
 				summary = tr(b->summary);
 			} else if (QAction *a = m_actions.value(n)) {
-				summary = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+				summary = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 			}
 			out << QStringLiteral("COMMAND.%1  —  %2").arg(n, summary);
 		}

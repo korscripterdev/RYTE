@@ -25,6 +25,7 @@
 #include "ui/SettingsPage.h"
 #include "ui/Toast.h"
 #include "ui/WelcomePage.h"
+#include "ui/MenuGrouping.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -571,7 +572,7 @@ bool MainWindow::menuHelpClick(QMenu *menu, QEvent *event)
 	if (!action || action->menu() || action->property("commandId").toString().isEmpty()) {
 		return false;
 	}
-	QString text = action->text().section(QLatin1Char('\t'), 0, 0);
+	QString text = MenuGrouping::title(action).section(QLatin1Char('\t'), 0, 0);
 	text.remove(QLatin1Char('&'));
 	// Close the whole menu chain, then open the help on that command.
 	for (QWidget *w = menu; w; w = qobject_cast<QMenu *>(w->parentWidget())) {
@@ -629,7 +630,7 @@ void MainWindow::installVsCodeKeyHints()
 				return;
 			}
 			const QList<QKeySequence> keys = Keybindings::effectiveKeys(action);
-			const QString name = action->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+			const QString name = MenuGrouping::title(action).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 			notify(keys.isEmpty() ? tr("%1 is \"%2\" in VS Code; in RYTE it has no key yet.").arg(Keybindings::displayText(vsKey), name)
 								  : tr("%1 is \"%2\" in VS Code; in RYTE it is %3.").arg(Keybindings::displayText(vsKey), name, Keybindings::displayText(keys.first())),
 				Toast::Info, { { tr("Run It"), [action] { if (action) action->trigger(); } }, { tr("Use This Key"), [action, vsKey] {
@@ -665,7 +666,7 @@ void MainWindow::showVsCodeKeyDifferences()
 			for (const QKeySequence &k : keys) {
 				shown << Keybindings::displayText(k);
 			}
-			const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+			const QString name = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 			text += QStringLiteral("| %1 | %2 | %3 |\n").arg(Keybindings::displayText(vsKey), name, shown.isEmpty() ? tr("(no key)") : shown.join(QStringLiteral(", ")));
 			break;
 		}
@@ -685,7 +686,7 @@ void MainWindow::showShortcutCheatSheet()
 	for (QAction *a : std::as_const(m_commands)) {
 		if (a->property("commandId").toString().isEmpty())
 			continue;
-		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const QString name = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 		const QList<QKeySequence> appKeys = Keybindings::effectiveKeys(a);
 		for (const QKeySequence &k : appKeys)
 			byKey[Keybindings::displayText(k)] << name;
@@ -793,7 +794,7 @@ void MainWindow::checkSettings()
 	QHash<QString, QStringList> byKey;
 	for (QAction *a : std::as_const(m_commands)) {
 		for (const QKeySequence &k : Keybindings::effectiveKeys(a)) {
-			byKey[Keybindings::displayText(k)] << a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+			byKey[Keybindings::displayText(k)] << MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 		}
 	}
 	for (auto it = byKey.constBegin(); it != byKey.constEnd(); ++it) {

@@ -6,6 +6,7 @@
 
 #include "core/Keybindings.h"
 #include "theme/ThemeManager.h"
+#include "ui/MenuGrouping.h"
 
 #include <QAction>
 #include <QApplication>
@@ -39,7 +40,7 @@ QString keysText(const QList<QKeySequence> &keys)
 
 QString plainText(const QAction *action)
 {
-	return action->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+	return MenuGrouping::title(action).section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 }
 
 // 한/영, 한자 and the Japanese input method keys switch the input method: never shortcuts.

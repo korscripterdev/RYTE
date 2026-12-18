@@ -64,6 +64,7 @@
 #endif
 
 #include "ui/MainWindowPanels.h"
+#include "ui/MenuGrouping.h"
 
 // The menu bar: every command with its id, shortcut and icon.
 
@@ -861,4 +862,11 @@ void MainWindow::buildMenus()
 		m_commandSystem->execute(m_commandSystem->inspecting() ? QStringLiteral("COMMAND.GUI.INSPECT.OFF") : QStringLiteral("COMMAND.GUI.INSPECT"));
 	}, QStringLiteral("list"));
 	addCommand(help, QT_TR_NOOP("Command Help"), QKeySequence(), [this] { m_commandSystem->openHelpBrowser(); }, QStringLiteral("help"));
+
+	// "Docker: …", "Native: …" and the like go into a submenu each, so no menu runs off the screen.
+	for (QAction *top : bar->actions()) {
+		if (QMenu *menu = top->menu()) {
+			MenuGrouping::groupByPrefix(menu);
+		}
+	}
 }

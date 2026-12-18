@@ -40,6 +40,7 @@
 #endif
 
 #include "ui/MainWindowPanels.h"
+#include "ui/MenuGrouping.h"
 
 // Pickers: quick open, command palette, symbols, hierarchies, snippets, themes, languages.
 
@@ -328,12 +329,12 @@ QList<PaletteItem> MainWindow::commandItems()
 		if (a->property("paletteHidden").toBool()) {
 			continue;
 		}
-		QString text = a->text().section(QLatin1Char('\t'), 0, 0);
+		QString text = MenuGrouping::title(a).section(QLatin1Char('\t'), 0, 0);
 		text.remove(QLatin1Char('&'));
 		text.remove(QStringLiteral("…"));
 		QString shortcut = Keybindings::displayText(a->shortcut());
 		if (shortcut.isEmpty()) {
-			shortcut = Keybindings::displayText(a->text().section(QLatin1Char('\t'), 1));
+			shortcut = Keybindings::displayText(MenuGrouping::title(a).section(QLatin1Char('\t'), 1));
 		}
 		QPointer<QAction> action(a);
 		const QString id = a->property("commandId").toString();

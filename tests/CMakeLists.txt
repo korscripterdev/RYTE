@@ -346,3 +346,5 @@ if(Python3_Interpreter_FOUND)
 	set_tests_properties(tst_native_live PROPERTIES TIMEOUT 90)
 set_tests_properties(tst_profiler tst_native_live PROPERTIES RUN_SERIAL TRUE)
 endif()
+
+ryte_add_test(tst_menugrouping SOURCES ${RYTE_SRC}/ui/MenuGrouping.cpp LIBS Qt6::Widgets)

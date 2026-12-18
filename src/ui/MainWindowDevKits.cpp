@@ -25,6 +25,7 @@
 #include "ui/MainWindowPanels.h"
 #include "terminal/TerminalPanel.h"
 #include "terminal/TerminalWidget.h"
+#include "ui/MenuGrouping.h"
 
 #include <QDateTime>
 #include <QProcess>
@@ -115,7 +116,7 @@ void MainWindow::addCommandBundle(const QString &icon, const QString &tip, const
 			for (QAction *a : std::as_const(m_commands)) {
 				if (a->property("commandId").toString() == QString::fromUtf8(id)) {
 					// A copy so the shared command keeps its own (iconless) look in the menus.
-					QAction *item = menu->addAction(a->text(), a, &QAction::trigger);
+					QAction *item = menu->addAction(MenuGrouping::title(a), a, &QAction::trigger);
 					if (a->data().isValid()) {
 						item->setIcon(RYTE_THEME.icon(a->data().toString(), color));
 					}

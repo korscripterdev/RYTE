@@ -31,3 +31,7 @@ These preserve implementation decisions and past verification results; current u
 
 - [Implementation and verification history](archive/IMPLEMENTATION-PROGRESS.md)
 - [Workspace migration plan](archive/WORKSPACE-PLAN.md)
+
+## Update reviews
+
+- [2026-12-18 메뉴·통합 아이콘 요구 대조 (한국어)](UPDATE-REVIEW-2026-12-18.ko.md)

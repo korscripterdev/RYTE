@@ -26,7 +26,8 @@ target_compile_options(ryte_pack PRIVATE /utf-8 /W3)
 set_target_properties(ryte_pack PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # Resources for the installer window: strings, the interface font and the logo.
-configure_file(${PROJECT_SOURCE_DIR}/resources/fonts/pretendard.ttf ${CMAKE_CURRENT_BINARY_DIR}/res/pretendard.ttf COPYONLY)
+configure_file(${PROJECT_SOURCE_DIR}/resources/fonts/suite-variable.ttf ${CMAKE_CURRENT_BINARY_DIR}/res/suite-variable.ttf COPYONLY)
+configure_file(${PROJECT_SOURCE_DIR}/resources/fonts/SUITE-OFL.txt ${CMAKE_CURRENT_BINARY_DIR}/res/SUITE-OFL.txt COPYONLY)
 configure_file(${PROJECT_SOURCE_DIR}/resources/app/ryte.png ${CMAKE_CURRENT_BINARY_DIR}/res/ryte.png COPYONLY)
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/app/strings.json ${CMAKE_CURRENT_BINARY_DIR}/res/strings.json COPYONLY)
 
@@ -40,7 +41,7 @@ qt_add_executable(ryte_installer WIN32
 qt_add_resources(ryte_installer "installer_resources" BIG_RESOURCES
 	PREFIX "/"
 	BASE ${CMAKE_CURRENT_BINARY_DIR}/res
-	FILES ${CMAKE_CURRENT_BINARY_DIR}/res/pretendard.ttf ${CMAKE_CURRENT_BINARY_DIR}/res/ryte.png ${CMAKE_CURRENT_BINARY_DIR}/res/strings.json)
+	FILES ${CMAKE_CURRENT_BINARY_DIR}/res/suite-variable.ttf ${CMAKE_CURRENT_BINARY_DIR}/res/SUITE-OFL.txt ${CMAKE_CURRENT_BINARY_DIR}/res/ryte.png ${CMAKE_CURRENT_BINARY_DIR}/res/strings.json)
 target_compile_definitions(ryte_installer PRIVATE UNICODE _UNICODE RYTE_VERSION="${PROJECT_VERSION}")
 target_link_libraries(ryte_installer PRIVATE Qt6::Widgets Cabinet shell32 ole32 advapi32 user32)
 target_compile_options(ryte_installer PRIVATE /W3 /utf-8 /permissive-)

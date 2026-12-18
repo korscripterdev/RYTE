@@ -260,12 +260,22 @@ qt_add_resources(ryte "ryte_snippets"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets
 	FILES ${RYTE_SNIPPETS})
 
-# Bundled fonts (SIL Open Font License): Pretendard for the interface, D2Coding for Hangul in code.
+# Bundled fonts (SIL Open Font License): SUITE for the interface, D2Coding for Hangul in code.
 file(GLOB RYTE_FONTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/*.ttf)
+set(RYTE_SUITE_LICENSE ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/SUITE-OFL.txt)
 qt_add_resources(ryte "ryte_fonts" BIG_RESOURCES
 	PREFIX "/fonts"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts
-	FILES ${RYTE_FONTS})
+	FILES ${RYTE_FONTS} ${RYTE_SUITE_LICENSE})
+if(APPLE)
+	set_source_files_properties(${RYTE_SUITE_LICENSE} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/licenses")
+	target_sources(ryte PRIVATE ${RYTE_SUITE_LICENSE})
+else()
+	add_custom_command(TARGET ryte POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ryte>/licenses"
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different ${RYTE_SUITE_LICENSE} "$<TARGET_FILE_DIR:ryte>/licenses/SUITE-OFL.txt"
+		VERBATIM)
+endif()
 
 file(GLOB RYTE_HELP CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/*.md)
 qt_add_resources(ryte "ryte_help"

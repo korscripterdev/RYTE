@@ -14,7 +14,7 @@ RYTE自体はデスクトップアプリです。**Android・iOS向けアプリ�
 
 | 分野 | 内容 |
 | --- | --- |
-| エディター | シンタックスハイライト、複数カーソル、折りたたみ、ミニマップ、Git変更表示、あいまい検索のIntelliSense、自動インポート、オフライン補完、インライン提案。スニペット、インデントガイド、括弧・引用符の自動補完、正規表現の検索・置換、分割編集、Emmet、EditorConfig、各種文字コード、Markdownプレビュー、SVGのコード・画像表示。UIはPretendard、ハングルのコード表示はD2Codingを使用します。[補完エンジン](docs/COMPLETION.md)。 |
+| エディター | シンタックスハイライト、複数カーソル、折りたたみ、ミニマップ、Git変更表示、あいまい検索のIntelliSense、自動インポート、オフライン補完、インライン提案。スニペット、インデントガイド、括弧・引用符の自動補完、正規表現の検索・置換、分割編集、Emmet、EditorConfig、各種文字コード、Markdownプレビュー、SVGのコード・画像表示。UIはSUITE、ハングルのコード表示はD2Codingを使用します。[補完エンジン](docs/COMPLETION.md)。 |
 | 言語サーバー | LSPによる補完・シグネチャ・診断・定義・参照・名前変更・クイックフィックス・整形・アウトライン。clangd、basedpyright、csharp-ls、JDT LS、Kotlin、TypeScript、HTML/CSS/JSON、Bash、YAML、PHP、Dockerfile、Go、Rust、Lua、Swift、Dart、ZigをPATHから探すか、初回使用時に自動ダウンロードします。 |
 | ビルド・実行 | CMake、Gradle、Maven、.NET、Pythonプロジェクトを検出。実行（F5）、ビルド（Ctrl+Shift+B）、テスト、クリーン、Gradleタスク一覧、`tasks.json`、現在のファイルの実行。 |
 | メディア | 音声・動画の再生、シーク、ループ、速度・音量、全画面。画像のズーム、ピクセルグリッド・色の確認、Space+ドラッグによる移動。 |

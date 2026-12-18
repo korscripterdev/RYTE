@@ -221,7 +221,7 @@ public:
 			run([this] { m_view->OpenDevToolsWindow(); });
 		}
 	}
-	QString fontUrl() const override { return QStringLiteral("https://ryte.local/fonts/pretendard.ttf"); }
+	QString fontUrl() const override { return QStringLiteral("https://ryte.local/fonts/suite-variable.ttf"); }
 
 	void applySettings() override
 	{

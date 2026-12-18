@@ -31,7 +31,7 @@ cp "$BUILD/RYTE" "$APP/RYTE"
 [ -f "$BUILD/ryte-exthost" ] && cp "$BUILD/ryte-exthost" "$APP/"
 # Reversing: Ghidra's decompiler with its CPU specs, and the Java decompilers (CFR, Vineflower).
 [ -f "$BUILD/ryte-decompile" ] && cp "$BUILD/ryte-decompile" "$APP/"
-for dir in decompiler java; do
+for dir in decompiler java licenses; do
 	[ -d "$BUILD/$dir" ] && cp -r "$BUILD/$dir" "$APP/"
 done
 if [ -f "$BUILD/bin/ryte" ]; then

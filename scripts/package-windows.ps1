@@ -53,7 +53,7 @@ if (Test-Path $exthost) { Copy-Item $exthost $app }
 # Reversing: Ghidra's decompiler with its CPU specs, and the Java decompilers (CFR, Vineflower).
 $decompile = Join-Path $build 'ryte-decompile.exe'
 if (Test-Path $decompile) { Copy-Item $decompile $app }
-foreach ($dir in 'decompiler', 'java') {
+foreach ($dir in 'decompiler', 'java', 'licenses') {
 	$from = Join-Path $build $dir
 	if (Test-Path $from) { Copy-Item -Recurse $from $app }
 }

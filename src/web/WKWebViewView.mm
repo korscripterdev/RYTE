@@ -210,7 +210,7 @@ public:
 	QString fontUrl() const override
 	{
 		static const QString url = [] {
-			QFile file(QStringLiteral(":/fonts/pretendard.ttf"));
+			QFile file(QStringLiteral(":/fonts/suite-variable.ttf"));
 			return file.open(QIODevice::ReadOnly) ? QStringLiteral("data:font/ttf;base64,") + QString::fromLatin1(file.readAll().toBase64()) : QString();
 		}();
 		return url;

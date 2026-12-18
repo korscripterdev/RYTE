@@ -6,7 +6,7 @@
 namespace Fonts {
 
 void registerBundled();
-QString interfaceFamily();   // Pretendard
+QString interfaceFamily();   // SUITE
 QString hangulCodeFamily();  // D2Coding
 
 }

@@ -4,3 +4,5 @@
 *.icns binary
 *.bat text eol=crlf
 *.cmd text eol=crlf
+# Preserve the upstream font license text byte-for-byte.
+resources/fonts/SUITE-OFL.txt -whitespace

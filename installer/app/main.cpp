@@ -77,7 +77,7 @@ public:
 };
 
 const char *kStyleSheet = R"(
-* { font-family: "Pretendard", "Segoe UI"; font-size: 14px; color: #e4e4e4; }
+* { font-family: "SUITE Variable", "Segoe UI"; font-size: 14px; color: #e4e4e4; }
 QLabel#Title { font-size: 26px; font-weight: 600; }
 QLabel#Heading { font-size: 19px; font-weight: 600; }
 QLabel#Muted { color: #7c7c7c; }
@@ -148,7 +148,7 @@ int main(int argc, char *argv[])
 	QApplication::setOrganizationName(QStringLiteral("korscripterdev"));
 	QApplication::setApplicationName(QStringLiteral("RYTE"));
 	QApplication::setStyle(new SetupStyle);
-	QFontDatabase::addApplicationFont(QStringLiteral(":/pretendard.ttf"));
+	QFontDatabase::addApplicationFont(QStringLiteral(":/suite-variable.ttf"));
 	app.setStyleSheet(QString::fromUtf8(kStyleSheet));
 
 	QCommandLineParser parser;

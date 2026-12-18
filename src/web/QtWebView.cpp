@@ -66,7 +66,7 @@ public:
 
 	// The shared profile follows settings and theme changes by itself.
 	void applySettings() override { m_view->page()->setBackgroundColor(RYTE_THEME.theme().color("background")); }
-	QString fontUrl() const override { return QStringLiteral("ryte://fonts/pretendard.ttf"); }
+	QString fontUrl() const override { return QStringLiteral("ryte://fonts/suite-variable.ttf"); }
 
 private:
 	QWebEngineView *m_view;

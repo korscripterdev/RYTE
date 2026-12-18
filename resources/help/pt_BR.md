@@ -828,7 +828,7 @@ Arquivos abertos assim vão para a janela do RYTE que já está aberta (*Configu
 
 # Fontes
 
-A interface usa a fonte Pretendard incluída. No editor de código e no terminal, caracteres coreanos (hangul) usam a fonte D2Coding incluída e o texto latino mantém a fonte do editor. Altere em *Configurações › Editor › Fonte para hangul*.
+A interface usa a fonte SUITE incluída. No editor de código e no terminal, caracteres coreanos (hangul) usam a fonte D2Coding incluída e o texto latino mantém a fonte do editor. Altere em *Configurações › Editor › Fonte para hangul*.
 
 # Theme Studio
 

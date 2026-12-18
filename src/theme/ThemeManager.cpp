@@ -343,7 +343,7 @@ void ThemeManager::setTheme(const Theme &chosen, bool persist, bool live)
 	app->setPalette(pal);
 
 	QFont uiFont = app->font();
-	// The theme's font, or the bundled Pretendard; the system font only as a last resort.
+	// The theme's font, or the bundled SUITE; the system font only as a last resort.
 	const QString uiFamily = theme.uiFontFamily.isEmpty() ? Fonts::interfaceFamily() : theme.uiFontFamily;
 	if (!uiFamily.isEmpty()) {
 		uiFont.setFamily(uiFamily);

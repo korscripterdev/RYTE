@@ -76,7 +76,7 @@ QString pageStyleCss(const QString &fontUrl)
 		"::-webkit-scrollbar-corner{background:transparent;}")
 					  .arg(cssColor(t.color("selection")), cssColor(t.color("scrollbar")), cssColor(t.color("scrollbarHover")));
 	if (!fontUrl.isEmpty() && !Fonts::interfaceFamily().isEmpty()) {
-		css += QStringLiteral("@font-face{font-family:'RYTE UI';src:url('%1');}").arg(fontUrl);
+		css += QStringLiteral("@font-face{font-family:'RYTE UI';src:url('%1');font-weight:300 900;font-style:normal;}").arg(fontUrl);
 	}
 	css += QStringLiteral("body,input,textarea,button,select{font-family:'RYTE UI',system-ui,-apple-system,sans-serif !important;}");
 	return css;
@@ -93,7 +93,7 @@ void installPageStyle(QWebEngineProfile *profile)
 	if (!Settings::boolValue("browser.themeStyle")) {
 		return;
 	}
-	QString css = pageStyleCss(QStringLiteral("ryte://fonts/pretendard.ttf"));
+	QString css = pageStyleCss(QStringLiteral("ryte://fonts/suite-variable.ttf"));
 	css.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('`'), QStringLiteral("\\`"));
 	QWebEngineScript script;
 	script.setName(QStringLiteral("ryte-style"));
@@ -230,7 +230,7 @@ QString startPageHtml(const QString &fontUrl)
 		pattern = QStringLiteral("https://www.google.com/search?q=%s");
 	}
 	return QStringLiteral(R"(<!doctype html><html><head><meta charset="utf-8"><title>%1</title><style>
-@font-face{font-family:'RYTE UI';src:url('@RYTE_FONT@');}
+@font-face{font-family:'RYTE UI';src:url('@RYTE_FONT@');font-weight:300 900;font-style:normal;}
 html,body{height:100%;margin:0;background:%2;color:%3;font-family:'RYTE UI',system-ui,sans-serif;}
 .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
 h1{font-weight:700;letter-spacing:6px;font-size:44px;margin:0;color:%3;}

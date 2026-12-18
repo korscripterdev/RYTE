@@ -828,7 +828,7 @@ Les fichiers ouverts ainsi vont dans la fenêtre RYTE déjà ouverte (*Paramètr
 
 # Polices
 
-L'interface utilise la police Pretendard intégrée. Dans l'éditeur de code et le terminal, les caractères coréens (hangul) utilisent la police D2Coding intégrée et le texte latin garde la police de l'éditeur. Changez-la dans *Paramètres › Éditeur › Police hangul*.
+L'interface utilise la police SUITE intégrée. Dans l'éditeur de code et le terminal, les caractères coréens (hangul) utilisent la police D2Coding intégrée et le texte latin garde la police de l'éditeur. Changez-la dans *Paramètres › Éditeur › Police hangul*.
 
 # Theme Studio
 

@@ -828,7 +828,7 @@ So geöffnete Dateien gehen an das bereits offene RYTE-Fenster (*Einstellungen �
 
 # Schriften
 
-Die Oberfläche nutzt die mitgelieferte Schrift Pretendard. Im Code-Editor und Terminal verwenden koreanische Zeichen (Hangul) die mitgelieferte Schrift D2Coding, lateinischer Text behält die Editorschrift. Ändern unter *Einstellungen › Editor › Hangul-Schrift*.
+Die Oberfläche nutzt die mitgelieferte Schrift SUITE. Im Code-Editor und Terminal verwenden koreanische Zeichen (Hangul) die mitgelieferte Schrift D2Coding, lateinischer Text behält die Editorschrift. Ändern unter *Einstellungen › Editor › Hangul-Schrift*.
 
 # Theme Studio
 

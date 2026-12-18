@@ -834,7 +834,7 @@ Files opened this way go to the RYTE window that is already open (*Settings › 
 
 # Fonts
 
-The interface uses the bundled Pretendard font. In the code editor and terminal, Korean (Hangul) characters use the bundled D2Coding font while Latin text keeps the editor font. Change it in *Settings › Editor › Hangul Font*.
+The interface uses the bundled SUITE font. In the code editor and terminal, Korean (Hangul) characters use the bundled D2Coding font while Latin text keeps the editor font. Change it in *Settings › Editor › Hangul Font*.
 
 # Theme Studio
 

@@ -14,7 +14,7 @@ RYTE 자체는 데스크톱 앱입니다. **Android·iOS용 앱은 제공하지 
 
 | 분야 | 제공 기능 |
 | --- | --- |
-| 편집기 | 구문 강조, 다중 커서, 코드 접기, 미니맵, Git 변경 표시, 퍼지 검색 기반 IntelliSense, 자동 가져오기, 오프라인 자동완성과 인라인 제안. 스니펫, 들여쓰기 가이드, 자동 괄호·따옴표, 정규식 찾기·바꾸기, 분할 편집, Emmet, EditorConfig, 다양한 문자 인코딩, Markdown 미리보기와 SVG 코드·이미지 보기. UI에는 Pretendard, 한글 코드에는 D2Coding을 사용합니다. [자동완성 설명](docs/COMPLETION.md). |
+| 편집기 | 구문 강조, 다중 커서, 코드 접기, 미니맵, Git 변경 표시, 퍼지 검색 기반 IntelliSense, 자동 가져오기, 오프라인 자동완성과 인라인 제안. 스니펫, 들여쓰기 가이드, 자동 괄호·따옴표, 정규식 찾기·바꾸기, 분할 편집, Emmet, EditorConfig, 다양한 문자 인코딩, Markdown 미리보기와 SVG 코드·이미지 보기. UI에는 SUITE, 한글 코드에는 D2Coding을 사용합니다. [자동완성 설명](docs/COMPLETION.md). |
 | 언어 서버 | LSP 자동완성·서명·진단·정의·참조·이름 변경·빠른 수정·서식·개요. clangd, basedpyright, csharp-ls, JDT LS, Kotlin, TypeScript, HTML/CSS/JSON, Bash, YAML, PHP, Dockerfile, Go, Rust, Lua, Swift, Dart, Zig 서버를 PATH에서 찾거나 첫 사용 시 자동으로 내려받습니다. |
 | 빌드·실행 | CMake, Gradle, Maven, .NET, Python 프로젝트 감지. 실행(F5), 빌드(Ctrl+Shift+B), 테스트, 정리, Gradle 작업 목록, `tasks.json`, 현재 파일 실행. |
 | 미디어 | 오디오·비디오 재생, 탐색, 반복, 속도·음량, 전체 화면. 이미지 확대·축소, 픽셀 격자·색상 확인과 Space+드래그 이동. |

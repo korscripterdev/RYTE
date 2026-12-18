@@ -30,7 +30,7 @@ QString load(const QString &resource)
 
 void registerBundled()
 {
-	interfaceName() = load(QStringLiteral(":/fonts/pretendard.ttf"));
+	interfaceName() = load(QStringLiteral(":/fonts/suite-variable.ttf"));
 }
 
 QString interfaceFamily()

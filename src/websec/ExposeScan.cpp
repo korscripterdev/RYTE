@@ -29,12 +29,15 @@ QList<Kind> cookieIssues(const QNetworkCookie &cookie)
 
 QStringList findSerials(const QString &text)
 {
-	// 3+ groups of 4+ alphanumerics joined by - or _; the usual licence-key shape.
-	static const QRegularExpression re(QStringLiteral("\\b[A-Za-z0-9]{4,}(?:[-_][A-Za-z0-9]{4,}){2,}\\b"));
+	// A licence-key shape (3+ groups of 4+ alphanumerics joined by - or _) ONLY when it directly
+	// follows a serial/licence/key label. Without the label gate, normal page tokens (asset hashes,
+	// minified identifiers) light up every site; the label is what makes it a real exposure.
+	static const QRegularExpression re(QStringLiteral(
+		"(?i)\\b(?:serial|licen[sc]e|product[ _-]?key|activation|cd-?key|reg(?:istration)?[ _-]?key|key)\\W{1,12}([A-Za-z0-9]{4,}(?:[-_][A-Za-z0-9]{4,}){2,})\\b"));
 	QStringList out;
 	auto it = re.globalMatch(text);
 	while (it.hasNext()) {
-		const QString hit = it.next().captured(0);
+		const QString hit = it.next().captured(1);
 		if (!out.contains(hit)) {
 			out << hit;
 		}

@@ -19086,6 +19086,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>リバース: JAR またはクラスを逆コンパイル…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>リバース: APK または DEX を Java に逆コンパイル…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>リバース: メモリスキャナー</translation>
     </message>
@@ -19272,6 +19276,34 @@ Run this command again when the installation finishes.</source>
     <message>
         <source>Could not start Java: %1</source>
         <translation>Java を起動できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Java に逆コンパイル</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx がインストールされていません（brew install jadx、または github.com/skylot/jadx）</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Java ソースの出力フォルダ</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>jadx で %1 を逆コンパイル中…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx は %1 を逆コンパイルできませんでした（終了コード %2）</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>jadx を起動できませんでした: %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

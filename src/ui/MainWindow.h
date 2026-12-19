@@ -727,6 +727,8 @@ private:
 	QTimer *m_remoteTimer = nullptr;
 	QString m_remoteError; // the last one shown, so a dead connection doesn't toast every few seconds
 	void decompileJava(QString path); // CFR or Vineflower with the installed Java
+	void decompileApk(QString path); // jadx: apk/dex/jar/class -> Java source in a chosen folder
+	static bool isAndroidBinary(const QString &path);
 	static bool isJavaBinary(const QString &path);
 	void openGitGraph();
 	void interactiveRebase(const QString &base);

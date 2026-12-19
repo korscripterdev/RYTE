@@ -19238,6 +19238,10 @@ Instala primero %2 (para npm: Node.js desde https://nodejs.org) y luego ejecuta:
         <translation>Ingeniería inversa: descompilar JAR o clase…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>Reverse: Decompilar APK o DEX a Java…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>Ingeniería inversa: Escáner de memoria</translation>
     </message>
@@ -19424,6 +19428,34 @@ Vuelve a ejecutar este comando cuando termine la instalación.</translation>
     <message>
         <source>Could not start Java: %1</source>
         <translation>No se pudo iniciar Java: %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Decompilar a Java</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;Todos los archivos (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx no está instalado (brew install jadx, o github.com/skylot/jadx)</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Carpeta para el código Java</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>Decompilando %1 con jadx…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx no pudo decompilar %1 (código de salida %2)</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>No se pudo iniciar jadx: %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

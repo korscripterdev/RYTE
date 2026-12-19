@@ -19238,6 +19238,10 @@ Installiere zuerst %2 (für npm: Node.js von https://nodejs.org) und führe dann
         <translation>Reverse Engineering: JAR oder Klasse dekompilieren…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>Reverse: APK oder DEX zu Java dekompilieren…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>Reverse Engineering: Speicher-Scanner</translation>
     </message>
@@ -19424,6 +19428,34 @@ Führen Sie diesen Befehl erneut aus, wenn die Installation fertig ist.</transla
     <message>
         <source>Could not start Java: %1</source>
         <translation>Java konnte nicht gestartet werden: %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Zu Java dekompilieren</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx ist nicht installiert (brew install jadx, oder github.com/skylot/jadx)</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Ordner für den Java-Quellcode</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>%1 wird mit jadx dekompiliert…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx konnte %1 nicht dekompilieren (Exit-Code %2)</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>jadx konnte nicht gestartet werden: %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

@@ -96,6 +96,9 @@ private slots:
 	{
 		QVERIFY(Expose::findSerials(QStringLiteral("key: ABCD-1234-EFGH-5678 ok")).contains("ABCD-1234-EFGH-5678"));
 		QVERIFY(Expose::findSerials(QStringLiteral("just some words here")).isEmpty());
+		// Unlabelled dashed tokens (minified JS, asset hashes) must NOT be flagged — the noise the
+		// Google scan produced.
+		QVERIFY(Expose::findSerials(QStringLiteral("var a=\"chunk-a1b2-c3d4-e5f6\"; .btn-primary-large{}")).isEmpty());
 
 		const auto params = Expose::sensitiveUrlParams(QUrl(QStringLiteral("https://x.test/p?session_token=abcdef123&page=2")));
 		QVERIFY(params.contains("session_token"));

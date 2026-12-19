@@ -19238,6 +19238,10 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <translation>Engenharia reversa: descompilar JAR ou classe…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>Reverse: Descompilar APK ou DEX para Java…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>Engenharia reversa: Scanner de memória</translation>
     </message>
@@ -19424,6 +19428,34 @@ Execute este comando novamente quando a instalação terminar.</translation>
     <message>
         <source>Could not start Java: %1</source>
         <translation>Não foi possível iniciar o Java: %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Descompilar para Java</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx não está instalado (brew install jadx, ou github.com/skylot/jadx)</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Pasta para o código-fonte Java</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>Descompilando %1 com jadx…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx não conseguiu descompilar %1 (código de saída %2)</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>Não foi possível iniciar o jadx: %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

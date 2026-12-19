@@ -19086,6 +19086,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>逆向：反編譯 JAR 或類別…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>逆向：將 APK 或 DEX 反編譯為 Java…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>逆向：記憶體掃描器</translation>
     </message>
@@ -19272,6 +19276,34 @@ Run this command again when the installation finishes.</source>
     <message>
         <source>Could not start Java: %1</source>
         <translation>無法啟動 Java：%1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>反編譯為 Java</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;所有檔案 (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>未安裝 jadx（brew install jadx，或 github.com/skylot/jadx）</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Java 原始碼的輸出資料夾</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>正在用 jadx 反編譯 %1…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx 無法反編譯 %1（結束碼 %2）</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>無法啟動 jadx：%1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

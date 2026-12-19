@@ -3,6 +3,7 @@
 // view and named tab sessions (also kept per Git branch).
 #include "ui/MainWindow.h"
 
+#include "core/Env.h"
 #include "core/Settings.h"
 #include "explorer/ExplorerPanel.h"
 #include "data/CsvTableView.h"
@@ -144,6 +145,11 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 		EditorTab *tab = currentTab();
 		const QString path = tab ? tab->filePath() : QString();
 		decompileJava(isJavaBinary(path) ? path : QString());
+	}, QStringLiteral("cpu"));
+	addCommand(menus.file, QT_TR_NOOP("Reverse: Decompile APK or DEX to Java…"), QKeySequence(), [this] {
+		EditorTab *tab = currentTab();
+		const QString path = tab ? tab->filePath() : QString();
+		decompileApk(isAndroidBinary(path) ? path : QString());
 	}, QStringLiteral("cpu"));
 	addCommand(menus.file, QT_TR_NOOP("Reverse: Memory Scanner"), QKeySequence(), [this] { addTab(new MemoryScanner(m_activeGroup)); }, QStringLiteral("search"));
 	// The reversing workspace's own keys (X N ; Y Shift+F1 F2 F7 F8 F9) as commands, for the palette and scripts.
@@ -352,6 +358,12 @@ bool MainWindow::isJavaBinary(const QString &path)
 	return suffix == QLatin1String("jar") || suffix == QLatin1String("class") || suffix == QLatin1String("war");
 }
 
+bool MainWindow::isAndroidBinary(const QString &path)
+{
+	const QString suffix = QFileInfo(path).suffix().toLower();
+	return suffix == QLatin1String("apk") || suffix == QLatin1String("dex") || suffix == QLatin1String("aar");
+}
+
 // The JDK's java, or empty. macOS ships a /usr/bin/java stub that only asks to install Java.
 static QString findJava()
 {
@@ -467,6 +479,52 @@ void MainWindow::decompileJava(QString path)
 	process->start(java, args);
 }
 
+// jadx turns an .apk/.dex/.jar/.class into readable Java source in a folder the user picks.
+void MainWindow::decompileApk(QString path)
+{
+	if (path.isEmpty()) {
+		path = QFileDialog::getOpenFileName(this, tr("Decompile to Java"), m_root,
+			tr("Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)"));
+		if (path.isEmpty()) {
+			return;
+		}
+	}
+	const QString jadx = Env::findTool(QStringLiteral("jadx"));
+	if (jadx.isEmpty()) {
+		notify(tr("jadx is not installed (brew install jadx, or github.com/skylot/jadx)"), Toast::Warning);
+		return;
+	}
+	const QFileInfo input(path);
+	const QString out = QFileDialog::getExistingDirectory(this, tr("Folder for the Java source"), input.absolutePath());
+	if (out.isEmpty()) {
+		return;
+	}
+	QDir().mkpath(out);
+	auto *process = new QProcess(this);
+	process->setProcessChannelMode(QProcess::MergedChannels);
+	notify(tr("Decompiling %1 with jadx…").arg(input.fileName()));
+	connect(process, &QProcess::finished, this, [this, process, out, input](int code) {
+		const QString log = QString::fromUtf8(process->readAll());
+		process->deleteLater();
+		QDirIterator it(out, { QStringLiteral("*.java") }, QDir::Files, QDirIterator::Subdirectories);
+		if (!it.hasNext()) {
+			notify(tr("jadx could not decompile %1 (exit code %2)").arg(input.fileName()).arg(code), Toast::Error);
+			appendExtensionOutput(QStringLiteral("APK Decompiler"), log, true, true, true);
+			return;
+		}
+		addFolderToWorkspace(out);
+		openFile(it.next());
+		notify(tr("Decompiled %1 into %2").arg(input.fileName(), QDir::toNativeSeparators(out)));
+	});
+	connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
+		if (error == QProcess::FailedToStart) {
+			notify(tr("Could not start jadx: %1").arg(process->errorString()), Toast::Error);
+			process->deleteLater();
+		}
+	});
+	process->start(jadx, { input.absoluteFilePath(), QStringLiteral("-d"), out });
+}
+
 void MainWindow::openReverse(QString path)
 {
 	if (path.isEmpty()) {
@@ -474,6 +532,10 @@ void MainWindow::openReverse(QString path)
 		if (path.isEmpty()) {
 			return;
 		}
+	}
+	if (isAndroidBinary(path)) {
+		decompileApk(path); // apk/dex/aar -> Java source via jadx
+		return;
 	}
 	if (isJavaBinary(path)) {
 		decompileJava(path); // bytecode, not machine code

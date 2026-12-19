@@ -19050,6 +19050,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <translation>리버싱: JAR 또는 클래스 디컴파일…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>리버스: APK 또는 DEX를 Java로 디컴파일…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>리버싱: 메모리 스캐너</translation>
     </message>
@@ -19236,6 +19240,34 @@ Run this command again when the installation finishes.</source>
     <message>
         <source>Could not start Java: %1</source>
         <translation>Java를 시작하지 못했습니다: %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Java로 디컴파일</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;모든 파일 (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx가 설치되어 있지 않습니다 (brew install jadx, 또는 github.com/skylot/jadx)</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Java 소스를 넣을 폴더</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>jadx로 %1 디컴파일 중…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx가 %1을(를) 디컴파일하지 못했습니다 (종료 코드 %2)</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>jadx를 시작하지 못했습니다: %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

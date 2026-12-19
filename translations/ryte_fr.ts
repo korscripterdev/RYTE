@@ -19238,6 +19238,10 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
         <translation>Rétro-ingénierie : décompiler un JAR ou une classe…</translation>
     </message>
     <message>
+        <source>Reverse: Decompile APK or DEX to Java…</source>
+        <translation>Reverse : décompiler un APK ou DEX en Java…</translation>
+    </message>
+    <message>
         <source>Reverse: Memory Scanner</source>
         <translation>Rétro-ingénierie : Scanner de mémoire</translation>
     </message>
@@ -19424,6 +19428,34 @@ Relancez cette commande une fois l’installation terminée.</translation>
     <message>
         <source>Could not start Java: %1</source>
         <translation>Impossible de lancer Java : %1</translation>
+    </message>
+    <message>
+        <source>Decompile to Java</source>
+        <translation>Décompiler en Java</translation>
+    </message>
+    <message>
+        <source>Android/Java (*.apk *.dex *.jar *.aar *.class);;All Files (*)</source>
+        <translation>Android/Java (*.apk *.dex *.jar *.aar *.class);;Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>jadx is not installed (brew install jadx, or github.com/skylot/jadx)</source>
+        <translation>jadx n&apos;est pas installé (brew install jadx, ou github.com/skylot/jadx)</translation>
+    </message>
+    <message>
+        <source>Folder for the Java source</source>
+        <translation>Dossier pour le code source Java</translation>
+    </message>
+    <message>
+        <source>Decompiling %1 with jadx…</source>
+        <translation>Décompilation de %1 avec jadx…</translation>
+    </message>
+    <message>
+        <source>jadx could not decompile %1 (exit code %2)</source>
+        <translation>jadx n&apos;a pas pu décompiler %1 (code de sortie %2)</translation>
+    </message>
+    <message>
+        <source>Could not start jadx: %1</source>
+        <translation>Impossible de démarrer jadx : %1</translation>
     </message>
     <message>
         <source>Open for Reversing</source>

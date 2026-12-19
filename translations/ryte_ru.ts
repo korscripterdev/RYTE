@@ -9923,6 +9923,10 @@ A program can change files and settings on this computer. Run only programs you 
         <translation>Инструмент хешей</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>Инспектор JWT</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>Запуск</translation>
     </message>
@@ -9945,6 +9949,10 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Choose Wordlist…</source>
         <translation>Выбрать словарь…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>Вставьте JWT (header.payload.signature).</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -10045,6 +10053,58 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>Взломано по словарю.</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>Недействительный JWT.</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>Алгоритм</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>Заголовок</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>Payload</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>Без подписи (alg: none)</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>Сервер примет поддельный неподписанный токен.</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>Без срока действия</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>Токен не истекает (нет claim exp).</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>Истёк</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>Секрет взломан</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  Выберите словарь, чтобы подобрать HMAC-секрет.</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>Декодировано — проблем: %1.</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>Декодировано — явных проблем нет.</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10829,6 +10889,14 @@ Decimal: %3</source>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>Определить хеш и взломать по словарю</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>Декодировать JWT, отметить alg:none и взломать HMAC-секрет</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20588,6 +20656,10 @@ Max: %4</source>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>Форензика: определить или взломать хеш</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>Форензика: проверить JWT</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -37440,6 +37512,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <message>
         <source>Identify and crack hashes</source>
         <translation>Определение и взлом хешей</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>Проверить JWT</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>Декодировать и проверить JWT</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

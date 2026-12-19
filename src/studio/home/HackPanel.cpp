@@ -46,6 +46,7 @@ HackPanel::HackPanel(QWidget *parent)
 		{ QStringLiteral("shield"), tr("Attack Log"), tr("Find injection, scanners and brute force in access logs"), QStringLiteral("Forensics: Detect Attacks in Access Log") },
 		{ QStringLiteral("shield"), tr("YARA"), tr("Match signature rules against files"), QStringLiteral("Forensics: Scan Files with YARA Rules") },
 		{ QStringLiteral("shield"), tr("Hash"), tr("Identify a hash and crack it with a wordlist"), QStringLiteral("Forensics: Identify or Crack a Hash") },
+		{ QStringLiteral("shield"), tr("JWT"), tr("Decode a JWT, flag alg:none and crack the HMAC secret"), QStringLiteral("Forensics: Inspect a JWT") },
 		{ QStringLiteral("shield"), tr("Secrets"), tr("Find keys and passwords left in the folder"), QStringLiteral("Security: Scan Workspace for Secrets") },
 		{ QStringLiteral("shield"), tr("Vulnerabilities"), tr("Check the dependencies for known vulnerabilities"), QStringLiteral("Security: Check Dependencies for Vulnerabilities") },
 		{ QStringLiteral("search"), tr("Semgrep"), tr("Look for risky code patterns with Semgrep"), QStringLiteral("Security: Run Semgrep on Workspace") },

@@ -9745,6 +9745,10 @@ A program can change files and settings on this computer. Run only programs you 
         <translation>哈希工具</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>JWT 检查器</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>运行</translation>
     </message>
@@ -9767,6 +9771,10 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Choose Wordlist…</source>
         <translation>选择字典…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>粘贴一个 JWT（header.payload.signature）。</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -9867,6 +9875,58 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>已用字典破解。</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>不是有效的 JWT。</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>算法</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>标头</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>载荷</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>未签名（alg: none）</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>服务器会接受伪造的未签名令牌。</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>无过期时间</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>令牌永不过期（无 exp 声明）。</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>密钥已破解</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  选择字典以尝试 HMAC 密钥。</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>已解码 — %1 个问题。</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>已解码 — 无明显问题。</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10641,6 +10701,14 @@ Decimal: %3</source>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>识别哈希并用字典破解</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>解码 JWT，标记 alg:none 并破解 HMAC 密钥</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20262,6 +20330,10 @@ Max: %4</source>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>取证：识别或破解哈希</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>取证：检查 JWT</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -36984,6 +37056,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     <message>
         <source>Identify and crack hashes</source>
         <translation>识别并破解哈希</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>检查 JWT</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>解码并审计 JWT</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

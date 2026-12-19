@@ -177,6 +177,7 @@ void MainWindow::buildSecurityCommands(QMenu *tools)
 	addCommand(security, QT_TR_NOOP("Forensics: Detect Attacks in Access Log"), QKeySequence(), [this] { openForensics(0); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Forensics: Scan Files with YARA Rules"), QKeySequence(), [this] { openForensics(1); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Forensics: Identify or Crack a Hash"), QKeySequence(), [this] { openForensics(2); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Forensics: Inspect a JWT"), QKeySequence(), [this] { openForensics(3); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Check Dependencies for Vulnerabilities"), QKeySequence(), [this] { checkDependencies(false); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Scan Workspace for Secrets"), QKeySequence(), [this] { scanWorkspaceSecrets(); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Scan Git History for Secrets"), QKeySequence(), [this] { scanHistorySecrets(); });

@@ -1,12 +1,14 @@
 #include "forensic/ForensicView.h"
 
 #include "forensic/HashId.h"
+#include "forensic/JwtScan.h"
 #include "forensic/LogScan.h"
 #include "forensic/YaraScan.h"
 
 #include <QBoxLayout>
 #include <QColor>
 #include <QComboBox>
+#include <QDateTime>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -33,6 +35,7 @@ ForensicView::ForensicView(int mode, QWidget *parent)
 	m_mode->addItem(tr("Attack Log"));
 	m_mode->addItem(tr("YARA Scan"));
 	m_mode->addItem(tr("Hash Tool"));
+	m_mode->addItem(tr("JWT Inspector"));
 	row->addWidget(m_mode);
 	m_run = new QPushButton(tr("Run"));
 	row->addWidget(m_run);
@@ -71,6 +74,18 @@ ForensicView::ForensicView(int mode, QWidget *parent)
 	hashLay->addStretch(1);
 	m_stack->addWidget(hashPage);
 
+	// Page 3: JWT + wordlist.
+	auto *jwtPage = new QWidget;
+	auto *jwtLay = new QVBoxLayout(jwtPage);
+	jwtLay->setContentsMargins(0, 0, 0, 0);
+	m_jwt = new QPlainTextEdit;
+	m_jwt->setPlaceholderText(tr("Paste a JWT (header.payload.signature)."));
+	jwtLay->addWidget(m_jwt);
+	auto *pickJwtList = new QPushButton(tr("Choose Wordlist…"));
+	connect(pickJwtList, &QPushButton::clicked, this, &ForensicView::pickWordlist);
+	jwtLay->addWidget(pickJwtList);
+	m_stack->addWidget(jwtPage);
+
 	lay->addWidget(m_stack);
 
 	m_results = new QTreeWidget;
@@ -89,7 +104,7 @@ ForensicView::ForensicView(int mode, QWidget *parent)
 
 void ForensicView::setMode(int mode)
 {
-	m_mode->setCurrentIndex(mode >= Log && mode <= Hash ? mode : Log);
+	m_mode->setCurrentIndex(mode >= Log && mode <= Jwt ? mode : Log);
 }
 
 void ForensicView::pickTargets()
@@ -115,6 +130,7 @@ void ForensicView::run()
 	switch (m_mode->currentIndex()) {
 	case Yara: runYara(); break;
 	case Hash: runHash(); break;
+	case Jwt: runJwt(); break;
 	default: runLog(); break;
 	}
 }
@@ -201,4 +217,46 @@ void ForensicView::runHash()
 		item->setForeground(1, QColor(kVuln));
 		m_status->setText(tr("Cracked with the wordlist."));
 	}
+}
+
+void ForensicView::runJwt()
+{
+	const auto t = Jwt::parse(m_jwt->toPlainText());
+	if (!t.ok) {
+		m_status->setText(tr("Not a valid JWT."));
+		return;
+	}
+	new QTreeWidgetItem(m_results, { tr("Algorithm"), t.alg });
+	new QTreeWidgetItem(m_results, { tr("Header"), t.header });
+	new QTreeWidgetItem(m_results, { tr("Payload"), t.payload });
+
+	int issues = 0;
+	if (Jwt::algNone(t.alg)) {
+		auto *it = new QTreeWidgetItem(m_results, { tr("Unsigned (alg: none)"), tr("The server would accept a forged, unsigned token.") });
+		it->setForeground(0, QColor(kVuln));
+		++issues;
+	}
+	if (t.exp < 0) {
+		auto *it = new QTreeWidgetItem(m_results, { tr("No expiry"), tr("Token never expires (no exp claim).") });
+		it->setForeground(0, QColor(kWarn));
+		++issues;
+	} else if (t.exp < QDateTime::currentSecsSinceEpoch()) {
+		auto *it = new QTreeWidgetItem(m_results, { tr("Expired"), QDateTime::fromSecsSinceEpoch(t.exp).toString(Qt::ISODate) });
+		it->setForeground(0, QColor(kWarn));
+		++issues;
+	}
+	if (Jwt::isHmac(t.alg) && !m_wordlist.isEmpty()) {
+		QFile file(m_wordlist);
+		if (file.open(QIODevice::ReadOnly)) {
+			const QStringList words = QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+			const QString secret = Jwt::crackHmac(t, words);
+			if (!secret.isEmpty()) {
+				auto *it = new QTreeWidgetItem(m_results, { tr("Secret cracked"), secret });
+				it->setForeground(1, QColor(kVuln));
+				++issues;
+			}
+		}
+	}
+	const QString hint = Jwt::isHmac(t.alg) && m_wordlist.isEmpty() ? tr("  Choose a wordlist to try the HMAC secret.") : QString();
+	m_status->setText((issues ? tr("Decoded — %1 issue(s).").arg(issues) : tr("Decoded — no obvious issues.")) + hint);
 }

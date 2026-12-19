@@ -9834,6 +9834,10 @@ Un programme peut modifier les fichiers et réglages de cet ordinateur. Ne lance
         <translation>Outil de hachage</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>Inspecteur JWT</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>Exécuter</translation>
     </message>
@@ -9856,6 +9860,10 @@ Un programme peut modifier les fichiers et réglages de cet ordinateur. Ne lance
     <message>
         <source>Choose Wordlist…</source>
         <translation>Choisir une liste de mots…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>Collez un JWT (header.payload.signature).</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -9956,6 +9964,58 @@ Un programme peut modifier les fichiers et réglages de cet ordinateur. Ne lance
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>Cassé avec la liste de mots.</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>JWT non valide.</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>Algorithme</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>En-tête</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>Charge utile</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>Non signé (alg: none)</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>Le serveur accepterait un jeton falsifié et non signé.</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>Sans expiration</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>Le jeton n&apos;expire jamais (pas de claim exp).</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>Expiré</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>Secret cassé</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  Choisissez une liste de mots pour tester le secret HMAC.</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>Décodé — %1 problème(s).</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>Décodé — aucun problème évident.</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10735,6 +10795,14 @@ Décimal : %3</translation>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>Identifier un hachage et le casser avec une liste de mots</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>Décoder un JWT, signaler alg:none et casser le secret HMAC</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20425,6 +20493,10 @@ Max : %4</translation>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>Forensique : identifier ou casser un hachage</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>Forensique : inspecter un JWT</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -37212,6 +37284,14 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
     <message>
         <source>Identify and crack hashes</source>
         <translation>Identifier et casser des hachages</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>Inspecter JWT</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>Décoder et auditer un JWT</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

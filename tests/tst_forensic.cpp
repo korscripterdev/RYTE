@@ -1,5 +1,6 @@
 // Forensics engines: hash identify/crack, access-log attack detection, YARA-subset matching.
 #include "forensic/HashId.h"
+#include "forensic/JwtScan.h"
 #include "forensic/LogScan.h"
 #include "forensic/YaraScan.h"
 
@@ -69,6 +70,26 @@ private slots:
 
 		QVERIFY(!YaraScan::scan(QByteArray("only foo here"), rules).contains(QStringLiteral("Both"))); // all-of needs both
 		QVERIFY(YaraScan::scan(QByteArray("foo and bar"), rules).contains(QStringLiteral("Both")));
+	}
+
+	void jwtDecodeAlgAndCrack()
+	{
+		// The well-known jwt.io sample token, signed HS256 with secret "your-256-bit-secret".
+		const QString tok = QStringLiteral(
+			"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+			"eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ."
+			"SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c");
+		const auto t = Jwt::parse(tok);
+		QVERIFY(t.ok);
+		QCOMPARE(t.alg, QStringLiteral("HS256"));
+		QVERIFY(t.payload.contains(QStringLiteral("John Doe")));
+		QVERIFY(Jwt::isHmac(t.alg));
+		QCOMPARE(Jwt::crackHmac(t, { QStringLiteral("wrong"), QStringLiteral("your-256-bit-secret"), QStringLiteral("x") }),
+			QStringLiteral("your-256-bit-secret"));
+		QVERIFY(Jwt::crackHmac(t, { QStringLiteral("wrong") }).isEmpty());
+
+		QVERIFY(Jwt::algNone(QStringLiteral("none")));
+		QVERIFY(!Jwt::parse(QStringLiteral("not.a.jwt.at.all")).ok);
 	}
 };
 

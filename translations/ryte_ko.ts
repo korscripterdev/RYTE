@@ -9745,6 +9745,10 @@ A program can change files and settings on this computer. Run only programs you 
         <translation>해시 도구</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>JWT 점검</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>실행</translation>
     </message>
@@ -9767,6 +9771,10 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Choose Wordlist…</source>
         <translation>워드리스트 선택…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>JWT를 붙여넣으세요 (header.payload.signature).</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -9867,6 +9875,58 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>워드리스트로 크랙했습니다.</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>올바른 JWT가 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>알고리즘</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>헤더</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>페이로드</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>서명 없음 (alg: none)</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>서버가 위조된 서명 없는 토큰을 받아들입니다.</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>만료 없음</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>토큰이 만료되지 않습니다 (exp 클레임 없음).</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>만료됨</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>시크릿 크랙됨</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  HMAC 시크릿을 시도하려면 워드리스트를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>디코드됨 — 문제 %1건.</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>디코드됨 — 뚜렷한 문제 없음.</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10641,6 +10701,14 @@ Decimal: %3</source>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>해시를 식별하고 워드리스트로 크랙</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>JWT 디코드, alg:none 플래그, HMAC 시크릿 크랙</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20226,6 +20294,10 @@ Max: %4</source>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>포렌식: 해시 식별 또는 크랙</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>포렌식: JWT 점검</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -36984,6 +37056,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <message>
         <source>Identify and crack hashes</source>
         <translation>해시 식별 및 크랙</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>JWT 점검</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>JWT 디코드 및 감사</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

@@ -17,7 +17,7 @@ class ForensicView : public EditorTab
 	Q_OBJECT
 
 public:
-	enum Mode { Log = 0, Yara = 1, Hash = 2 };
+	enum Mode { Log = 0, Yara = 1, Hash = 2, Jwt = 3 };
 	explicit ForensicView(int mode = Log, QWidget *parent = nullptr);
 	QString title() const override { return tr("Forensics"); }
 	QString iconName() const override { return QStringLiteral("shield"); }
@@ -28,6 +28,7 @@ private:
 	void runLog();
 	void runYara();
 	void runHash();
+	void runJwt();
 	void pickTargets();
 	void pickWordlist();
 
@@ -36,6 +37,7 @@ private:
 	QPlainTextEdit *m_logText;
 	QPlainTextEdit *m_rules;
 	QLineEdit *m_hash;
+	QPlainTextEdit *m_jwt;
 	QPushButton *m_run;
 	QLabel *m_status;
 	QTreeWidget *m_results;

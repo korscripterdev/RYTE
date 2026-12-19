@@ -9745,6 +9745,10 @@ A program can change files and settings on this computer. Run only programs you 
         <translation>ハッシュツール</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>JWT インスペクター</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>実行</translation>
     </message>
@@ -9767,6 +9771,10 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Choose Wordlist…</source>
         <translation>ワードリストを選択…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>JWT を貼り付けてください（header.payload.signature）。</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -9867,6 +9875,58 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>ワードリストで解読しました。</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>有効な JWT ではありません。</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>アルゴリズム</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>ヘッダー</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>ペイロード</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>署名なし（alg: none）</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>サーバーは偽造された署名なしトークンを受け入れてしまいます。</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>有効期限なし</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>トークンは期限切れになりません（exp クレームなし）。</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>期限切れ</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>シークレット解読</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  HMAC シークレットを試すにはワードリストを選択してください。</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>デコード完了 — %1 件の問題。</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>デコード完了 — 明らかな問題なし。</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10641,6 +10701,14 @@ Decimal: %3</source>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>ハッシュを識別しワードリストで解読</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>JWT をデコードし、alg:none を検出して HMAC シークレットを解読</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20262,6 +20330,10 @@ Max: %4</source>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>フォレンジック: ハッシュを識別または解読</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>フォレンジック: JWT を検査</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -36984,6 +37056,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <message>
         <source>Identify and crack hashes</source>
         <translation>ハッシュを識別して解読</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>JWT 検査</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>JWT をデコードして監査</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

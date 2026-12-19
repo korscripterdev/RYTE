@@ -9745,6 +9745,10 @@ A program can change files and settings on this computer. Run only programs you 
         <translation>雜湊工具</translation>
     </message>
     <message>
+        <source>JWT Inspector</source>
+        <translation>JWT 檢查器</translation>
+    </message>
+    <message>
         <source>Run</source>
         <translation>執行</translation>
     </message>
@@ -9767,6 +9771,10 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Choose Wordlist…</source>
         <translation>選擇字典…</translation>
+    </message>
+    <message>
+        <source>Paste a JWT (header.payload.signature).</source>
+        <translation>貼上一個 JWT（header.payload.signature）。</translation>
     </message>
     <message>
         <source>Finding</source>
@@ -9867,6 +9875,58 @@ A program can change files and settings on this computer. Run only programs you 
     <message>
         <source>Cracked with the wordlist.</source>
         <translation>已用字典破解。</translation>
+    </message>
+    <message>
+        <source>Not a valid JWT.</source>
+        <translation>不是有效的 JWT。</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>演算法</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>標頭</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>酬載</translation>
+    </message>
+    <message>
+        <source>Unsigned (alg: none)</source>
+        <translation>未簽章（alg: none）</translation>
+    </message>
+    <message>
+        <source>The server would accept a forged, unsigned token.</source>
+        <translation>伺服器會接受偽造的未簽章權杖。</translation>
+    </message>
+    <message>
+        <source>No expiry</source>
+        <translation>無到期時間</translation>
+    </message>
+    <message>
+        <source>Token never expires (no exp claim).</source>
+        <translation>權杖永不過期（無 exp 宣告）。</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>已過期</translation>
+    </message>
+    <message>
+        <source>Secret cracked</source>
+        <translation>密鑰已破解</translation>
+    </message>
+    <message>
+        <source>  Choose a wordlist to try the HMAC secret.</source>
+        <translation>  選擇字典以嘗試 HMAC 密鑰。</translation>
+    </message>
+    <message>
+        <source>Decoded — %1 issue(s).</source>
+        <translation>已解碼 — %1 個問題。</translation>
+    </message>
+    <message>
+        <source>Decoded — no obvious issues.</source>
+        <translation>已解碼 — 無明顯問題。</translation>
     </message>
     <message>
         <source>Forensics</source>
@@ -10641,6 +10701,14 @@ Decimal: %3</source>
     <message>
         <source>Identify a hash and crack it with a wordlist</source>
         <translation>識別雜湊並用字典破解</translation>
+    </message>
+    <message>
+        <source>JWT</source>
+        <translation>JWT</translation>
+    </message>
+    <message>
+        <source>Decode a JWT, flag alg:none and crack the HMAC secret</source>
+        <translation>解碼 JWT，標記 alg:none 並破解 HMAC 密鑰</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -20262,6 +20330,10 @@ Max: %4</source>
     <message>
         <source>Forensics: Identify or Crack a Hash</source>
         <translation>鑑識：識別或破解雜湊</translation>
+    </message>
+    <message>
+        <source>Forensics: Inspect a JWT</source>
+        <translation>鑑識：檢查 JWT</translation>
     </message>
     <message>
         <source>Leftovers in This Commit</source>
@@ -36984,6 +37056,14 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
     <message>
         <source>Identify and crack hashes</source>
         <translation>識別並破解雜湊</translation>
+    </message>
+    <message>
+        <source>JWT Inspect</source>
+        <translation>檢查 JWT</translation>
+    </message>
+    <message>
+        <source>Decode and audit a JWT</source>
+        <translation>解碼並稽核 JWT</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>

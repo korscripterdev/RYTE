@@ -235,6 +235,7 @@ void StudioHome::buildHackHub()
 		{ QStringLiteral("shield"), tr("Attack Log"), tr("Detect attacks in access logs"), QStringLiteral("Forensics: Detect Attacks in Access Log") },
 		{ QStringLiteral("shield"), tr("YARA Scan"), tr("Match signature rules against files"), QStringLiteral("Forensics: Scan Files with YARA Rules") },
 		{ QStringLiteral("shield"), tr("Hash Tool"), tr("Identify and crack hashes"), QStringLiteral("Forensics: Identify or Crack a Hash") },
+		{ QStringLiteral("shield"), tr("JWT Inspect"), tr("Decode and audit a JWT"), QStringLiteral("Forensics: Inspect a JWT") },
 		{ QStringLiteral("shield"), tr("Scan for Secrets"), tr("Keys and passwords left behind"), QStringLiteral("Security: Scan Workspace for Secrets") },
 		{ QStringLiteral("shield"), tr("Check Dependencies"), tr("Known holes in your packages"), QStringLiteral("Security: Check Dependencies for Vulnerabilities") },
 		{ QStringLiteral("code-js"), tr("Decompile Java"), tr(".jar or .class back to source"), QStringLiteral("Reverse: Decompile JAR or Class…") },

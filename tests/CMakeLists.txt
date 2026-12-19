@@ -61,6 +61,7 @@ ryte_add_test(tst_memoryscan SOURCES
 
 ryte_add_test(tst_forensic SOURCES
 	${RYTE_SRC}/forensic/HashId.cpp
+	${RYTE_SRC}/forensic/JwtScan.cpp
 	${RYTE_SRC}/forensic/LogScan.cpp
 	${RYTE_SRC}/forensic/YaraScan.cpp)
 

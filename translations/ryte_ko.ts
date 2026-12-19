@@ -8356,6 +8356,13 @@ Macros: %8</source>
     </message>
 </context>
 <context>
+    <name>Expose::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>완전한 http:// 또는 https:// URL을 입력하세요.</translation>
+    </message>
+</context>
+<context>
     <name>Expr</name>
     <message>
         <source>Unexpected &quot;%1&quot;</source>
@@ -9724,6 +9731,149 @@ A program can change files and settings on this computer. Run only programs you 
     </message>
 </context>
 <context>
+    <name>ForensicView</name>
+    <message>
+        <source>Attack Log</source>
+        <translation>공격 로그</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA 스캔</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>해시 도구</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>실행</translation>
+    </message>
+    <message>
+        <source>Paste access-log lines (Common/Combined Log Format).</source>
+        <translation>액세스 로그 줄을 붙여넣으세요 (Common/Combined Log Format).</translation>
+    </message>
+    <message>
+        <source>YARA rules — text and hex strings with any/all/N of them.</source>
+        <translation>YARA 규칙 — 텍스트·Hex 문자열과 any/all/N of them.</translation>
+    </message>
+    <message>
+        <source>Choose Files to Scan…</source>
+        <translation>스캔할 파일 선택…</translation>
+    </message>
+    <message>
+        <source>Paste a hash to identify, then choose a wordlist to crack it.</source>
+        <translation>식별할 해시를 붙여넣은 뒤, 크랙용 워드리스트를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Choose Wordlist…</source>
+        <translation>워드리스트 선택…</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>발견 항목</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>세부 정보</translation>
+    </message>
+    <message>
+        <source>Local analysis only — files never leave your machine.</source>
+        <translation>분석은 로컬에서만 — 파일은 기기를 벗어나지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Files to Scan</source>
+        <translation>스캔할 파일</translation>
+    </message>
+    <message>
+        <source>%1 file(s) chosen.</source>
+        <translation>파일 %1개 선택됨.</translation>
+    </message>
+    <message>
+        <source>Wordlist</source>
+        <translation>워드리스트</translation>
+    </message>
+    <message>
+        <source>Wordlist: %1</source>
+        <translation>워드리스트: %1</translation>
+    </message>
+    <message>
+        <source>Injection payload in URL</source>
+        <translation>URL 내 인젝션 페이로드</translation>
+    </message>
+    <message>
+        <source>Known scanner tool</source>
+        <translation>알려진 스캐너 도구</translation>
+    </message>
+    <message>
+        <source>404 enumeration burst</source>
+        <translation>404 열거 폭주</translation>
+    </message>
+    <message>
+        <source>Repeated auth failures</source>
+        <translation>반복된 인증 실패</translation>
+    </message>
+    <message>
+        <source>%1  (%2 requests)</source>
+        <translation>%1  (%2 요청)</translation>
+    </message>
+    <message>
+        <source>No attacks found in %1 line(s).</source>
+        <translation>%1개 줄에서 공격을 찾지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>%1 issue(s) in the log.</source>
+        <translation>로그에서 문제 %1건.</translation>
+    </message>
+    <message>
+        <source>No usable rules. %1</source>
+        <translation>사용 가능한 규칙이 없습니다. %1</translation>
+    </message>
+    <message>
+        <source>Choose files to scan first.</source>
+        <translation>먼저 스캔할 파일을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>%1 match(es) across %2 file(s).</source>
+        <translation>파일 %2개에서 %1건 일치.</translation>
+    </message>
+    <message>
+        <source>Unrecognised hash format.</source>
+        <translation>인식할 수 없는 해시 형식입니다.</translation>
+    </message>
+    <message>
+        <source>Likely type</source>
+        <translation>추정 유형</translation>
+    </message>
+    <message>
+        <source>Identified. Choose a wordlist to try cracking it.</source>
+        <translation>식별됨. 크랙하려면 워드리스트를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be cracked here (no plain digest).</source>
+        <translation>%1은(는) 여기서 크랙할 수 없습니다 (단순 다이제스트 아님).</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the wordlist.</source>
+        <translation>워드리스트를 열지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Not found in %1 word(s).</source>
+        <translation>단어 %1개에서 찾지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Cracked</source>
+        <translation>크랙됨</translation>
+    </message>
+    <message>
+        <source>Cracked with the wordlist.</source>
+        <translation>워드리스트로 크랙했습니다.</translation>
+    </message>
+    <message>
+        <source>Forensics</source>
+        <translation>포렌식</translation>
+    </message>
+</context>
+<context>
     <name>FunctionScanner</name>
     <message>
         <source>E: entry point</source>
@@ -10429,6 +10579,70 @@ Decimal: %3</source>
         <translation>어떤 파일이든 바이트를 편집합니다</translation>
     </message>
     <message>
+        <source>XSS</source>
+        <translation>XSS</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for reflected XSS</source>
+        <translation>URL의 파라미터를 반사형 XSS로 테스트</translation>
+    </message>
+    <message>
+        <source>SQLi</source>
+        <translation>SQLi</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for SQL injection</source>
+        <translation>URL의 파라미터를 SQL 인젝션으로 테스트</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>노출</translation>
+    </message>
+    <message>
+        <source>Find cookies, tokens and serials a URL exposes</source>
+        <translation>URL이 노출하는 쿠키·토큰·시리얼 찾기</translation>
+    </message>
+    <message>
+        <source>Injection</source>
+        <translation>인젝션</translation>
+    </message>
+    <message>
+        <source>Open redirect, path traversal and command injection</source>
+        <translation>오픈 리다이렉트, 경로 탐색, 명령 인젝션</translation>
+    </message>
+    <message>
+        <source>Misconfig</source>
+        <translation>설정 오류</translation>
+    </message>
+    <message>
+        <source>Security headers, CORS, exposed files and TLS</source>
+        <translation>보안 헤더, CORS, 노출 파일, TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>공격 로그</translation>
+    </message>
+    <message>
+        <source>Find injection, scanners and brute force in access logs</source>
+        <translation>액세스 로그에서 인젝션·스캐너·무차별 대입 탐지</translation>
+    </message>
+    <message>
+        <source>YARA</source>
+        <translation>YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>시그니처 규칙을 파일과 대조</translation>
+    </message>
+    <message>
+        <source>Hash</source>
+        <translation>해시</translation>
+    </message>
+    <message>
+        <source>Identify a hash and crack it with a wordlist</source>
+        <translation>해시를 식별하고 워드리스트로 크랙</translation>
+    </message>
+    <message>
         <source>Secrets</source>
         <translation>비밀 정보</translation>
     </message>
@@ -10886,6 +11100,17 @@ Decimal: %3</source>
     <message>
         <source>Next Frame</source>
         <translation>다음 프레임</translation>
+    </message>
+</context>
+<context>
+    <name>Inject::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>완전한 http:// 또는 https:// URL을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>테스트할 쿼리 파라미터가 URL에 없습니다 (?name=value 추가).</translation>
     </message>
 </context>
 <context>
@@ -19939,6 +20164,38 @@ Max: %4</source>
         <translation>그래도 커밋</translation>
     </message>
     <message>
+        <source>Security: Scan URL for Reflected XSS</source>
+        <translation>보안: URL 반사형 XSS 검사</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for SQL Injection</source>
+        <translation>보안: URL SQL 인젝션 검사</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Exposed Secrets</source>
+        <translation>보안: URL 노출된 시크릿 검사</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Injection Flaws</source>
+        <translation>보안: URL 인젝션 취약점 검사</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Misconfiguration</source>
+        <translation>보안: URL 설정 오류 검사</translation>
+    </message>
+    <message>
+        <source>Forensics: Detect Attacks in Access Log</source>
+        <translation>포렌식: 액세스 로그에서 공격 탐지</translation>
+    </message>
+    <message>
+        <source>Forensics: Scan Files with YARA Rules</source>
+        <translation>포렌식: YARA 규칙으로 파일 스캔</translation>
+    </message>
+    <message>
+        <source>Forensics: Identify or Crack a Hash</source>
+        <translation>포렌식: 해시 식별 또는 크랙</translation>
+    </message>
+    <message>
         <source>Leftovers in This Commit</source>
         <translation>이 커밋에 남은 임시 코드</translation>
     </message>
@@ -21886,6 +22143,10 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>고정</translation>
     </message>
     <message>
+        <source>Find Pointers to This Address</source>
+        <translation>이 주소로의 포인터 찾기</translation>
+    </message>
+    <message>
         <source>Pause the program in the debugger, then scan.</source>
         <translation>디버거에서 프로그램을 멈춘 뒤 스캔하세요.</translation>
     </message>
@@ -21934,8 +22195,31 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>쓰기 실패.</translation>
     </message>
     <message>
+        <source>Scan a region first, then search it for pointers.</source>
+        <translation>먼저 영역을 스캔한 뒤 포인터를 검색하세요.</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the region.</source>
+        <translation>영역을 읽지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Found %1 pointer(s) into %2 in the scanned region.</source>
+        <translation>스캔한 영역에서 %2 로의 포인터 %1개를 찾았습니다.</translation>
+    </message>
+    <message>
+        <source>Pointers to %1</source>
+        <translation>%1 로의 포인터</translation>
+    </message>
+    <message>
         <source>Memory Scanner</source>
         <translation>메모리 스캐너</translation>
+    </message>
+</context>
+<context>
+    <name>Misconfig::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>완전한 http:// 또는 https:// URL을 입력하세요.</translation>
     </message>
 </context>
 <context>
@@ -36317,6 +36601,17 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>Sql::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>완전한 http:// 또는 https:// URL을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>테스트할 쿼리 파라미터가 URL에 없습니다 (?name=value 추가).</translation>
+    </message>
+</context>
+<context>
     <name>SqlSandbox</name>
     <message>
         <source>Open Database…</source>
@@ -36593,6 +36888,70 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <message>
         <source>Any file, byte by byte</source>
         <translation>어떤 파일이든 바이트 단위로</translation>
+    </message>
+    <message>
+        <source>Scan for XSS</source>
+        <translation>XSS 스캔</translation>
+    </message>
+    <message>
+        <source>Reflected XSS in a URL</source>
+        <translation>URL의 반사형 XSS</translation>
+    </message>
+    <message>
+        <source>Scan for SQLi</source>
+        <translation>SQLi 스캔</translation>
+    </message>
+    <message>
+        <source>SQL injection in a URL</source>
+        <translation>URL의 SQL 인젝션</translation>
+    </message>
+    <message>
+        <source>Scan Exposure</source>
+        <translation>노출 스캔</translation>
+    </message>
+    <message>
+        <source>Exposed cookies, tokens, serials</source>
+        <translation>노출된 쿠키·토큰·시리얼</translation>
+    </message>
+    <message>
+        <source>Scan Injection</source>
+        <translation>인젝션 스캔</translation>
+    </message>
+    <message>
+        <source>Redirect, traversal, command injection</source>
+        <translation>리다이렉트, 트래버설, 명령 인젝션</translation>
+    </message>
+    <message>
+        <source>Scan Config</source>
+        <translation>설정 스캔</translation>
+    </message>
+    <message>
+        <source>Headers, CORS, exposed files, TLS</source>
+        <translation>헤더, CORS, 노출 파일, TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>공격 로그</translation>
+    </message>
+    <message>
+        <source>Detect attacks in access logs</source>
+        <translation>액세스 로그에서 공격 탐지</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA 스캔</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>시그니처 규칙을 파일과 대조</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>해시 도구</translation>
+    </message>
+    <message>
+        <source>Identify and crack hashes</source>
+        <translation>해시 식별 및 크랙</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>
@@ -39593,6 +39952,155 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     </message>
 </context>
 <context>
+    <name>WebSecView</name>
+    <message>
+        <source>Web Security Scanner</source>
+        <translation>웹 보안 스캐너</translation>
+    </message>
+    <message>
+        <source>Injects probes into each query parameter to find reflected XSS and SQL injection. Only test targets you own or are allowed to analyse.</source>
+        <translation>각 쿼리 파라미터에 프로브를 주입해 반사형 XSS와 SQL 인젝션을 찾습니다. 본인이 소유했거나 분석이 허용된 대상만 테스트하세요.</translation>
+    </message>
+    <message>
+        <source>Reflected XSS</source>
+        <translation>반사형 XSS</translation>
+    </message>
+    <message>
+        <source>SQL Injection</source>
+        <translation>SQL 인젝션</translation>
+    </message>
+    <message>
+        <source>Secret Exposure</source>
+        <translation>자격증명 노출</translation>
+    </message>
+    <message>
+        <source>Injection (redirect / LFI / cmd)</source>
+        <translation>인젝션 (리다이렉트 / LFI / 명령)</translation>
+    </message>
+    <message>
+        <source>Misconfiguration</source>
+        <translation>잘못된 설정</translation>
+    </message>
+    <message>
+        <source>Scan</source>
+        <translation>검사</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>파라미터</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>결과</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>페이로드</translation>
+    </message>
+    <message>
+        <source>Vulnerable (unescaped)</source>
+        <translation>취약 (이스케이프 안 됨)</translation>
+    </message>
+    <message>
+        <source>Reflected (escaped)</source>
+        <translation>반사됨 (이스케이프됨)</translation>
+    </message>
+    <message>
+        <source>SQL injection (error-based)</source>
+        <translation>SQL 인젝션 (에러 기반)</translation>
+    </message>
+    <message>
+        <source>SQL injection (blind/boolean)</source>
+        <translation>SQL 인젝션 (블라인드/불리언)</translation>
+    </message>
+    <message>
+        <source>Cookie missing HttpOnly</source>
+        <translation>쿠키에 HttpOnly 없음</translation>
+    </message>
+    <message>
+        <source>Cookie missing Secure</source>
+        <translation>쿠키에 Secure 없음</translation>
+    </message>
+    <message>
+        <source>Cookie missing SameSite</source>
+        <translation>쿠키에 SameSite 없음</translation>
+    </message>
+    <message>
+        <source>Exposed secret / token</source>
+        <translation>노출된 시크릿 / 토큰</translation>
+    </message>
+    <message>
+        <source>Exposed serial / licence key</source>
+        <translation>노출된 시리얼 / 라이선스 키</translation>
+    </message>
+    <message>
+        <source>Token in URL</source>
+        <translation>URL에 토큰 노출</translation>
+    </message>
+    <message>
+        <source>Open redirect</source>
+        <translation>오픈 리다이렉트</translation>
+    </message>
+    <message>
+        <source>Path traversal (LFI)</source>
+        <translation>경로 탐색 (LFI)</translation>
+    </message>
+    <message>
+        <source>Command injection</source>
+        <translation>명령 인젝션</translation>
+    </message>
+    <message>
+        <source>Missing security header</source>
+        <translation>보안 헤더 누락</translation>
+    </message>
+    <message>
+        <source>CORS reflects any origin</source>
+        <translation>CORS가 임의 오리진 반영</translation>
+    </message>
+    <message>
+        <source>CORS wildcard with credentials</source>
+        <translation>CORS 와일드카드 + 자격증명</translation>
+    </message>
+    <message>
+        <source>Exposed sensitive file</source>
+        <translation>노출된 민감 파일</translation>
+    </message>
+    <message>
+        <source>TLS certificate expired</source>
+        <translation>TLS 인증서 만료됨</translation>
+    </message>
+    <message>
+        <source>TLS certificate expiring soon (days)</source>
+        <translation>TLS 인증서 곧 만료 (일)</translation>
+    </message>
+    <message>
+        <source>Scanning… %1 / %2</source>
+        <translation>스캔 중… %1 / %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>완료 — 문제 %n건 발견.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Done — nothing found.</source>
+        <translation>완료 — 아무것도 없음.</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>중지했습니다.</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>스캔 중…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>중지</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -39757,6 +40265,17 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <message>
         <source>Workspace Home</source>
         <translation>Workspace Home</translation>
+    </message>
+</context>
+<context>
+    <name>Xss::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>완전한 http:// 또는 https:// URL을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>테스트할 쿼리 파라미터가 URL에 없습니다 (?name=value 추가).</translation>
     </message>
 </context>
 <context>

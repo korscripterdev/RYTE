@@ -644,6 +644,8 @@ private:
 	void moveSecretToEnv();
 	void runSemgrep(const QString &file); // empty: the whole folder
 	void checkDependencies(bool automatic);
+	void openWebScanner(int mode = 0); // 0 = XSS, 1 = SQL injection
+	void openForensics(int mode = 0); // 0 = log, 1 = YARA, 2 = hash
 	QPointer<DependencyReport> m_dependencyReport;
 	Dependencies::Checker *m_dependencyChecker = nullptr;
 	QFileSystemWatcher *m_lockWatcher = nullptr;

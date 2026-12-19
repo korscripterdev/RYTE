@@ -1,5 +1,6 @@
 #include "reverse/MemoryScanner.h"
 #include "debug/DebugManager.h"
+#include "reverse/PointerScan.h"
 
 #include <QBoxLayout>
 #include <QComboBox>
@@ -7,6 +8,8 @@
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QTableWidget>
 #include <QTimer>
@@ -43,6 +46,16 @@ MemoryScanner::MemoryScanner(QWidget *parent) : EditorTab(parent)
 	m_table->setHorizontalHeaderLabels({ tr("Address"), tr("Value"), tr("Freeze") });
 	m_table->horizontalHeader()->setStretchLastSection(true);
 	m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+	m_table->setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(m_table, &QTableWidget::customContextMenuRequested, this, [this](const QPoint &pos) {
+		QTableWidgetItem *at = m_table->itemAt(pos);
+		if (!at) return;
+		QMenu menu(this);
+		menu.addAction(tr("Find Pointers to This Address"), this, [this, row = at->row()] {
+			pointerScan(m_cands.value(row).address);
+		});
+		menu.exec(m_table->viewport()->mapToGlobal(pos));
+	});
 	connect(m_table, &QTableWidget::cellDoubleClicked, this, [this](int row, int) { editRow(row); });
 	connect(m_table, &QTableWidget::itemChanged, this, [this](QTableWidgetItem *it) {
 		if (m_updating || it->column() != 2) return;
@@ -207,4 +220,25 @@ void MemoryScanner::writeFrozen()
 		});
 	}
 	m_freezeOffset = (m_freezeOffset + count) % keys.size();
+}
+
+void MemoryScanner::pointerScan(quint64 target)
+{
+	if (!DebugManager::instance().isStopped()) { m_status->setText(tr("No paused debug session.")); return; }
+	if (m_size <= 0) { m_status->setText(tr("Scan a region first, then search it for pointers.")); return; }
+	// shortcut: 64-bit pointers, depth 1, searches only the scanned region; add a width toggle and
+	// multi-level chains if this is too shallow in practice.
+	QPointer<MemoryScanner> self(this);
+	const quint64 start = m_start; const int size = m_size;
+	DebugManager::instance().readMemory(start, size, [self, start, target](const QByteArray &buf, bool good) {
+		if (!self) return;
+		if (!good) { self->m_status->setText(tr("Couldn't read the region.")); return; }
+		const auto hits = PointerScan::pointersInto(start, buf, target, 0x800, 8);
+		QString list;
+		for (int i = 0; i < hits.size() && i < 100; ++i)
+			list += QStringLiteral("0x%1  +0x%2\n").arg(hits[i].address, 0, 16).arg(hits[i].offset, 0, 16);
+		self->m_status->setText(tr("Found %1 pointer(s) into %2 in the scanned region.").arg(hits.size()).arg(QStringLiteral("0x%1").arg(target, 0, 16)));
+		if (!hits.isEmpty())
+			QMessageBox::information(self, tr("Pointers to %1").arg(QStringLiteral("0x%1").arg(target, 0, 16)), list);
+	});
 }

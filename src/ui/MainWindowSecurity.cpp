@@ -169,6 +169,14 @@ bool isEnvFile(const QString &path)
 void MainWindow::buildSecurityCommands(QMenu *tools)
 {
 	QMenu *security = tools->addMenu(RYTE_THEME.icon(QStringLiteral("shield")), tr("Security"));
+	addCommand(security, QT_TR_NOOP("Security: Scan URL for Reflected XSS"), QKeySequence(), [this] { openWebScanner(0); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Security: Scan URL for SQL Injection"), QKeySequence(), [this] { openWebScanner(1); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Security: Scan URL for Exposed Secrets"), QKeySequence(), [this] { openWebScanner(2); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Security: Scan URL for Injection Flaws"), QKeySequence(), [this] { openWebScanner(3); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Security: Scan URL for Misconfiguration"), QKeySequence(), [this] { openWebScanner(4); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Forensics: Detect Attacks in Access Log"), QKeySequence(), [this] { openForensics(0); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Forensics: Scan Files with YARA Rules"), QKeySequence(), [this] { openForensics(1); }, QStringLiteral("shield"));
+	addCommand(security, QT_TR_NOOP("Forensics: Identify or Crack a Hash"), QKeySequence(), [this] { openForensics(2); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Check Dependencies for Vulnerabilities"), QKeySequence(), [this] { checkDependencies(false); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Scan Workspace for Secrets"), QKeySequence(), [this] { scanWorkspaceSecrets(); }, QStringLiteral("shield"));
 	addCommand(security, QT_TR_NOOP("Security: Scan Git History for Secrets"), QKeySequence(), [this] { scanHistorySecrets(); });

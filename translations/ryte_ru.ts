@@ -8506,6 +8506,13 @@ Macros: %8</source>
     </message>
 </context>
 <context>
+    <name>Expose::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Введите полный URL http:// или https://.</translation>
+    </message>
+</context>
+<context>
     <name>Expr</name>
     <message>
         <source>Unexpected &quot;%1&quot;</source>
@@ -9902,6 +9909,149 @@ A program can change files and settings on this computer. Run only programs you 
     </message>
 </context>
 <context>
+    <name>ForensicView</name>
+    <message>
+        <source>Attack Log</source>
+        <translation>Журнал атак</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA-сканирование</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>Инструмент хешей</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Запуск</translation>
+    </message>
+    <message>
+        <source>Paste access-log lines (Common/Combined Log Format).</source>
+        <translation>Вставьте строки журнала доступа (Common/Combined Log Format).</translation>
+    </message>
+    <message>
+        <source>YARA rules — text and hex strings with any/all/N of them.</source>
+        <translation>Правила YARA — текстовые и hex-строки с any/all/N of them.</translation>
+    </message>
+    <message>
+        <source>Choose Files to Scan…</source>
+        <translation>Выбрать файлы для сканирования…</translation>
+    </message>
+    <message>
+        <source>Paste a hash to identify, then choose a wordlist to crack it.</source>
+        <translation>Вставьте хеш для определения, затем выберите словарь для взлома.</translation>
+    </message>
+    <message>
+        <source>Choose Wordlist…</source>
+        <translation>Выбрать словарь…</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>Находка</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Подробности</translation>
+    </message>
+    <message>
+        <source>Local analysis only — files never leave your machine.</source>
+        <translation>Анализ только локально — файлы не покидают ваш компьютер.</translation>
+    </message>
+    <message>
+        <source>Files to Scan</source>
+        <translation>Файлы для сканирования</translation>
+    </message>
+    <message>
+        <source>%1 file(s) chosen.</source>
+        <translation>Выбрано файлов: %1.</translation>
+    </message>
+    <message>
+        <source>Wordlist</source>
+        <translation>Словарь</translation>
+    </message>
+    <message>
+        <source>Wordlist: %1</source>
+        <translation>Словарь: %1</translation>
+    </message>
+    <message>
+        <source>Injection payload in URL</source>
+        <translation>Инъекционная нагрузка в URL</translation>
+    </message>
+    <message>
+        <source>Known scanner tool</source>
+        <translation>Известный сканер</translation>
+    </message>
+    <message>
+        <source>404 enumeration burst</source>
+        <translation>Всплеск 404 (перебор)</translation>
+    </message>
+    <message>
+        <source>Repeated auth failures</source>
+        <translation>Повторяющиеся сбои аутентификации</translation>
+    </message>
+    <message>
+        <source>%1  (%2 requests)</source>
+        <translation>%1  (%2 запросов)</translation>
+    </message>
+    <message>
+        <source>No attacks found in %1 line(s).</source>
+        <translation>Атак не найдено в %1 строк(ах).</translation>
+    </message>
+    <message>
+        <source>%1 issue(s) in the log.</source>
+        <translation>Проблем в журнале: %1.</translation>
+    </message>
+    <message>
+        <source>No usable rules. %1</source>
+        <translation>Нет пригодных правил. %1</translation>
+    </message>
+    <message>
+        <source>Choose files to scan first.</source>
+        <translation>Сначала выберите файлы для сканирования.</translation>
+    </message>
+    <message>
+        <source>%1 match(es) across %2 file(s).</source>
+        <translation>Совпадений: %1 в %2 файл(ах).</translation>
+    </message>
+    <message>
+        <source>Unrecognised hash format.</source>
+        <translation>Нераспознанный формат хеша.</translation>
+    </message>
+    <message>
+        <source>Likely type</source>
+        <translation>Вероятный тип</translation>
+    </message>
+    <message>
+        <source>Identified. Choose a wordlist to try cracking it.</source>
+        <translation>Определён. Выберите словарь для взлома.</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be cracked here (no plain digest).</source>
+        <translation>%1 здесь взломать нельзя (не простой дайджест).</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the wordlist.</source>
+        <translation>Не удалось открыть словарь.</translation>
+    </message>
+    <message>
+        <source>Not found in %1 word(s).</source>
+        <translation>Не найдено в %1 слов(ах).</translation>
+    </message>
+    <message>
+        <source>Cracked</source>
+        <translation>Взломано</translation>
+    </message>
+    <message>
+        <source>Cracked with the wordlist.</source>
+        <translation>Взломано по словарю.</translation>
+    </message>
+    <message>
+        <source>Forensics</source>
+        <translation>Форензика</translation>
+    </message>
+</context>
+<context>
     <name>FunctionScanner</name>
     <message>
         <source>E: entry point</source>
@@ -10617,6 +10767,70 @@ Decimal: %3</source>
         <translation>Редактировать байты любого файла</translation>
     </message>
     <message>
+        <source>XSS</source>
+        <translation>XSS</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for reflected XSS</source>
+        <translation>Проверить параметры URL на отражённый XSS</translation>
+    </message>
+    <message>
+        <source>SQLi</source>
+        <translation>SQLi</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for SQL injection</source>
+        <translation>Проверить параметры URL на SQL-инъекции</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>Экспозиция</translation>
+    </message>
+    <message>
+        <source>Find cookies, tokens and serials a URL exposes</source>
+        <translation>Найти cookie, токены и серийные номера, раскрытые URL</translation>
+    </message>
+    <message>
+        <source>Injection</source>
+        <translation>Инъекции</translation>
+    </message>
+    <message>
+        <source>Open redirect, path traversal and command injection</source>
+        <translation>Открытый редирект, обход пути и внедрение команд</translation>
+    </message>
+    <message>
+        <source>Misconfig</source>
+        <translation>Конфиг.</translation>
+    </message>
+    <message>
+        <source>Security headers, CORS, exposed files and TLS</source>
+        <translation>Заголовки безопасности, CORS, раскрытые файлы и TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>Журнал атак</translation>
+    </message>
+    <message>
+        <source>Find injection, scanners and brute force in access logs</source>
+        <translation>Поиск инъекций, сканеров и перебора в журналах доступа</translation>
+    </message>
+    <message>
+        <source>YARA</source>
+        <translation>YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>Сопоставление сигнатурных правил с файлами</translation>
+    </message>
+    <message>
+        <source>Hash</source>
+        <translation>Хеш</translation>
+    </message>
+    <message>
+        <source>Identify a hash and crack it with a wordlist</source>
+        <translation>Определить хеш и взломать по словарю</translation>
+    </message>
+    <message>
         <source>Secrets</source>
         <translation>Секреты</translation>
     </message>
@@ -11074,6 +11288,17 @@ Decimal: %3</source>
     <message>
         <source>Next Frame</source>
         <translation>Следующий кадр</translation>
+    </message>
+</context>
+<context>
+    <name>Inject::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Введите полный URL http:// или https://.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>В URL нет параметров запроса для проверки (добавьте ?name=value).</translation>
     </message>
 </context>
 <context>
@@ -20301,6 +20526,38 @@ Max: %4</source>
         <translation>Всё равно закоммитить</translation>
     </message>
     <message>
+        <source>Security: Scan URL for Reflected XSS</source>
+        <translation>Безопасность: проверить URL на отражённый XSS</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for SQL Injection</source>
+        <translation>Безопасность: проверить URL на SQL-инъекции</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Exposed Secrets</source>
+        <translation>Безопасность: проверить URL на раскрытые секреты</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Injection Flaws</source>
+        <translation>Безопасность: проверить URL на уязвимости внедрения</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Misconfiguration</source>
+        <translation>Безопасность: проверить URL на неверную конфигурацию</translation>
+    </message>
+    <message>
+        <source>Forensics: Detect Attacks in Access Log</source>
+        <translation>Форензика: обнаружить атаки в журнале доступа</translation>
+    </message>
+    <message>
+        <source>Forensics: Scan Files with YARA Rules</source>
+        <translation>Форензика: сканировать файлы правилами YARA</translation>
+    </message>
+    <message>
+        <source>Forensics: Identify or Crack a Hash</source>
+        <translation>Форензика: определить или взломать хеш</translation>
+    </message>
+    <message>
         <source>Leftovers in This Commit</source>
         <translation>Остатки в этом коммите</translation>
     </message>
@@ -22244,6 +22501,10 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>Заморозить</translation>
     </message>
     <message>
+        <source>Find Pointers to This Address</source>
+        <translation>Найти указатели на этот адрес</translation>
+    </message>
+    <message>
         <source>Pause the program in the debugger, then scan.</source>
         <translation>Приостановите программу в отладчике, затем выполните поиск.</translation>
     </message>
@@ -22292,8 +22553,31 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>Ошибка записи.</translation>
     </message>
     <message>
+        <source>Scan a region first, then search it for pointers.</source>
+        <translation>Сначала просканируйте область, затем ищите в ней указатели.</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the region.</source>
+        <translation>Не удалось прочитать область.</translation>
+    </message>
+    <message>
+        <source>Found %1 pointer(s) into %2 in the scanned region.</source>
+        <translation>Найдено указателей на %2 в просканированной области: %1.</translation>
+    </message>
+    <message>
+        <source>Pointers to %1</source>
+        <translation>Указатели на %1</translation>
+    </message>
+    <message>
         <source>Memory Scanner</source>
         <translation>Сканер памяти</translation>
+    </message>
+</context>
+<context>
+    <name>Misconfig::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Введите полный URL http:// или https://.</translation>
     </message>
 </context>
 <context>
@@ -36767,6 +37051,17 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>Sql::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Введите полный URL http:// или https://.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>В URL нет параметров запроса для проверки (добавьте ?name=value).</translation>
+    </message>
+</context>
+<context>
     <name>SqlSandbox</name>
     <message>
         <source>Open Database…</source>
@@ -37049,6 +37344,70 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <message>
         <source>Any file, byte by byte</source>
         <translation>Любой файл, байт за байтом</translation>
+    </message>
+    <message>
+        <source>Scan for XSS</source>
+        <translation>Сканировать на XSS</translation>
+    </message>
+    <message>
+        <source>Reflected XSS in a URL</source>
+        <translation>Отражённый XSS в URL</translation>
+    </message>
+    <message>
+        <source>Scan for SQLi</source>
+        <translation>Сканировать на SQLi</translation>
+    </message>
+    <message>
+        <source>SQL injection in a URL</source>
+        <translation>SQL-инъекция в URL</translation>
+    </message>
+    <message>
+        <source>Scan Exposure</source>
+        <translation>Сканировать утечки</translation>
+    </message>
+    <message>
+        <source>Exposed cookies, tokens, serials</source>
+        <translation>Раскрытые cookie, токены, серийные номера</translation>
+    </message>
+    <message>
+        <source>Scan Injection</source>
+        <translation>Сканировать инъекции</translation>
+    </message>
+    <message>
+        <source>Redirect, traversal, command injection</source>
+        <translation>Редирект, обход пути, внедрение команд</translation>
+    </message>
+    <message>
+        <source>Scan Config</source>
+        <translation>Сканировать конфиг.</translation>
+    </message>
+    <message>
+        <source>Headers, CORS, exposed files, TLS</source>
+        <translation>Заголовки, CORS, раскрытые файлы, TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>Журнал атак</translation>
+    </message>
+    <message>
+        <source>Detect attacks in access logs</source>
+        <translation>Обнаружение атак в журналах доступа</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA-сканирование</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>Сопоставление сигнатурных правил с файлами</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>Инструмент хешей</translation>
+    </message>
+    <message>
+        <source>Identify and crack hashes</source>
+        <translation>Определение и взлом хешей</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>
@@ -40083,6 +40442,157 @@ Ctrl+Enter выполняет оператор под курсором (или �
     </message>
 </context>
 <context>
+    <name>WebSecView</name>
+    <message>
+        <source>Web Security Scanner</source>
+        <translation>Сканер веб-безопасности</translation>
+    </message>
+    <message>
+        <source>Injects probes into each query parameter to find reflected XSS and SQL injection. Only test targets you own or are allowed to analyse.</source>
+        <translation>Внедряет пробы в каждый параметр запроса для поиска отражённого XSS и SQL-инъекций. Тестируйте только цели, которыми владеете или которые вам разрешено анализировать.</translation>
+    </message>
+    <message>
+        <source>Reflected XSS</source>
+        <translation>Отражённый XSS</translation>
+    </message>
+    <message>
+        <source>SQL Injection</source>
+        <translation>SQL-инъекция</translation>
+    </message>
+    <message>
+        <source>Secret Exposure</source>
+        <translation>Утечка секретов</translation>
+    </message>
+    <message>
+        <source>Injection (redirect / LFI / cmd)</source>
+        <translation>Инъекции (redirect / LFI / cmd)</translation>
+    </message>
+    <message>
+        <source>Misconfiguration</source>
+        <translation>Неверная конфигурация</translation>
+    </message>
+    <message>
+        <source>Scan</source>
+        <translation>Сканировать</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Параметр</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Результат</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>Payload</translation>
+    </message>
+    <message>
+        <source>Vulnerable (unescaped)</source>
+        <translation>Уязвимо (без экранирования)</translation>
+    </message>
+    <message>
+        <source>Reflected (escaped)</source>
+        <translation>Отражено (экранировано)</translation>
+    </message>
+    <message>
+        <source>SQL injection (error-based)</source>
+        <translation>SQL-инъекция (на основе ошибок)</translation>
+    </message>
+    <message>
+        <source>SQL injection (blind/boolean)</source>
+        <translation>SQL-инъекция (слепая/булева)</translation>
+    </message>
+    <message>
+        <source>Cookie missing HttpOnly</source>
+        <translation>Cookie без HttpOnly</translation>
+    </message>
+    <message>
+        <source>Cookie missing Secure</source>
+        <translation>Cookie без Secure</translation>
+    </message>
+    <message>
+        <source>Cookie missing SameSite</source>
+        <translation>Cookie без SameSite</translation>
+    </message>
+    <message>
+        <source>Exposed secret / token</source>
+        <translation>Раскрытый секрет / токен</translation>
+    </message>
+    <message>
+        <source>Exposed serial / licence key</source>
+        <translation>Раскрытый серийный номер / лицензионный ключ</translation>
+    </message>
+    <message>
+        <source>Token in URL</source>
+        <translation>Токен в URL</translation>
+    </message>
+    <message>
+        <source>Open redirect</source>
+        <translation>Открытый редирект</translation>
+    </message>
+    <message>
+        <source>Path traversal (LFI)</source>
+        <translation>Обход пути (LFI)</translation>
+    </message>
+    <message>
+        <source>Command injection</source>
+        <translation>Внедрение команд</translation>
+    </message>
+    <message>
+        <source>Missing security header</source>
+        <translation>Отсутствует заголовок безопасности</translation>
+    </message>
+    <message>
+        <source>CORS reflects any origin</source>
+        <translation>CORS отражает любой Origin</translation>
+    </message>
+    <message>
+        <source>CORS wildcard with credentials</source>
+        <translation>CORS-подстановка с учётными данными</translation>
+    </message>
+    <message>
+        <source>Exposed sensitive file</source>
+        <translation>Раскрыт конфиденциальный файл</translation>
+    </message>
+    <message>
+        <source>TLS certificate expired</source>
+        <translation>TLS-сертификат истёк</translation>
+    </message>
+    <message>
+        <source>TLS certificate expiring soon (days)</source>
+        <translation>TLS-сертификат скоро истечёт (дни)</translation>
+    </message>
+    <message>
+        <source>Scanning… %1 / %2</source>
+        <translation>Сканирование… %1 / %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>Готово — найдена %n проблема.</numerusform>
+            <numerusform>Готово — найдено %n проблемы.</numerusform>
+            <numerusform>Готово — найдено %n проблем.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Done — nothing found.</source>
+        <translation>Готово — ничего не найдено.</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>Остановлено.</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Сканирование…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -40247,6 +40757,17 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <message>
         <source>Workspace Home</source>
         <translation>Workspace Home</translation>
+    </message>
+</context>
+<context>
+    <name>Xss::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Введите полный URL http:// или https://.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>В URL нет параметров запроса для проверки (добавьте ?name=value).</translation>
     </message>
 </context>
 <context>

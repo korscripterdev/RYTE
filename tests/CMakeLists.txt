@@ -56,7 +56,22 @@ ryte_add_test(tst_shadergraph SOURCES
 	${RYTE_SRC}/studio/shader/ShaderGraph.cpp)
 
 ryte_add_test(tst_memoryscan SOURCES
-	${RYTE_SRC}/reverse/MemoryScan.cpp)
+	${RYTE_SRC}/reverse/MemoryScan.cpp
+	${RYTE_SRC}/reverse/PointerScan.cpp)
+
+ryte_add_test(tst_forensic SOURCES
+	${RYTE_SRC}/forensic/HashId.cpp
+	${RYTE_SRC}/forensic/LogScan.cpp
+	${RYTE_SRC}/forensic/YaraScan.cpp)
+
+ryte_add_test(tst_websec SOURCES
+	${RYTE_SRC}/websec/XssScan.cpp
+	${RYTE_SRC}/websec/SqlScan.cpp
+	${RYTE_SRC}/websec/ExposeScan.cpp
+	${RYTE_SRC}/websec/InjectScan.cpp
+	${RYTE_SRC}/websec/MisconfigScan.cpp
+	${RYTE_SRC}/security/SecretScanner.cpp
+	LIBS Qt6::Network)
 
 ryte_add_test(tst_commands SOURCES
 	${RYTE_SRC}/core/CommandLine.cpp)

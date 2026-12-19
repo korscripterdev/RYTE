@@ -8356,6 +8356,13 @@ Macros: %8</source>
     </message>
 </context>
 <context>
+    <name>Expose::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>请输入完整的 http:// 或 https:// 网址。</translation>
+    </message>
+</context>
+<context>
     <name>Expr</name>
     <message>
         <source>Unexpected &quot;%1&quot;</source>
@@ -9724,6 +9731,149 @@ A program can change files and settings on this computer. Run only programs you 
     </message>
 </context>
 <context>
+    <name>ForensicView</name>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻击日志</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA 扫描</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>哈希工具</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Paste access-log lines (Common/Combined Log Format).</source>
+        <translation>粘贴访问日志行（Common/Combined 日志格式）。</translation>
+    </message>
+    <message>
+        <source>YARA rules — text and hex strings with any/all/N of them.</source>
+        <translation>YARA 规则 — 文本和十六进制字符串，配 any/all/N of them。</translation>
+    </message>
+    <message>
+        <source>Choose Files to Scan…</source>
+        <translation>选择要扫描的文件…</translation>
+    </message>
+    <message>
+        <source>Paste a hash to identify, then choose a wordlist to crack it.</source>
+        <translation>粘贴要识别的哈希，然后选择字典进行破解。</translation>
+    </message>
+    <message>
+        <source>Choose Wordlist…</source>
+        <translation>选择字典…</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>发现</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Local analysis only — files never leave your machine.</source>
+        <translation>仅本地分析 — 文件绝不离开你的设备。</translation>
+    </message>
+    <message>
+        <source>Files to Scan</source>
+        <translation>要扫描的文件</translation>
+    </message>
+    <message>
+        <source>%1 file(s) chosen.</source>
+        <translation>已选择 %1 个文件。</translation>
+    </message>
+    <message>
+        <source>Wordlist</source>
+        <translation>字典</translation>
+    </message>
+    <message>
+        <source>Wordlist: %1</source>
+        <translation>字典：%1</translation>
+    </message>
+    <message>
+        <source>Injection payload in URL</source>
+        <translation>URL 中的注入载荷</translation>
+    </message>
+    <message>
+        <source>Known scanner tool</source>
+        <translation>已知扫描工具</translation>
+    </message>
+    <message>
+        <source>404 enumeration burst</source>
+        <translation>404 枚举突发</translation>
+    </message>
+    <message>
+        <source>Repeated auth failures</source>
+        <translation>重复的认证失败</translation>
+    </message>
+    <message>
+        <source>%1  (%2 requests)</source>
+        <translation>%1  (%2 个请求)</translation>
+    </message>
+    <message>
+        <source>No attacks found in %1 line(s).</source>
+        <translation>在 %1 行中未发现攻击。</translation>
+    </message>
+    <message>
+        <source>%1 issue(s) in the log.</source>
+        <translation>日志中有 %1 个问题。</translation>
+    </message>
+    <message>
+        <source>No usable rules. %1</source>
+        <translation>没有可用规则。%1</translation>
+    </message>
+    <message>
+        <source>Choose files to scan first.</source>
+        <translation>请先选择要扫描的文件。</translation>
+    </message>
+    <message>
+        <source>%1 match(es) across %2 file(s).</source>
+        <translation>在 %2 个文件中有 %1 处匹配。</translation>
+    </message>
+    <message>
+        <source>Unrecognised hash format.</source>
+        <translation>无法识别的哈希格式。</translation>
+    </message>
+    <message>
+        <source>Likely type</source>
+        <translation>可能类型</translation>
+    </message>
+    <message>
+        <source>Identified. Choose a wordlist to try cracking it.</source>
+        <translation>已识别。选择字典以尝试破解。</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be cracked here (no plain digest).</source>
+        <translation>%1 无法在此破解（非普通摘要）。</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the wordlist.</source>
+        <translation>无法打开字典。</translation>
+    </message>
+    <message>
+        <source>Not found in %1 word(s).</source>
+        <translation>在 %1 个单词中未找到。</translation>
+    </message>
+    <message>
+        <source>Cracked</source>
+        <translation>已破解</translation>
+    </message>
+    <message>
+        <source>Cracked with the wordlist.</source>
+        <translation>已用字典破解。</translation>
+    </message>
+    <message>
+        <source>Forensics</source>
+        <translation>取证</translation>
+    </message>
+</context>
+<context>
     <name>FunctionScanner</name>
     <message>
         <source>E: entry point</source>
@@ -10429,6 +10579,70 @@ Decimal: %3</source>
         <translation>编辑任意文件的字节</translation>
     </message>
     <message>
+        <source>XSS</source>
+        <translation>XSS</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for reflected XSS</source>
+        <translation>测试 URL 参数的反射型 XSS</translation>
+    </message>
+    <message>
+        <source>SQLi</source>
+        <translation>SQLi</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for SQL injection</source>
+        <translation>测试 URL 参数的 SQL 注入</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>曝光</translation>
+    </message>
+    <message>
+        <source>Find cookies, tokens and serials a URL exposes</source>
+        <translation>查找 URL 泄露的 Cookie、令牌和序列号</translation>
+    </message>
+    <message>
+        <source>Injection</source>
+        <translation>注入</translation>
+    </message>
+    <message>
+        <source>Open redirect, path traversal and command injection</source>
+        <translation>开放重定向、路径遍历和命令注入</translation>
+    </message>
+    <message>
+        <source>Misconfig</source>
+        <translation>配置错误</translation>
+    </message>
+    <message>
+        <source>Security headers, CORS, exposed files and TLS</source>
+        <translation>安全响应头、CORS、暴露文件和 TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻击日志</translation>
+    </message>
+    <message>
+        <source>Find injection, scanners and brute force in access logs</source>
+        <translation>在访问日志中发现注入、扫描器和暴力破解</translation>
+    </message>
+    <message>
+        <source>YARA</source>
+        <translation>YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>用签名规则匹配文件</translation>
+    </message>
+    <message>
+        <source>Hash</source>
+        <translation>哈希</translation>
+    </message>
+    <message>
+        <source>Identify a hash and crack it with a wordlist</source>
+        <translation>识别哈希并用字典破解</translation>
+    </message>
+    <message>
         <source>Secrets</source>
         <translation>密钥</translation>
     </message>
@@ -10886,6 +11100,17 @@ Decimal: %3</source>
     <message>
         <source>Next Frame</source>
         <translation>下一帧</translation>
+    </message>
+</context>
+<context>
+    <name>Inject::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>请输入完整的 http:// 或 https:// 网址。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>该网址没有可测试的查询参数（请添加 ?name=value）。</translation>
     </message>
 </context>
 <context>
@@ -19975,6 +20200,38 @@ Max: %4</source>
         <translation>仍然提交</translation>
     </message>
     <message>
+        <source>Security: Scan URL for Reflected XSS</source>
+        <translation>安全：扫描 URL 的反射型 XSS</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for SQL Injection</source>
+        <translation>安全：扫描 URL 的 SQL 注入</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Exposed Secrets</source>
+        <translation>安全：扫描 URL 中泄露的机密</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Injection Flaws</source>
+        <translation>安全：扫描 URL 的注入漏洞</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Misconfiguration</source>
+        <translation>安全：扫描 URL 的配置错误</translation>
+    </message>
+    <message>
+        <source>Forensics: Detect Attacks in Access Log</source>
+        <translation>取证：检测访问日志中的攻击</translation>
+    </message>
+    <message>
+        <source>Forensics: Scan Files with YARA Rules</source>
+        <translation>取证：用 YARA 规则扫描文件</translation>
+    </message>
+    <message>
+        <source>Forensics: Identify or Crack a Hash</source>
+        <translation>取证：识别或破解哈希</translation>
+    </message>
+    <message>
         <source>Leftovers in This Commit</source>
         <translation>此提交中的遗留内容</translation>
     </message>
@@ -21886,6 +22143,10 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>冻结</translation>
     </message>
     <message>
+        <source>Find Pointers to This Address</source>
+        <translation>查找指向此地址的指针</translation>
+    </message>
+    <message>
         <source>Pause the program in the debugger, then scan.</source>
         <translation>先在调试器中暂停程序，再扫描。</translation>
     </message>
@@ -21934,8 +22195,31 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>写入失败。</translation>
     </message>
     <message>
+        <source>Scan a region first, then search it for pointers.</source>
+        <translation>请先扫描一个内存区域，再在其中查找指针。</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the region.</source>
+        <translation>无法读取该区域。</translation>
+    </message>
+    <message>
+        <source>Found %1 pointer(s) into %2 in the scanned region.</source>
+        <translation>在扫描的区域中找到 %1 个指向 %2 的指针。</translation>
+    </message>
+    <message>
+        <source>Pointers to %1</source>
+        <translation>指向 %1 的指针</translation>
+    </message>
+    <message>
         <source>Memory Scanner</source>
         <translation>内存扫描器</translation>
+    </message>
+</context>
+<context>
+    <name>Misconfig::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>请输入完整的 http:// 或 https:// 网址。</translation>
     </message>
 </context>
 <context>
@@ -36317,6 +36601,17 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>Sql::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>请输入完整的 http:// 或 https:// 网址。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>该网址没有可测试的查询参数（请添加 ?name=value）。</translation>
+    </message>
+</context>
+<context>
     <name>SqlSandbox</name>
     <message>
         <source>Open Database…</source>
@@ -36593,6 +36888,70 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     <message>
         <source>Any file, byte by byte</source>
         <translation>任何文件，逐字节查看</translation>
+    </message>
+    <message>
+        <source>Scan for XSS</source>
+        <translation>扫描 XSS</translation>
+    </message>
+    <message>
+        <source>Reflected XSS in a URL</source>
+        <translation>URL 中的反射型 XSS</translation>
+    </message>
+    <message>
+        <source>Scan for SQLi</source>
+        <translation>扫描 SQLi</translation>
+    </message>
+    <message>
+        <source>SQL injection in a URL</source>
+        <translation>URL 中的 SQL 注入</translation>
+    </message>
+    <message>
+        <source>Scan Exposure</source>
+        <translation>扫描泄露</translation>
+    </message>
+    <message>
+        <source>Exposed cookies, tokens, serials</source>
+        <translation>泄露的 Cookie、令牌、序列号</translation>
+    </message>
+    <message>
+        <source>Scan Injection</source>
+        <translation>扫描注入</translation>
+    </message>
+    <message>
+        <source>Redirect, traversal, command injection</source>
+        <translation>重定向、遍历、命令注入</translation>
+    </message>
+    <message>
+        <source>Scan Config</source>
+        <translation>扫描配置</translation>
+    </message>
+    <message>
+        <source>Headers, CORS, exposed files, TLS</source>
+        <translation>响应头、CORS、暴露文件、TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻击日志</translation>
+    </message>
+    <message>
+        <source>Detect attacks in access logs</source>
+        <translation>检测访问日志中的攻击</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA 扫描</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>用签名规则匹配文件</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>哈希工具</translation>
+    </message>
+    <message>
+        <source>Identify and crack hashes</source>
+        <translation>识别并破解哈希</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>
@@ -39593,6 +39952,155 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     </message>
 </context>
 <context>
+    <name>WebSecView</name>
+    <message>
+        <source>Web Security Scanner</source>
+        <translation>Web 安全扫描器</translation>
+    </message>
+    <message>
+        <source>Injects probes into each query parameter to find reflected XSS and SQL injection. Only test targets you own or are allowed to analyse.</source>
+        <translation>向每个查询参数注入探针，以查找反射型 XSS 和 SQL 注入。只测试你拥有或获准分析的目标。</translation>
+    </message>
+    <message>
+        <source>Reflected XSS</source>
+        <translation>反射型 XSS</translation>
+    </message>
+    <message>
+        <source>SQL Injection</source>
+        <translation>SQL 注入</translation>
+    </message>
+    <message>
+        <source>Secret Exposure</source>
+        <translation>机密泄露</translation>
+    </message>
+    <message>
+        <source>Injection (redirect / LFI / cmd)</source>
+        <translation>注入（重定向 / LFI / 命令）</translation>
+    </message>
+    <message>
+        <source>Misconfiguration</source>
+        <translation>配置错误</translation>
+    </message>
+    <message>
+        <source>Scan</source>
+        <translation>扫描</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>载荷</translation>
+    </message>
+    <message>
+        <source>Vulnerable (unescaped)</source>
+        <translation>易受攻击（未转义）</translation>
+    </message>
+    <message>
+        <source>Reflected (escaped)</source>
+        <translation>已反射（已转义）</translation>
+    </message>
+    <message>
+        <source>SQL injection (error-based)</source>
+        <translation>SQL 注入（基于错误）</translation>
+    </message>
+    <message>
+        <source>SQL injection (blind/boolean)</source>
+        <translation>SQL 注入（盲注/布尔）</translation>
+    </message>
+    <message>
+        <source>Cookie missing HttpOnly</source>
+        <translation>Cookie 缺少 HttpOnly</translation>
+    </message>
+    <message>
+        <source>Cookie missing Secure</source>
+        <translation>Cookie 缺少 Secure</translation>
+    </message>
+    <message>
+        <source>Cookie missing SameSite</source>
+        <translation>Cookie 缺少 SameSite</translation>
+    </message>
+    <message>
+        <source>Exposed secret / token</source>
+        <translation>泄露的机密 / 令牌</translation>
+    </message>
+    <message>
+        <source>Exposed serial / licence key</source>
+        <translation>泄露的序列号 / 许可密钥</translation>
+    </message>
+    <message>
+        <source>Token in URL</source>
+        <translation>URL 中的令牌</translation>
+    </message>
+    <message>
+        <source>Open redirect</source>
+        <translation>开放重定向</translation>
+    </message>
+    <message>
+        <source>Path traversal (LFI)</source>
+        <translation>路径遍历（LFI）</translation>
+    </message>
+    <message>
+        <source>Command injection</source>
+        <translation>命令注入</translation>
+    </message>
+    <message>
+        <source>Missing security header</source>
+        <translation>缺少安全响应头</translation>
+    </message>
+    <message>
+        <source>CORS reflects any origin</source>
+        <translation>CORS 反射任意来源</translation>
+    </message>
+    <message>
+        <source>CORS wildcard with credentials</source>
+        <translation>CORS 通配符 + 凭据</translation>
+    </message>
+    <message>
+        <source>Exposed sensitive file</source>
+        <translation>泄露的敏感文件</translation>
+    </message>
+    <message>
+        <source>TLS certificate expired</source>
+        <translation>TLS 证书已过期</translation>
+    </message>
+    <message>
+        <source>TLS certificate expiring soon (days)</source>
+        <translation>TLS 证书即将过期（天）</translation>
+    </message>
+    <message>
+        <source>Scanning… %1 / %2</source>
+        <translation>扫描中… %1 / %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>完成 — 发现 %n 个问题。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Done — nothing found.</source>
+        <translation>完成 — 未发现任何问题。</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>已停止。</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>扫描中…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -39757,6 +40265,17 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     <message>
         <source>Workspace Home</source>
         <translation>Workspace Home</translation>
+    </message>
+</context>
+<context>
+    <name>Xss::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>请输入完整的 http:// 或 https:// 网址。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>该网址没有可测试的查询参数（请添加 ?name=value）。</translation>
     </message>
 </context>
 <context>

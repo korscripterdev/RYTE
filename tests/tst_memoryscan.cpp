@@ -1,5 +1,6 @@
 // Memory scanner core: typed encode/decode, aligned first-scan, rescan keep rules.
 #include "reverse/MemoryScan.h"
+#include "reverse/PointerScan.h"
 #include "debug/MemoryResponse.h"
 
 #include <QTest>
@@ -85,6 +86,23 @@ private slots:
 	{
 		QByteArray buf = encode(Type::I32, 7);
 		QCOMPARE(valueAt(buf, 2, Type::I32), 0.0); // would read past the end
+	}
+
+	void pointerScanFindsPointerAndOffset()
+	{
+		// base 0x1000; slot at +0x10 holds 0x2000; target 0x2008 -> hit at 0x1010 with offset 8.
+		QByteArray buf(0x20, '\0');
+		const quint64 ptr = 0x2000;
+		for (int i = 0; i < 8; ++i) {
+			buf[0x10 + i] = char((ptr >> (8 * i)) & 0xFF);
+		}
+		const auto hits = PointerScan::pointersInto(0x1000, buf, 0x2008, 0x100, 8);
+		QCOMPARE(hits.size(), 1);
+		QCOMPARE(hits.first().address, quint64(0x1010));
+		QCOMPARE(hits.first().offset, qint64(8));
+
+		// Out of the offset window -> nothing.
+		QVERIFY(PointerScan::pointersInto(0x1000, buf, 0x3000, 0x100, 8).isEmpty());
 	}
 };
 

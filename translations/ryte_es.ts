@@ -8431,6 +8431,13 @@ Macros: %8</translation>
     </message>
 </context>
 <context>
+    <name>Expose::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Introduce una URL http:// o https:// completa.</translation>
+    </message>
+</context>
+<context>
     <name>Expr</name>
     <message>
         <source>Unexpected &quot;%1&quot;</source>
@@ -9813,6 +9820,149 @@ Un programa puede cambiar archivos y ajustes de este equipo. Ejecuta solo progra
     </message>
 </context>
 <context>
+    <name>ForensicView</name>
+    <message>
+        <source>Attack Log</source>
+        <translation>Registro de ataques</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>Análisis YARA</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>Herramienta de hash</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Ejecutar</translation>
+    </message>
+    <message>
+        <source>Paste access-log lines (Common/Combined Log Format).</source>
+        <translation>Pega líneas del registro de acceso (Common/Combined Log Format).</translation>
+    </message>
+    <message>
+        <source>YARA rules — text and hex strings with any/all/N of them.</source>
+        <translation>Reglas YARA: cadenas de texto y hex con any/all/N of them.</translation>
+    </message>
+    <message>
+        <source>Choose Files to Scan…</source>
+        <translation>Elegir archivos para analizar…</translation>
+    </message>
+    <message>
+        <source>Paste a hash to identify, then choose a wordlist to crack it.</source>
+        <translation>Pega un hash para identificarlo y luego elige una lista de palabras para descifrarlo.</translation>
+    </message>
+    <message>
+        <source>Choose Wordlist…</source>
+        <translation>Elegir lista de palabras…</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>Hallazgo</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalle</translation>
+    </message>
+    <message>
+        <source>Local analysis only — files never leave your machine.</source>
+        <translation>Análisis solo local: los archivos nunca salen de tu equipo.</translation>
+    </message>
+    <message>
+        <source>Files to Scan</source>
+        <translation>Archivos para analizar</translation>
+    </message>
+    <message>
+        <source>%1 file(s) chosen.</source>
+        <translation>%1 archivo(s) elegido(s).</translation>
+    </message>
+    <message>
+        <source>Wordlist</source>
+        <translation>Lista de palabras</translation>
+    </message>
+    <message>
+        <source>Wordlist: %1</source>
+        <translation>Lista de palabras: %1</translation>
+    </message>
+    <message>
+        <source>Injection payload in URL</source>
+        <translation>Carga de inyección en la URL</translation>
+    </message>
+    <message>
+        <source>Known scanner tool</source>
+        <translation>Herramienta de escaneo conocida</translation>
+    </message>
+    <message>
+        <source>404 enumeration burst</source>
+        <translation>Ráfaga de enumeración 404</translation>
+    </message>
+    <message>
+        <source>Repeated auth failures</source>
+        <translation>Fallos de autenticación repetidos</translation>
+    </message>
+    <message>
+        <source>%1  (%2 requests)</source>
+        <translation>%1  (%2 solicitudes)</translation>
+    </message>
+    <message>
+        <source>No attacks found in %1 line(s).</source>
+        <translation>No se encontraron ataques en %1 línea(s).</translation>
+    </message>
+    <message>
+        <source>%1 issue(s) in the log.</source>
+        <translation>%1 problema(s) en el registro.</translation>
+    </message>
+    <message>
+        <source>No usable rules. %1</source>
+        <translation>No hay reglas utilizables. %1</translation>
+    </message>
+    <message>
+        <source>Choose files to scan first.</source>
+        <translation>Primero elige archivos para analizar.</translation>
+    </message>
+    <message>
+        <source>%1 match(es) across %2 file(s).</source>
+        <translation>%1 coincidencia(s) en %2 archivo(s).</translation>
+    </message>
+    <message>
+        <source>Unrecognised hash format.</source>
+        <translation>Formato de hash no reconocido.</translation>
+    </message>
+    <message>
+        <source>Likely type</source>
+        <translation>Tipo probable</translation>
+    </message>
+    <message>
+        <source>Identified. Choose a wordlist to try cracking it.</source>
+        <translation>Identificado. Elige una lista de palabras para descifrarlo.</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be cracked here (no plain digest).</source>
+        <translation>%1 no se puede descifrar aquí (no es un digest simple).</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the wordlist.</source>
+        <translation>No se pudo abrir la lista de palabras.</translation>
+    </message>
+    <message>
+        <source>Not found in %1 word(s).</source>
+        <translation>No encontrado en %1 palabra(s).</translation>
+    </message>
+    <message>
+        <source>Cracked</source>
+        <translation>Descifrado</translation>
+    </message>
+    <message>
+        <source>Cracked with the wordlist.</source>
+        <translation>Descifrado con la lista de palabras.</translation>
+    </message>
+    <message>
+        <source>Forensics</source>
+        <translation>Análisis forense</translation>
+    </message>
+</context>
+<context>
     <name>FunctionScanner</name>
     <message>
         <source>E: entry point</source>
@@ -10523,6 +10673,70 @@ Decimal: %3</translation>
         <translation>Edita los bytes de cualquier archivo</translation>
     </message>
     <message>
+        <source>XSS</source>
+        <translation>XSS</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for reflected XSS</source>
+        <translation>Probar los parámetros de una URL en busca de XSS reflejado</translation>
+    </message>
+    <message>
+        <source>SQLi</source>
+        <translation>SQLi</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for SQL injection</source>
+        <translation>Probar los parámetros de una URL en busca de inyección SQL</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>Exposición</translation>
+    </message>
+    <message>
+        <source>Find cookies, tokens and serials a URL exposes</source>
+        <translation>Encontrar cookies, tokens y números de serie que expone una URL</translation>
+    </message>
+    <message>
+        <source>Injection</source>
+        <translation>Inyección</translation>
+    </message>
+    <message>
+        <source>Open redirect, path traversal and command injection</source>
+        <translation>Redirección abierta, path traversal e inyección de comandos</translation>
+    </message>
+    <message>
+        <source>Misconfig</source>
+        <translation>Config.</translation>
+    </message>
+    <message>
+        <source>Security headers, CORS, exposed files and TLS</source>
+        <translation>Cabeceras de seguridad, CORS, archivos expuestos y TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>Registro de ataques</translation>
+    </message>
+    <message>
+        <source>Find injection, scanners and brute force in access logs</source>
+        <translation>Encuentra inyección, escáneres y fuerza bruta en los registros de acceso</translation>
+    </message>
+    <message>
+        <source>YARA</source>
+        <translation>YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>Compara reglas de firma con archivos</translation>
+    </message>
+    <message>
+        <source>Hash</source>
+        <translation>Hash</translation>
+    </message>
+    <message>
+        <source>Identify a hash and crack it with a wordlist</source>
+        <translation>Identifica un hash y descífralo con una lista de palabras</translation>
+    </message>
+    <message>
         <source>Secrets</source>
         <translation>Secretos</translation>
     </message>
@@ -10980,6 +11194,17 @@ Decimal: %3</translation>
     <message>
         <source>Next Frame</source>
         <translation>Fotograma siguiente</translation>
+    </message>
+</context>
+<context>
+    <name>Inject::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Introduce una URL http:// o https:// completa.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>La URL no tiene parámetros de consulta para probar (añade ?nombre=valor).</translation>
     </message>
 </context>
 <context>
@@ -20138,6 +20363,38 @@ Máx.: %4</translation>
         <translation>Hacer commit de todos modos</translation>
     </message>
     <message>
+        <source>Security: Scan URL for Reflected XSS</source>
+        <translation>Seguridad: Analizar URL en busca de XSS reflejado</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for SQL Injection</source>
+        <translation>Seguridad: Analizar URL en busca de inyección SQL</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Exposed Secrets</source>
+        <translation>Seguridad: Analizar URL en busca de secretos expuestos</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Injection Flaws</source>
+        <translation>Seguridad: Analizar URL en busca de fallos de inyección</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Misconfiguration</source>
+        <translation>Seguridad: Analizar URL en busca de configuración incorrecta</translation>
+    </message>
+    <message>
+        <source>Forensics: Detect Attacks in Access Log</source>
+        <translation>Forense: Detectar ataques en el registro de acceso</translation>
+    </message>
+    <message>
+        <source>Forensics: Scan Files with YARA Rules</source>
+        <translation>Forense: Analizar archivos con reglas YARA</translation>
+    </message>
+    <message>
+        <source>Forensics: Identify or Crack a Hash</source>
+        <translation>Forense: Identificar o descifrar un hash</translation>
+    </message>
+    <message>
         <source>Leftovers in This Commit</source>
         <translation>Restos en este commit</translation>
     </message>
@@ -22065,6 +22322,10 @@ Si el servidor pide contraseña, inicia sesión una vez con Remoto: Hosts SSH, S
         <translation>Congelar</translation>
     </message>
     <message>
+        <source>Find Pointers to This Address</source>
+        <translation>Buscar punteros a esta dirección</translation>
+    </message>
+    <message>
         <source>Pause the program in the debugger, then scan.</source>
         <translation>Pausa el programa en el depurador y luego escanea.</translation>
     </message>
@@ -22113,8 +22374,31 @@ Si el servidor pide contraseña, inicia sesión una vez con Remoto: Hosts SSH, S
         <translation>Error al escribir.</translation>
     </message>
     <message>
+        <source>Scan a region first, then search it for pointers.</source>
+        <translation>Primero analiza una región y luego busca punteros en ella.</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the region.</source>
+        <translation>No se pudo leer la región.</translation>
+    </message>
+    <message>
+        <source>Found %1 pointer(s) into %2 in the scanned region.</source>
+        <translation>Se encontraron %1 puntero(s) a %2 en la región analizada.</translation>
+    </message>
+    <message>
+        <source>Pointers to %1</source>
+        <translation>Punteros a %1</translation>
+    </message>
+    <message>
         <source>Memory Scanner</source>
         <translation>Escáner de memoria</translation>
+    </message>
+</context>
+<context>
+    <name>Misconfig::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Introduce una URL http:// o https:// completa.</translation>
     </message>
 </context>
 <context>
@@ -36542,6 +36826,17 @@ Añadir mete objetos nuevos; Jugar lo prueba.</translation>
     </message>
 </context>
 <context>
+    <name>Sql::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Introduce una URL http:// o https:// completa.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>La URL no tiene parámetros de consulta para probar (añade ?nombre=valor).</translation>
+    </message>
+</context>
+<context>
     <name>SqlSandbox</name>
     <message>
         <source>Open Database…</source>
@@ -36821,6 +37116,70 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
     <message>
         <source>Any file, byte by byte</source>
         <translation>Cualquier archivo, byte a byte</translation>
+    </message>
+    <message>
+        <source>Scan for XSS</source>
+        <translation>Buscar XSS</translation>
+    </message>
+    <message>
+        <source>Reflected XSS in a URL</source>
+        <translation>XSS reflejado en una URL</translation>
+    </message>
+    <message>
+        <source>Scan for SQLi</source>
+        <translation>Buscar SQLi</translation>
+    </message>
+    <message>
+        <source>SQL injection in a URL</source>
+        <translation>Inyección SQL en una URL</translation>
+    </message>
+    <message>
+        <source>Scan Exposure</source>
+        <translation>Buscar exposición</translation>
+    </message>
+    <message>
+        <source>Exposed cookies, tokens, serials</source>
+        <translation>Cookies, tokens y seriales expuestos</translation>
+    </message>
+    <message>
+        <source>Scan Injection</source>
+        <translation>Buscar inyección</translation>
+    </message>
+    <message>
+        <source>Redirect, traversal, command injection</source>
+        <translation>Redirección, traversal, inyección de comandos</translation>
+    </message>
+    <message>
+        <source>Scan Config</source>
+        <translation>Buscar config.</translation>
+    </message>
+    <message>
+        <source>Headers, CORS, exposed files, TLS</source>
+        <translation>Cabeceras, CORS, archivos expuestos, TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>Registro de ataques</translation>
+    </message>
+    <message>
+        <source>Detect attacks in access logs</source>
+        <translation>Detecta ataques en los registros de acceso</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>Análisis YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>Compara reglas de firma con archivos</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>Herramienta de hash</translation>
+    </message>
+    <message>
+        <source>Identify and crack hashes</source>
+        <translation>Identifica y descifra hashes</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>
@@ -39838,6 +40197,156 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
     </message>
 </context>
 <context>
+    <name>WebSecView</name>
+    <message>
+        <source>Web Security Scanner</source>
+        <translation>Escáner de seguridad web</translation>
+    </message>
+    <message>
+        <source>Injects probes into each query parameter to find reflected XSS and SQL injection. Only test targets you own or are allowed to analyse.</source>
+        <translation>Inyecta sondas en cada parámetro de consulta para detectar XSS reflejado e inyección SQL. Prueba solo objetivos que te pertenezcan o que tengas permiso para analizar.</translation>
+    </message>
+    <message>
+        <source>Reflected XSS</source>
+        <translation>XSS reflejado</translation>
+    </message>
+    <message>
+        <source>SQL Injection</source>
+        <translation>Inyección SQL</translation>
+    </message>
+    <message>
+        <source>Secret Exposure</source>
+        <translation>Exposición de secretos</translation>
+    </message>
+    <message>
+        <source>Injection (redirect / LFI / cmd)</source>
+        <translation>Inyección (redirect / LFI / cmd)</translation>
+    </message>
+    <message>
+        <source>Misconfiguration</source>
+        <translation>Configuración incorrecta</translation>
+    </message>
+    <message>
+        <source>Scan</source>
+        <translation>Analizar</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parámetro</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultado</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>Payload</translation>
+    </message>
+    <message>
+        <source>Vulnerable (unescaped)</source>
+        <translation>Vulnerable (sin escapar)</translation>
+    </message>
+    <message>
+        <source>Reflected (escaped)</source>
+        <translation>Reflejado (escapado)</translation>
+    </message>
+    <message>
+        <source>SQL injection (error-based)</source>
+        <translation>Inyección SQL (basada en errores)</translation>
+    </message>
+    <message>
+        <source>SQL injection (blind/boolean)</source>
+        <translation>Inyección SQL (ciega/booleana)</translation>
+    </message>
+    <message>
+        <source>Cookie missing HttpOnly</source>
+        <translation>Cookie sin HttpOnly</translation>
+    </message>
+    <message>
+        <source>Cookie missing Secure</source>
+        <translation>Cookie sin Secure</translation>
+    </message>
+    <message>
+        <source>Cookie missing SameSite</source>
+        <translation>Cookie sin SameSite</translation>
+    </message>
+    <message>
+        <source>Exposed secret / token</source>
+        <translation>Secreto / token expuesto</translation>
+    </message>
+    <message>
+        <source>Exposed serial / licence key</source>
+        <translation>Número de serie / clave de licencia expuesto</translation>
+    </message>
+    <message>
+        <source>Token in URL</source>
+        <translation>Token en la URL</translation>
+    </message>
+    <message>
+        <source>Open redirect</source>
+        <translation>Redirección abierta</translation>
+    </message>
+    <message>
+        <source>Path traversal (LFI)</source>
+        <translation>Path traversal (LFI)</translation>
+    </message>
+    <message>
+        <source>Command injection</source>
+        <translation>Inyección de comandos</translation>
+    </message>
+    <message>
+        <source>Missing security header</source>
+        <translation>Falta cabecera de seguridad</translation>
+    </message>
+    <message>
+        <source>CORS reflects any origin</source>
+        <translation>CORS refleja cualquier origen</translation>
+    </message>
+    <message>
+        <source>CORS wildcard with credentials</source>
+        <translation>Comodín CORS con credenciales</translation>
+    </message>
+    <message>
+        <source>Exposed sensitive file</source>
+        <translation>Archivo sensible expuesto</translation>
+    </message>
+    <message>
+        <source>TLS certificate expired</source>
+        <translation>Certificado TLS caducado</translation>
+    </message>
+    <message>
+        <source>TLS certificate expiring soon (days)</source>
+        <translation>Certificado TLS caduca pronto (días)</translation>
+    </message>
+    <message>
+        <source>Scanning… %1 / %2</source>
+        <translation>Escaneando… %1 / %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>Listo: %n problema encontrado.</numerusform>
+            <numerusform>Listo: %n problemas encontrados.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Done — nothing found.</source>
+        <translation>Listo: no se encontró nada.</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>Detenido.</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Escaneando…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Detener</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -40002,6 +40511,17 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
     <message>
         <source>Workspace Home</source>
         <translation>Workspace Home</translation>
+    </message>
+</context>
+<context>
+    <name>Xss::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>Introduce una URL http:// o https:// completa.</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>La URL no tiene parámetros de consulta para probar (añade ?nombre=valor).</translation>
     </message>
 </context>
 <context>

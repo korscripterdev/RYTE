@@ -8356,6 +8356,13 @@ Macros: %8</source>
     </message>
 </context>
 <context>
+    <name>Expose::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>完全な http:// または https:// の URL を入力してください。</translation>
+    </message>
+</context>
+<context>
     <name>Expr</name>
     <message>
         <source>Unexpected &quot;%1&quot;</source>
@@ -9724,6 +9731,149 @@ A program can change files and settings on this computer. Run only programs you 
     </message>
 </context>
 <context>
+    <name>ForensicView</name>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻撃ログ</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA スキャン</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>ハッシュツール</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>実行</translation>
+    </message>
+    <message>
+        <source>Paste access-log lines (Common/Combined Log Format).</source>
+        <translation>アクセスログの行を貼り付けてください（Common/Combined Log Format）。</translation>
+    </message>
+    <message>
+        <source>YARA rules — text and hex strings with any/all/N of them.</source>
+        <translation>YARA ルール — テキスト／Hex 文字列と any/all/N of them。</translation>
+    </message>
+    <message>
+        <source>Choose Files to Scan…</source>
+        <translation>スキャンするファイルを選択…</translation>
+    </message>
+    <message>
+        <source>Paste a hash to identify, then choose a wordlist to crack it.</source>
+        <translation>識別するハッシュを貼り付け、解読用のワードリストを選択してください。</translation>
+    </message>
+    <message>
+        <source>Choose Wordlist…</source>
+        <translation>ワードリストを選択…</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>検出項目</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Local analysis only — files never leave your machine.</source>
+        <translation>解析はローカルのみ — ファイルがマシンから出ることはありません。</translation>
+    </message>
+    <message>
+        <source>Files to Scan</source>
+        <translation>スキャンするファイル</translation>
+    </message>
+    <message>
+        <source>%1 file(s) chosen.</source>
+        <translation>%1 個のファイルを選択しました。</translation>
+    </message>
+    <message>
+        <source>Wordlist</source>
+        <translation>ワードリスト</translation>
+    </message>
+    <message>
+        <source>Wordlist: %1</source>
+        <translation>ワードリスト: %1</translation>
+    </message>
+    <message>
+        <source>Injection payload in URL</source>
+        <translation>URL 内のインジェクションペイロード</translation>
+    </message>
+    <message>
+        <source>Known scanner tool</source>
+        <translation>既知のスキャナーツール</translation>
+    </message>
+    <message>
+        <source>404 enumeration burst</source>
+        <translation>404 列挙バースト</translation>
+    </message>
+    <message>
+        <source>Repeated auth failures</source>
+        <translation>認証失敗の繰り返し</translation>
+    </message>
+    <message>
+        <source>%1  (%2 requests)</source>
+        <translation>%1  (%2 リクエスト)</translation>
+    </message>
+    <message>
+        <source>No attacks found in %1 line(s).</source>
+        <translation>%1 行に攻撃は見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>%1 issue(s) in the log.</source>
+        <translation>ログ内に %1 件の問題。</translation>
+    </message>
+    <message>
+        <source>No usable rules. %1</source>
+        <translation>使用可能なルールがありません。%1</translation>
+    </message>
+    <message>
+        <source>Choose files to scan first.</source>
+        <translation>先にスキャンするファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>%1 match(es) across %2 file(s).</source>
+        <translation>%2 個のファイルで %1 件一致。</translation>
+    </message>
+    <message>
+        <source>Unrecognised hash format.</source>
+        <translation>認識できないハッシュ形式です。</translation>
+    </message>
+    <message>
+        <source>Likely type</source>
+        <translation>推定タイプ</translation>
+    </message>
+    <message>
+        <source>Identified. Choose a wordlist to try cracking it.</source>
+        <translation>識別しました。解読するにはワードリストを選択してください。</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be cracked here (no plain digest).</source>
+        <translation>%1 はここでは解読できません（単純ダイジェストではありません）。</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the wordlist.</source>
+        <translation>ワードリストを開けませんでした。</translation>
+    </message>
+    <message>
+        <source>Not found in %1 word(s).</source>
+        <translation>%1 個の単語に見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Cracked</source>
+        <translation>解読成功</translation>
+    </message>
+    <message>
+        <source>Cracked with the wordlist.</source>
+        <translation>ワードリストで解読しました。</translation>
+    </message>
+    <message>
+        <source>Forensics</source>
+        <translation>フォレンジック</translation>
+    </message>
+</context>
+<context>
     <name>FunctionScanner</name>
     <message>
         <source>E: entry point</source>
@@ -10429,6 +10579,70 @@ Decimal: %3</source>
         <translation>任意のファイルのバイトを編集します</translation>
     </message>
     <message>
+        <source>XSS</source>
+        <translation>XSS</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for reflected XSS</source>
+        <translation>URL のパラメータを反射型 XSS でテスト</translation>
+    </message>
+    <message>
+        <source>SQLi</source>
+        <translation>SQLi</translation>
+    </message>
+    <message>
+        <source>Test a URL&apos;s parameters for SQL injection</source>
+        <translation>URL のパラメータを SQL インジェクションでテスト</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>露光量</translation>
+    </message>
+    <message>
+        <source>Find cookies, tokens and serials a URL exposes</source>
+        <translation>URL が露出する Cookie・トークン・シリアルを検出</translation>
+    </message>
+    <message>
+        <source>Injection</source>
+        <translation>インジェクション</translation>
+    </message>
+    <message>
+        <source>Open redirect, path traversal and command injection</source>
+        <translation>オープンリダイレクト・パストラバーサル・コマンドインジェクション</translation>
+    </message>
+    <message>
+        <source>Misconfig</source>
+        <translation>設定ミス</translation>
+    </message>
+    <message>
+        <source>Security headers, CORS, exposed files and TLS</source>
+        <translation>セキュリティヘッダー・CORS・露出ファイル・TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻撃ログ</translation>
+    </message>
+    <message>
+        <source>Find injection, scanners and brute force in access logs</source>
+        <translation>アクセスログからインジェクション・スキャナー・総当たりを検出</translation>
+    </message>
+    <message>
+        <source>YARA</source>
+        <translation>YARA</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>シグネチャルールをファイルに照合</translation>
+    </message>
+    <message>
+        <source>Hash</source>
+        <translation>ハッシュ</translation>
+    </message>
+    <message>
+        <source>Identify a hash and crack it with a wordlist</source>
+        <translation>ハッシュを識別しワードリストで解読</translation>
+    </message>
+    <message>
         <source>Secrets</source>
         <translation>シークレット</translation>
     </message>
@@ -10886,6 +11100,17 @@ Decimal: %3</source>
     <message>
         <source>Next Frame</source>
         <translation>次のフレーム</translation>
+    </message>
+</context>
+<context>
+    <name>Inject::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>完全な http:// または https:// の URL を入力してください。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>テストするクエリパラメータが URL にありません（?name=value を追加してください）。</translation>
     </message>
 </context>
 <context>
@@ -19975,6 +20200,38 @@ Max: %4</source>
         <translation>それでもコミット</translation>
     </message>
     <message>
+        <source>Security: Scan URL for Reflected XSS</source>
+        <translation>セキュリティ: URL を反射型 XSS で検査</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for SQL Injection</source>
+        <translation>セキュリティ: URL を SQL インジェクションで検査</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Exposed Secrets</source>
+        <translation>セキュリティ: URL の露出したシークレットを検査</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Injection Flaws</source>
+        <translation>セキュリティ: URL のインジェクション欠陥を検査</translation>
+    </message>
+    <message>
+        <source>Security: Scan URL for Misconfiguration</source>
+        <translation>セキュリティ: URL の設定ミスを検査</translation>
+    </message>
+    <message>
+        <source>Forensics: Detect Attacks in Access Log</source>
+        <translation>フォレンジック: アクセスログの攻撃を検出</translation>
+    </message>
+    <message>
+        <source>Forensics: Scan Files with YARA Rules</source>
+        <translation>フォレンジック: YARA ルールでファイルをスキャン</translation>
+    </message>
+    <message>
+        <source>Forensics: Identify or Crack a Hash</source>
+        <translation>フォレンジック: ハッシュを識別または解読</translation>
+    </message>
+    <message>
         <source>Leftovers in This Commit</source>
         <translation>このコミットの残りもの</translation>
     </message>
@@ -21886,6 +22143,10 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>固定</translation>
     </message>
     <message>
+        <source>Find Pointers to This Address</source>
+        <translation>このアドレスへのポインタを検索</translation>
+    </message>
+    <message>
         <source>Pause the program in the debugger, then scan.</source>
         <translation>デバッガーでプログラムを一時停止してからスキャンします。</translation>
     </message>
@@ -21934,8 +22195,31 @@ If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP H
         <translation>書き込みに失敗しました。</translation>
     </message>
     <message>
+        <source>Scan a region first, then search it for pointers.</source>
+        <translation>先に領域をスキャンしてから、ポインタを検索してください。</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the region.</source>
+        <translation>領域を読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>Found %1 pointer(s) into %2 in the scanned region.</source>
+        <translation>スキャンした領域内で %2 へのポインタを %1 個検出しました。</translation>
+    </message>
+    <message>
+        <source>Pointers to %1</source>
+        <translation>%1 へのポインタ</translation>
+    </message>
+    <message>
         <source>Memory Scanner</source>
         <translation>メモリスキャナー</translation>
+    </message>
+</context>
+<context>
+    <name>Misconfig::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>完全な http:// または https:// の URL を入力してください。</translation>
     </message>
 </context>
 <context>
@@ -36317,6 +36601,17 @@ Add puts new ones in; Play Game tries it.</source>
     </message>
 </context>
 <context>
+    <name>Sql::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>完全な http:// または https:// の URL を入力してください。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>テストするクエリパラメータが URL にありません（?name=value を追加してください）。</translation>
+    </message>
+</context>
+<context>
     <name>SqlSandbox</name>
     <message>
         <source>Open Database…</source>
@@ -36593,6 +36888,70 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <message>
         <source>Any file, byte by byte</source>
         <translation>どんなファイルもバイト単位で</translation>
+    </message>
+    <message>
+        <source>Scan for XSS</source>
+        <translation>XSS をスキャン</translation>
+    </message>
+    <message>
+        <source>Reflected XSS in a URL</source>
+        <translation>URL 内の反射型 XSS</translation>
+    </message>
+    <message>
+        <source>Scan for SQLi</source>
+        <translation>SQLi をスキャン</translation>
+    </message>
+    <message>
+        <source>SQL injection in a URL</source>
+        <translation>URL 内の SQL インジェクション</translation>
+    </message>
+    <message>
+        <source>Scan Exposure</source>
+        <translation>露出をスキャン</translation>
+    </message>
+    <message>
+        <source>Exposed cookies, tokens, serials</source>
+        <translation>露出した Cookie・トークン・シリアル</translation>
+    </message>
+    <message>
+        <source>Scan Injection</source>
+        <translation>インジェクションをスキャン</translation>
+    </message>
+    <message>
+        <source>Redirect, traversal, command injection</source>
+        <translation>リダイレクト・トラバーサル・コマンドインジェクション</translation>
+    </message>
+    <message>
+        <source>Scan Config</source>
+        <translation>設定をスキャン</translation>
+    </message>
+    <message>
+        <source>Headers, CORS, exposed files, TLS</source>
+        <translation>ヘッダー・CORS・露出ファイル・TLS</translation>
+    </message>
+    <message>
+        <source>Attack Log</source>
+        <translation>攻撃ログ</translation>
+    </message>
+    <message>
+        <source>Detect attacks in access logs</source>
+        <translation>アクセスログの攻撃を検出</translation>
+    </message>
+    <message>
+        <source>YARA Scan</source>
+        <translation>YARA スキャン</translation>
+    </message>
+    <message>
+        <source>Match signature rules against files</source>
+        <translation>シグネチャルールをファイルに照合</translation>
+    </message>
+    <message>
+        <source>Hash Tool</source>
+        <translation>ハッシュツール</translation>
+    </message>
+    <message>
+        <source>Identify and crack hashes</source>
+        <translation>ハッシュを識別して解読</translation>
     </message>
     <message>
         <source>Scan for Secrets</source>
@@ -39593,6 +39952,155 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     </message>
 </context>
 <context>
+    <name>WebSecView</name>
+    <message>
+        <source>Web Security Scanner</source>
+        <translation>ウェブセキュリティスキャナー</translation>
+    </message>
+    <message>
+        <source>Injects probes into each query parameter to find reflected XSS and SQL injection. Only test targets you own or are allowed to analyse.</source>
+        <translation>各クエリパラメータにプローブを注入し、反射型 XSS と SQL インジェクションを検出します。自分が所有する、または解析を許可された対象のみをテストしてください。</translation>
+    </message>
+    <message>
+        <source>Reflected XSS</source>
+        <translation>反射型 XSS</translation>
+    </message>
+    <message>
+        <source>SQL Injection</source>
+        <translation>SQL インジェクション</translation>
+    </message>
+    <message>
+        <source>Secret Exposure</source>
+        <translation>シークレット露出</translation>
+    </message>
+    <message>
+        <source>Injection (redirect / LFI / cmd)</source>
+        <translation>インジェクション（リダイレクト / LFI / コマンド）</translation>
+    </message>
+    <message>
+        <source>Misconfiguration</source>
+        <translation>設定ミス</translation>
+    </message>
+    <message>
+        <source>Scan</source>
+        <translation>スキャン</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>パラメータ</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <source>Payload</source>
+        <translation>ペイロード</translation>
+    </message>
+    <message>
+        <source>Vulnerable (unescaped)</source>
+        <translation>脆弱（エスケープなし）</translation>
+    </message>
+    <message>
+        <source>Reflected (escaped)</source>
+        <translation>反射（エスケープ済み）</translation>
+    </message>
+    <message>
+        <source>SQL injection (error-based)</source>
+        <translation>SQL インジェクション（エラーベース）</translation>
+    </message>
+    <message>
+        <source>SQL injection (blind/boolean)</source>
+        <translation>SQL インジェクション（ブラインド/ブール）</translation>
+    </message>
+    <message>
+        <source>Cookie missing HttpOnly</source>
+        <translation>Cookie に HttpOnly なし</translation>
+    </message>
+    <message>
+        <source>Cookie missing Secure</source>
+        <translation>Cookie に Secure なし</translation>
+    </message>
+    <message>
+        <source>Cookie missing SameSite</source>
+        <translation>Cookie に SameSite なし</translation>
+    </message>
+    <message>
+        <source>Exposed secret / token</source>
+        <translation>露出したシークレット / トークン</translation>
+    </message>
+    <message>
+        <source>Exposed serial / licence key</source>
+        <translation>露出したシリアル / ライセンスキー</translation>
+    </message>
+    <message>
+        <source>Token in URL</source>
+        <translation>URL 内のトークン</translation>
+    </message>
+    <message>
+        <source>Open redirect</source>
+        <translation>オープンリダイレクト</translation>
+    </message>
+    <message>
+        <source>Path traversal (LFI)</source>
+        <translation>パストラバーサル（LFI）</translation>
+    </message>
+    <message>
+        <source>Command injection</source>
+        <translation>コマンドインジェクション</translation>
+    </message>
+    <message>
+        <source>Missing security header</source>
+        <translation>セキュリティヘッダーなし</translation>
+    </message>
+    <message>
+        <source>CORS reflects any origin</source>
+        <translation>CORS が任意のオリジンを反映</translation>
+    </message>
+    <message>
+        <source>CORS wildcard with credentials</source>
+        <translation>CORS ワイルドカード＋認証情報</translation>
+    </message>
+    <message>
+        <source>Exposed sensitive file</source>
+        <translation>露出した機密ファイル</translation>
+    </message>
+    <message>
+        <source>TLS certificate expired</source>
+        <translation>TLS 証明書が期限切れ</translation>
+    </message>
+    <message>
+        <source>TLS certificate expiring soon (days)</source>
+        <translation>TLS 証明書がまもなく期限切れ（日数）</translation>
+    </message>
+    <message>
+        <source>Scanning… %1 / %2</source>
+        <translation>スキャン中… %1 / %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>完了 — %n 件の問題が見つかりました。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Done — nothing found.</source>
+        <translation>完了 — 何も見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>停止しました。</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>スキャン中…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -39757,6 +40265,17 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <message>
         <source>Workspace Home</source>
         <translation>Workspace Home</translation>
+    </message>
+</context>
+<context>
+    <name>Xss::Scanner</name>
+    <message>
+        <source>Enter a full http:// or https:// URL.</source>
+        <translation>完全な http:// または https:// の URL を入力してください。</translation>
+    </message>
+    <message>
+        <source>The URL has no query parameters to test (add ?name=value).</source>
+        <translation>テストするクエリパラメータが URL にありません（?name=value を追加してください）。</translation>
     </message>
 </context>
 <context>

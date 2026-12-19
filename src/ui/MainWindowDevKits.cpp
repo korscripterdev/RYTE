@@ -15,6 +15,8 @@
 #include "editor/CodeEditor.h"
 #include "http/ApiView.h"
 #include "loadtest/LoadTestView.h"
+#include "forensic/ForensicView.h"
+#include "websec/WebSecView.h"
 #include "media/ScreenRecorder.h"
 #include "sbom/SbomView.h"
 #include "theme/ThemeManager.h"
@@ -253,6 +255,24 @@ void MainWindow::openLoadTest()
 {
 	if (!existing<LoadTestView>(allTabs(), [this](EditorTab *t) { return groupOf(t); })) {
 		addTab(new LoadTestView(m_activeGroup), true);
+	}
+}
+
+void MainWindow::openWebScanner(int mode)
+{
+	if (auto *view = existing<WebSecView>(allTabs(), [this](EditorTab *t) { return groupOf(t); })) {
+		view->setMode(mode);
+	} else {
+		addTab(new WebSecView(mode, QString(), m_activeGroup), true);
+	}
+}
+
+void MainWindow::openForensics(int mode)
+{
+	if (auto *view = existing<ForensicView>(allTabs(), [this](EditorTab *t) { return groupOf(t); })) {
+		view->setMode(mode);
+	} else {
+		addTab(new ForensicView(mode, m_activeGroup), true);
 	}
 }
 

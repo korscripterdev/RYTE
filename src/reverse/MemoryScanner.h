@@ -34,6 +34,7 @@ private:
 	void editRow(int row);
 	void writeFrozen();
 	void resetScan();
+	void pointerScan(quint64 target); // depth-1 pointers into the scanned region
 
 	quint64 m_start = 0;
 	int m_size = 0;

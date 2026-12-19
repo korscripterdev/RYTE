@@ -1909,4 +1909,14 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
         </translation>
     </message>
 </context>
+<context>
+    <name>WebSecView</name>
+    <message numerus="yes">
+        <source>Done — %n issue(s) found.</source>
+        <translation>
+            <numerusform>Done — %n issue found.</numerusform>
+            <numerusform>Done — %n issues found.</numerusform>
+        </translation>
+    </message>
+</context>
 </TS>
